@@ -6,11 +6,13 @@ import tempfile
 from copy import deepcopy
 from pathlib import Path
 
+import pytest
+
 from haproxy_schema.grammar_build import build_tm_language, validate_line_isolated_grammar
-from haproxy_schema.tm_language_schema import grammar_scope_name
 from haproxy_schema.grammar_emitter import write_tm_language
 from haproxy_schema.grammar_util import collect_directive_keywords
 from haproxy_schema.schema import HaproxySchema, Keyword, Section
+from haproxy_schema.tm_language_schema import grammar_scope_name
 
 SCHEMA_PATH = Path(__file__).resolve().parents[2].parent / "haproxy-vscode" / "schemas" / "haproxy-3.2.schema.json"
 
@@ -182,6 +184,9 @@ def test_grammar_scope_name_is_unique_per_version() -> None:
     assert grammar_scope_name("2.6") == "source.haproxy.2.6"
     assert grammar_scope_name("3.2r1") == "source.haproxy.3.2.r1"
     assert grammar_scope_name("2.6r1") == "source.haproxy.2.6.r1"
+    assert grammar_scope_name("ar1") == "source.haproxy.ar1"
+    with pytest.raises(ValueError, match="empty"):
+        grammar_scope_name("   ")
     schema = HaproxySchema.from_json(SCHEMA_PATH.read_text(encoding="utf-8"))
     assert build_tm_language(schema)["scopeName"] == "source.haproxy.3.2"
 
