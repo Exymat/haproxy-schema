@@ -6,6 +6,21 @@ TM_LANGUAGE_SCHEMA_FILENAME = "tmlanguage.schema.json"
 TM_LANGUAGE_SCHEMA_REF = f"./{TM_LANGUAGE_SCHEMA_FILENAME}"
 
 
+def grammar_scope_name(version: str) -> str:
+    """TextMate scope for one shipped grammar file.
+
+    VS Code keeps a single grammar per scope name, so each version file needs
+    its own scope. ``3.2`` becomes ``source.haproxy.3.2``. ``3.2r1`` becomes
+    ``source.haproxy.3.2.r1``.
+    """
+    artifact = version.strip()
+    if not artifact:
+        raise ValueError("grammar version is empty")
+    if len(artifact) > 2 and artifact.endswith("r1") and artifact[-3].isdigit():
+        artifact = f"{artifact[:-2]}.r1"
+    return f"source.haproxy.{artifact}"
+
+
 def build_tm_language_schema() -> dict[str, Any]:
     return {
         "$schema": "https://json-schema.org/draft/2020-12/schema",

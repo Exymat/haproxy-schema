@@ -478,6 +478,7 @@ def test_emit_tm_language_minimal() -> None:
     schema = HaproxySchema(version="3.2")
     grammar = emit_tm_language_minimal(schema)
     assert grammar["name"] == "HAProxy 3.2"
+    assert grammar["scopeName"] == "source.haproxy.3.2"
     assert grammar["repository"]["comments"]["patterns"][0]["match"] == "#.*$"
 
 

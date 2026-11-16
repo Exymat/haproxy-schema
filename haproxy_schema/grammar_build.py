@@ -14,7 +14,7 @@ from .grammar_util import (
     action_words,
 )
 from .schema import HaproxySchema, Keyword
-from .tm_language_schema import TM_LANGUAGE_SCHEMA_REF
+from .tm_language_schema import TM_LANGUAGE_SCHEMA_REF, grammar_scope_name
 
 _DIRECTIVE = "keyword.other.directive.haproxy"
 _MODIFIER = "keyword.other.modifier.haproxy"
@@ -1036,7 +1036,7 @@ def build_tm_language(schema: HaproxySchema) -> dict[str, Any]:
     grammar = {
         "$schema": TM_LANGUAGE_SCHEMA_REF,
         "name": f"HAProxy {schema.version}",
-        "scopeName": "source.haproxy",
+        "scopeName": grammar_scope_name(schema.version),
         "patterns": [
             {"include": "#comments"},
             {"include": "#preprocessor-directives"},
