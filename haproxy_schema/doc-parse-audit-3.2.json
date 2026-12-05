@@ -1,11 +1,11 @@
 {
   "version": "3.2",
-  "keyword_docs_count": 591,
-  "signature_keywords_count": 591,
-  "signatures_total_count": 617,
+  "keyword_docs_count": 594,
+  "signature_keywords_count": 594,
+  "signatures_total_count": 620,
   "section_keywords_count": 15,
   "action_reference_count": 89,
-  "language_keywords_count": 591,
+  "language_keywords_count": 594,
   "keywords_missing_description": [
     "docroot"
   ],

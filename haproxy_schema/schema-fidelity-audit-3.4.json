@@ -1,7 +1,7 @@
 {
   "version": "3.4",
-  "keywords_with_signatures_count": 648,
-  "keywords_with_argument_model_count": 648,
+  "keywords_with_signatures_count": 652,
+  "keywords_with_argument_model_count": 652,
   "keywords_without_argument_model": [],
   "keyword_argument_issues": [
     {
@@ -13309,6 +13309,40 @@
       "issues": []
     },
     {
+      "keyword": "ocsp-update.timeout",
+      "sections": [
+        "global"
+      ],
+      "sources": [
+        "dkall",
+        "doc"
+      ],
+      "signature_count": 1,
+      "description_present": true,
+      "doc_argument_count": 0,
+      "doc_argument_value_count": 0,
+      "statement_rule_kind": "",
+      "statement_rule_group": "",
+      "nested_start_index": null,
+      "fixed_slots": [],
+      "signatures": [
+        "ocsp-update.timeout <timeout>"
+      ],
+      "argument_model_present": true,
+      "argument_model_min_args": 1,
+      "argument_model_max_args": 1,
+      "argument_model_slot_count": 1,
+      "argument_model_slots": [
+        {
+          "optional": false,
+          "variadic": false,
+          "enum": [],
+          "value_kind": "generic"
+        }
+      ],
+      "issues": []
+    },
+    {
       "keyword": "on",
       "sections": [
         "log-profile"
@@ -23604,6 +23638,43 @@
       "issues": []
     },
     {
+      "keyword": "tune.h2.fe.enabled",
+      "sections": [
+        "global"
+      ],
+      "sources": [
+        "dkall",
+        "doc"
+      ],
+      "signature_count": 1,
+      "description_present": true,
+      "doc_argument_count": 0,
+      "doc_argument_value_count": 0,
+      "statement_rule_kind": "",
+      "statement_rule_group": "",
+      "nested_start_index": null,
+      "fixed_slots": [],
+      "signatures": [
+        "tune.h2.fe.enabled { on | off }"
+      ],
+      "argument_model_present": true,
+      "argument_model_min_args": 1,
+      "argument_model_max_args": 1,
+      "argument_model_slot_count": 1,
+      "argument_model_slots": [
+        {
+          "optional": false,
+          "variadic": false,
+          "enum": [
+            "on",
+            "off"
+          ],
+          "value_kind": "enum"
+        }
+      ],
+      "issues": []
+    },
+    {
       "keyword": "tune.h2.fe.glitches-threshold",
       "sections": [
         "global"
@@ -27454,6 +27525,33 @@
       "issues": []
     },
     {
+      "keyword": "tune.ssl.ktls-unsafe",
+      "sections": [
+        "global"
+      ],
+      "sources": [
+        "dkall",
+        "doc"
+      ],
+      "signature_count": 1,
+      "description_present": true,
+      "doc_argument_count": 0,
+      "doc_argument_value_count": 0,
+      "statement_rule_kind": "",
+      "statement_rule_group": "",
+      "nested_start_index": null,
+      "fixed_slots": [],
+      "signatures": [
+        "tune.ssl.ktls-unsafe"
+      ],
+      "argument_model_present": true,
+      "argument_model_min_args": 0,
+      "argument_model_max_args": 0,
+      "argument_model_slot_count": 0,
+      "argument_model_slots": [],
+      "issues": []
+    },
+    {
       "keyword": "tune.ssl.lifetime",
       "sections": [
         "global"
@@ -28263,6 +28361,43 @@
           "variadic": false,
           "enum": [],
           "value_kind": "generic"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "keyword": "unresolvable-server-fqdn",
+      "sections": [
+        "global"
+      ],
+      "sources": [
+        "dkall",
+        "doc"
+      ],
+      "signature_count": 1,
+      "description_present": true,
+      "doc_argument_count": 0,
+      "doc_argument_value_count": 0,
+      "statement_rule_kind": "",
+      "statement_rule_group": "",
+      "nested_start_index": null,
+      "fixed_slots": [],
+      "signatures": [
+        "unresolvable-server-fqdn [ fail | warn ]"
+      ],
+      "argument_model_present": true,
+      "argument_model_min_args": 0,
+      "argument_model_max_args": 1,
+      "argument_model_slot_count": 1,
+      "argument_model_slots": [
+        {
+          "optional": true,
+          "variadic": false,
+          "enum": [
+            "fail",
+            "warn"
+          ],
+          "value_kind": "enum"
         }
       ],
       "issues": []
@@ -33446,6 +33581,16 @@
     {
       "group": "sample_fetches",
       "name": "fs.rst_code",
+      "signature_count": 1,
+      "description_present": true,
+      "contexts": [],
+      "takes_value_expected": false,
+      "in_schema_value_group": false,
+      "issues": []
+    },
+    {
+      "group": "sample_fetches",
+      "name": "h2_enabled",
       "signature_count": 1,
       "description_present": true,
       "contexts": [],
@@ -40181,8 +40326,8 @@
     },
     {
       "name": "sample_fetches",
-      "schema_count": 559,
-      "source_count": 559,
+      "schema_count": 560,
+      "source_count": 560,
       "missing_from_schema": [],
       "extra_in_schema": []
     },
@@ -40242,8 +40387,8 @@
   "reference_pattern_gaps": [],
   "consumer_fallback_required": [],
   "sample_fetches": {
-    "total_count": 559,
-    "structured_count": 559,
+    "total_count": 560,
+    "structured_count": 560,
     "missing_structured": []
   },
   "sample_converters": {
@@ -40251,6 +40396,6 @@
     "structured_count": 208,
     "missing_structured": []
   },
-  "sample_fetch_docs_count": 556,
+  "sample_fetch_docs_count": 557,
   "sample_converter_docs_count": 175
 }

@@ -1,7 +1,7 @@
 {
   "version": "3.0",
-  "keywords_with_signatures_count": 525,
-  "keywords_with_argument_model_count": 525,
+  "keywords_with_signatures_count": 527,
+  "keywords_with_argument_model_count": 527,
   "keywords_without_argument_model": [],
   "keyword_argument_issues": [
     {
@@ -11336,6 +11336,40 @@
             "off"
           ],
           "value_kind": "enum"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "keyword": "ocsp-update.timeout",
+      "sections": [
+        "global"
+      ],
+      "sources": [
+        "dkall",
+        "doc"
+      ],
+      "signature_count": 1,
+      "description_present": true,
+      "doc_argument_count": 0,
+      "doc_argument_value_count": 0,
+      "statement_rule_kind": "",
+      "statement_rule_group": "",
+      "nested_start_index": null,
+      "fixed_slots": [],
+      "signatures": [
+        "ocsp-update.timeout <timeout>"
+      ],
+      "argument_model_present": true,
+      "argument_model_min_args": 1,
+      "argument_model_max_args": 1,
+      "argument_model_slot_count": 1,
+      "argument_model_slots": [
+        {
+          "optional": false,
+          "variadic": false,
+          "enum": [],
+          "value_kind": "generic"
         }
       ],
       "issues": []
@@ -23470,6 +23504,43 @@
           "variadic": false,
           "enum": [],
           "value_kind": "generic"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "keyword": "unresolvable-server-fqdn",
+      "sections": [
+        "global"
+      ],
+      "sources": [
+        "dkall",
+        "doc"
+      ],
+      "signature_count": 1,
+      "description_present": true,
+      "doc_argument_count": 0,
+      "doc_argument_value_count": 0,
+      "statement_rule_kind": "",
+      "statement_rule_group": "",
+      "nested_start_index": null,
+      "fixed_slots": [],
+      "signatures": [
+        "unresolvable-server-fqdn [ fail | warn ]"
+      ],
+      "argument_model_present": true,
+      "argument_model_min_args": 0,
+      "argument_model_max_args": 1,
+      "argument_model_slot_count": 1,
+      "argument_model_slots": [
+        {
+          "optional": true,
+          "variadic": false,
+          "enum": [
+            "fail",
+            "warn"
+          ],
+          "value_kind": "enum"
         }
       ],
       "issues": []

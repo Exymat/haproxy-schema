@@ -1,7 +1,7 @@
 {
   "version": "2.8",
-  "keywords_with_signatures_count": 482,
-  "keywords_with_argument_model_count": 482,
+  "keywords_with_signatures_count": 483,
+  "keywords_with_argument_model_count": 483,
   "keywords_without_argument_model": [],
   "keyword_argument_issues": [
     {
@@ -21708,6 +21708,43 @@
           "variadic": false,
           "enum": [],
           "value_kind": "generic"
+        }
+      ],
+      "issues": []
+    },
+    {
+      "keyword": "unresolvable-server-fqdn",
+      "sections": [
+        "global"
+      ],
+      "sources": [
+        "dkall",
+        "doc"
+      ],
+      "signature_count": 1,
+      "description_present": true,
+      "doc_argument_count": 0,
+      "doc_argument_value_count": 0,
+      "statement_rule_kind": "",
+      "statement_rule_group": "",
+      "nested_start_index": null,
+      "fixed_slots": [],
+      "signatures": [
+        "unresolvable-server-fqdn [ fail | warn ]"
+      ],
+      "argument_model_present": true,
+      "argument_model_min_args": 0,
+      "argument_model_max_args": 1,
+      "argument_model_slot_count": 1,
+      "argument_model_slots": [
+        {
+          "optional": true,
+          "variadic": false,
+          "enum": [
+            "fail",
+            "warn"
+          ],
+          "value_kind": "enum"
         }
       ],
       "issues": []

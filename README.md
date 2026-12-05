@@ -4,9 +4,9 @@
 
 Python package that builds HAProxy **2.6**, **2.8**, **3.0**, **3.2**, and **3.4** schemas, language data, and TextMate grammars from `configuration.txt` and `haproxy -dKall` keyword dumps.
 
-Documentation and keyword dumps were refreshed on **2026-11-01** from the latest
-stable release of each supported OSS branch: **2.6.35**, **2.8.31**, **3.0.30**,
-**3.2.26**, and **3.4.7**. CI pins these releases in
+Documentation and keyword dumps were refreshed on **2026-12-06** from the latest
+stable release of each supported OSS branch: **2.6.37**, **2.8.33**, **3.0.32**,
+**3.2.28**, and **3.4.9**. CI pins these releases in
 [`haproxy-releases.json`](haproxy-releases.json). The official HAPEE **2.6r1**,
 **2.8r1**, **3.0r1**, **3.2r1**, and **3.4r1** manuals were fetched again and
 verified against their pinned checksums. Regenerated artifacts use these manuals
