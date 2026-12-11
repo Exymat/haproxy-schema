@@ -67,6 +67,14 @@ def test_directives_include_hyphen_prefix_keywords() -> None:
     assert "log" in directives
 
 
+def test_schema_directives_include_keyword_starting_with_a_digit() -> None:
+    name = "51degrees-cache-size"
+    schema = HaproxySchema(version="3.4r1", keywords={name: Keyword(name=name, sections=["global"])})
+    grammar = build_tm_language(schema)
+    patterns = grammar["repository"]["schema-directives"]["patterns"]
+    assert any(re.match(pattern["match"], f"{name} 1000") for pattern in patterns)
+
+
 def test_boundary_alt_rejects_hyphenated_prefix_matches() -> None:
     schema = HaproxySchema.from_json(SCHEMA_PATH.read_text(encoding="utf-8"))
     grammar = build_tm_language(schema)

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any, Literal, cast
 
@@ -59,7 +60,7 @@ def _mark_source(schema: HaproxySchema, keyword: str, source: str) -> None:
 
 # Documented tcp rule actions not enumerated in dkall's action registry.
 _TCP_RULE_ACTIONS = {"accept", "reject", "inspect-delay", "expect-proxy"}
-_COMPILE_TIME_DOC_KEYWORD_PREFIXES = ("wurfl-",)
+_COMPILE_TIME_DOC_KEYWORD_PREFIXES = ("51degrees-", "wurfl-")
 
 
 def build_action_groups(doc: DocParseResult, dkall: DkallParseResult) -> dict[str, list[str]]:
@@ -554,13 +555,17 @@ def _add_doc_only_sample_functions(schema: HaproxySchema, doc: DocParseResult) -
         _add_group_name(schema, "sample_fetches", name)
 
 
-def _prune_compile_time_doc_keywords(schema: HaproxySchema, dkall: DkallParseResult) -> None:
-    dkall_keywords = {keyword for keywords in dkall.section_keywords.values() for keyword in keywords}
-    to_remove = [
+def unregistered_compile_time_doc_keywords(names: Iterable[str], dkall: DkallParseResult) -> set[str]:
+    registered = {keyword for keywords in dkall.section_keywords.values() for keyword in keywords}
+    return {
         keyword
-        for keyword in schema.keywords
-        if keyword.startswith(_COMPILE_TIME_DOC_KEYWORD_PREFIXES) and keyword not in dkall_keywords
-    ]
+        for keyword in names
+        if keyword.startswith(_COMPILE_TIME_DOC_KEYWORD_PREFIXES) and keyword not in registered
+    }
+
+
+def _prune_compile_time_doc_keywords(schema: HaproxySchema, dkall: DkallParseResult) -> None:
+    to_remove = unregistered_compile_time_doc_keywords(schema.keywords, dkall)
     if not to_remove:
         return
     for keyword in to_remove:

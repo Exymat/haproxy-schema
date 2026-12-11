@@ -281,6 +281,9 @@ def test_parse_configuration_assigns_chapter_per_global_subsection(tmp_path: Pat
 chroot { <jail dir> | auto }
   Process management description.
 
+51degrees-cache-size <number>
+  Set the size of the converter cache.
+
 3.2. Performance tuning
 -----------------------
 
@@ -313,7 +316,10 @@ httpclient.retries <count>
     assert result.keyword_docs["tune.vars.global-max-size"].chapter == "3.2"
     assert result.keyword_docs["httpclient.retries"].chapter == "3.4"
     assert "tune.vars.global-max-size" in result.global_keywords
-    assert "httpclient.retries" not in result.global_keywords
+    assert "httpclient.retries" in result.global_keywords
+    assert result.keyword_docs["httpclient.retries"].sections == ["global"]
+    assert "51degrees-cache-size" in result.global_keywords
+    assert result.signatures["51degrees-cache-size"] == ["51degrees-cache-size <number>"]
 
 
 def test_parse_configuration_assigns_legacy_httpclient_chapter(tmp_path: Path) -> None:
@@ -363,6 +369,9 @@ httpclient.resolvers.disabled <on|off>
 
     assert result.keyword_docs["httpclient.resolvers.disabled"].chapter == "3.11"
     assert "httpclient.resolvers.disabled <on|off>" in result.signatures["httpclient.resolvers.disabled"]
+    assert "httpclient.resolvers.disabled" in result.global_keywords
+    assert result.keyword_docs["httpclient.resolvers.disabled"].sections == ["global"]
+    assert "peers-only-keyword" not in result.global_keywords
     assert "userlist placeholder" not in result.keyword_docs
 
 

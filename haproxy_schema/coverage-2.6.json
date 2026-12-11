@@ -1,6 +1,10 @@
 {
   "version": "2.6",
   "doc_only_keywords": [
+    "51degrees-cache-size",
+    "51degrees-data-file",
+    "51degrees-property-name-list",
+    "51degrees-property-separator",
     "accept",
     "add-acl",
     "add-header",

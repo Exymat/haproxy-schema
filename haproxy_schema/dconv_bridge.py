@@ -186,7 +186,7 @@ def get_indent(line: str) -> int:
     return indent
 
 
-_KEYWORD_NAME_RE = re.compile(r"^[a-z][a-z0-9_. +\-]*$", re.I)
+_KEYWORD_NAME_RE = re.compile(r"^[0-9]*[a-z][a-z0-9_. +\-]*$", re.I)
 
 
 def is_valid_keyword_name(name: str) -> bool:

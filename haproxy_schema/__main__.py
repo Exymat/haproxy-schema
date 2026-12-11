@@ -221,6 +221,7 @@ def _build_hapee_cmd(args: argparse.Namespace) -> int:
         actions,
         docs_base=release.doc_url,
         include_doc_only_samples=True,
+        edition="hapee",
     )
     if language_out is not None:
         language.write(language_out)

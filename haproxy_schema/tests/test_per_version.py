@@ -83,6 +83,10 @@ def test_merge_schema(version: str) -> None:
     assert schema.keyword_groups.get("http_request_actions")
     assert schema.keyword_groups.get("bind_options") is not None
     assert schema.line_layout.get("prefix_families")
+    assert "httpclient.ssl.verify" in schema.sections["global"].keywords
+    assert schema.keywords["httpclient.ssl.verify"].sections == ["global"]
+    assert "51degrees-cache-size" in doc.global_keywords
+    assert "51degrees-cache-size" not in schema.keywords
     assert "module-load" not in schema.keywords
     assert "module-path" not in schema.keywords
     assert "module-load" not in schema.sections["global"].keywords

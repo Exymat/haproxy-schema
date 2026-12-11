@@ -7643,7 +7643,9 @@
     },
     {
       "keyword": "httpclient.resolvers.disabled",
-      "sections": [],
+      "sections": [
+        "global"
+      ],
       "sources": [
         "dkall",
         "doc"
@@ -7675,7 +7677,9 @@
     },
     {
       "keyword": "httpclient.resolvers.id",
-      "sections": [],
+      "sections": [
+        "global"
+      ],
       "sources": [
         "dkall",
         "doc"
@@ -7707,7 +7711,9 @@
     },
     {
       "keyword": "httpclient.resolvers.prefer",
-      "sections": [],
+      "sections": [
+        "global"
+      ],
       "sources": [
         "dkall",
         "doc"
@@ -7739,7 +7745,9 @@
     },
     {
       "keyword": "httpclient.retries",
-      "sections": [],
+      "sections": [
+        "global"
+      ],
       "sources": [
         "dkall",
         "doc"
@@ -7771,7 +7779,9 @@
     },
     {
       "keyword": "httpclient.ssl.ca-file",
-      "sections": [],
+      "sections": [
+        "global"
+      ],
       "sources": [
         "dkall",
         "doc"
@@ -7803,7 +7813,9 @@
     },
     {
       "keyword": "httpclient.ssl.verify",
-      "sections": [],
+      "sections": [
+        "global"
+      ],
       "sources": [
         "dkall",
         "doc"
@@ -7838,7 +7850,9 @@
     },
     {
       "keyword": "httpclient.timeout.connect",
-      "sections": [],
+      "sections": [
+        "global"
+      ],
       "sources": [
         "dkall",
         "doc"

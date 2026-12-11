@@ -211,12 +211,6 @@ def _walk_chapter3_globals(
     return merged
 
 
-def _httpclient_tuning_section(layout: DocLayout) -> str:
-    """Doc section id for global HTTPClient tuning keywords."""
-    # 3.2+ documents HTTPClient under 3.4; legacy 2.x/3.0 docs use 3.11.
-    return "3.11" if layout.standalone == "chapter3" else "3.4"
-
-
 def _extract_4_1_matrix(
     lines: list[str], start_idx: int, end_idx: int
 ) -> tuple[dict[str, set[str]], set[str], set[str]]:
@@ -565,6 +559,12 @@ def parse_configuration_lines(
     global_doc_chapters: frozenset[str] = GLOBAL_DOC_CHAPTERS,
     reference_doc_path: Path | None = None,
 ) -> DocParseResult:
+    # HTTPClient tuning belongs to global and moved from 3.11 to 3.4.
+    global_doc_chapters = global_doc_chapters | {
+        chapter
+        for chapter, title, _ in _iter_body_headings(lines)
+        if chapter.startswith("3.") and _normalize_heading_title(title) == "httpclient tuning"
+    }
     extra_global_chapters = tuple(
         chapter
         for chapter in sorted(global_doc_chapters - GLOBAL_DOC_CHAPTERS, key=lambda c: [int(p) for p in c.split(".")])
@@ -599,9 +599,7 @@ def parse_configuration_lines(
         else {name: set() for name in ACTION_MATRIX_GROUP_KEYS}
     )
 
-    # Only 3.1-3.3 directives belong in the HAProxy "global" section (not peers, userlists, etc.).
     global_docs = _walk_chapter3_globals(lines, extra_chapters=extra_global_chapters)
-    other_chapter3_docs = _walk_chapter_section(lines, _httpclient_tuning_section(layout))
     if layout.actions == "modern":
         proxy_docs_end = section_43
     else:
@@ -613,7 +611,6 @@ def parse_configuration_lines(
         }
     result.proxy_keywords = set(proxy_docs.keys())
     _merge_keyword_docs(result.keyword_docs, global_docs)
-    _merge_keyword_docs(result.keyword_docs, other_chapter3_docs)
     _merge_keyword_docs(result.keyword_docs, proxy_docs, prefer_source_description=True)
 
     filter_directive_docs = _walk_filter_directive_docs(lines)

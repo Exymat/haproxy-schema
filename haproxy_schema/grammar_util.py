@@ -4,7 +4,7 @@ import re
 
 from .schema import HaproxySchema
 
-_DIRECTIVE_NAME_RE = re.compile(r"^[a-z][a-z0-9_.-]*$", re.IGNORECASE)
+_DIRECTIVE_NAME_RE = re.compile(r"^[0-9]*[a-z][a-z0-9_.-]*$", re.IGNORECASE)
 
 _ACTION_GROUP_KEYS = (
     "http_request_actions",

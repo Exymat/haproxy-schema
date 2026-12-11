@@ -248,6 +248,15 @@ def test_merge_schema_prunes_unsupported_compile_time_doc_keywords() -> None:
     schema = merge_schema(version, doc, dkall, dkall_package_dir=dkall_dump(version).parent)
 
     assert "wurfl-data-file" not in schema.keywords
+    name = "51degrees-data-file"
+    assert name in doc.global_keywords
+    assert name not in schema.keywords
+    assert name not in build_language_data(version, doc, dkall, {}).keywords
+
+    dkall.section_keywords["global"].add(name)
+    schema = merge_schema(version, doc, dkall, dkall_package_dir=dkall_dump(version).parent)
+    assert name in schema.sections["global"].keywords
+    assert name in build_language_data(version, doc, dkall, {}).keywords
 
 
 def test_line_option_docs_metadata_and_structured_branches() -> None:

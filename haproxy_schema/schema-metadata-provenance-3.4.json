@@ -7,271 +7,271 @@
       "bind": {
         "anchor": "int str2listener(",
         "origin": "extracted",
-        "source": "..\\haproxy_git\\haproxy-3.4\\src\\cfgparse.c",
+        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\cfgparse.c",
         "symbol": "str2sa_range"
       },
       "log": {
         "anchor": "parse the target address",
         "origin": "extracted",
-        "source": "..\\haproxy_git\\haproxy-3.4\\src\\log.c",
+        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\log.c",
         "symbol": "str2sa_range"
       },
       "server": {
         "anchor": "several ways to check the port component",
         "origin": "extracted",
-        "source": "..\\haproxy_git\\haproxy-3.4\\src\\server.c",
+        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\server.c",
         "symbol": "str2sa_range"
       },
       "serverSocks4": {
         "anchor": "Parse the \"socks4\" server keyword",
         "origin": "extracted",
-        "source": "..\\haproxy_git\\haproxy-3.4\\src\\server.c",
+        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\server.c",
         "symbol": "str2sa_range"
       },
       "serverSource": {
         "anchor": "Parse the \"source\" server keyword",
         "origin": "extracted",
-        "source": "..\\haproxy_git\\haproxy-3.4\\src\\server.c",
+        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\server.c",
         "symbol": "str2sa_range"
       },
       "serverUsesrc": {
         "anchor": "strcmp(args[*cur_arg + 1], \"clientip\")",
         "origin": "extracted",
-        "source": "..\\haproxy_git\\haproxy-3.4\\src\\server.c",
+        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\server.c",
         "symbol": "str2sa_range"
       },
       "source": {
         "anchor": "\"source\", \"usesrc\", \"interface\"",
         "origin": "extracted",
-        "source": "..\\haproxy_git\\haproxy-3.4\\src\\cfgparse-listen.c",
+        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\cfgparse-listen.c",
         "symbol": "str2sa_range"
       },
       "tcpCheckAddr": {
         "anchor": "strcmp(args[cur_arg], \"addr\") == 0",
         "origin": "extracted",
-        "source": "..\\haproxy_git\\haproxy-3.4\\src\\tcpcheck.c",
+        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\tcpcheck.c",
         "symbol": "str2sa_range"
       }
     },
     "converter_min_args.ipmask": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\sample.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\sample.c",
       "symbol": "ipmask"
     },
     "converter_min_args.map": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map"
     },
     "converter_min_args.map_beg": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_beg"
     },
     "converter_min_args.map_beg_int": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_beg_int"
     },
     "converter_min_args.map_beg_ip": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_beg_ip"
     },
     "converter_min_args.map_beg_key": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_beg_key"
     },
     "converter_min_args.map_dir": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_dir"
     },
     "converter_min_args.map_dir_int": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_dir_int"
     },
     "converter_min_args.map_dir_ip": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_dir_ip"
     },
     "converter_min_args.map_dir_key": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_dir_key"
     },
     "converter_min_args.map_dom": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_dom"
     },
     "converter_min_args.map_dom_int": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_dom_int"
     },
     "converter_min_args.map_dom_ip": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_dom_ip"
     },
     "converter_min_args.map_dom_key": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_dom_key"
     },
     "converter_min_args.map_end": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_end"
     },
     "converter_min_args.map_end_int": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_end_int"
     },
     "converter_min_args.map_end_ip": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_end_ip"
     },
     "converter_min_args.map_end_key": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_end_key"
     },
     "converter_min_args.map_int": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_int"
     },
     "converter_min_args.map_int_int": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_int_int"
     },
     "converter_min_args.map_int_ip": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_int_ip"
     },
     "converter_min_args.map_int_key": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_int_key"
     },
     "converter_min_args.map_ip": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_ip"
     },
     "converter_min_args.map_ip_int": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_ip_int"
     },
     "converter_min_args.map_ip_ip": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_ip_ip"
     },
     "converter_min_args.map_ip_key": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_ip_key"
     },
     "converter_min_args.map_reg": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_reg"
     },
     "converter_min_args.map_reg_int": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_reg_int"
     },
     "converter_min_args.map_reg_ip": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_reg_ip"
     },
     "converter_min_args.map_reg_key": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_reg_key"
     },
     "converter_min_args.map_regm": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_regm"
     },
     "converter_min_args.map_str": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_str"
     },
     "converter_min_args.map_str_int": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_str_int"
     },
     "converter_min_args.map_str_ip": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_str_ip"
     },
     "converter_min_args.map_str_key": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_str_key"
     },
     "converter_min_args.map_sub": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_sub"
     },
     "converter_min_args.map_sub_int": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_sub_int"
     },
     "converter_min_args.map_sub_ip": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_sub_ip"
     },
     "converter_min_args.map_sub_key": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\map.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\map.c",
       "symbol": "map_sub_key"
     },
     "fetch_min_args.payload_lv": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\payload.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\payload.c",
       "symbol": "payload_lv"
     },
     "fetch_min_args.req.payload_lv": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\payload.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\payload.c",
       "symbol": "req.payload_lv"
     },
     "fetch_min_args.res.payload_lv": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\payload.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\payload.c",
       "symbol": "res.payload_lv"
     },
     "sample_casts": {
       "origin": "extracted",
       "rule": "non-NULL matrix cells are legal casts; c_none is a no-op legal cast",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\sample.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\sample.c",
       "symbol": "sample_casts"
     },
     "sample_types": {
       "origin": "extracted",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\sample.c",
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\sample.c",
       "symbol": "smp_to_type"
     },
     "semantic_groups": {
@@ -304,13 +304,13 @@
       "http_auth": {
         "argument_type": "USR",
         "origin": "extracted",
-        "source": "..\\haproxy_git\\haproxy-3.4\\src\\http_fetch.c",
+        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\http_fetch.c",
         "symbol": "http_auth"
       },
       "http_auth_group": {
         "argument_type": "USR",
         "origin": "extracted",
-        "source": "..\\haproxy_git\\haproxy-3.4\\src\\http_fetch.c",
+        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\http_fetch.c",
         "symbol": "http_auth_group"
       }
     },
@@ -332,7 +332,7 @@
       "origin": "extracted",
       "parser": "parse_logger",
       "rule": "string literals compared against args[1] are log target aliases",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\log.c"
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\log.c"
     },
     "validation_rules.logformat_stop_tokens": {
       "accepted": false,
@@ -343,17 +343,17 @@
     "validation_rules.special_argument_rules.cookie": {
       "origin": "extracted",
       "parser": "cookie",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\cfgparse-listen.c"
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\cfgparse-listen.c"
     },
     "validation_rules.special_argument_rules.http-send-name-header": {
       "origin": "extracted",
       "parser": "http-send-name-header",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\cfgparse-listen.c"
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\cfgparse-listen.c"
     },
     "validation_rules.special_argument_rules.option mysql-check": {
       "origin": "extracted",
       "parser": "proxy_parse_mysql_check_opt",
-      "source": "..\\haproxy_git\\haproxy-3.4\\src\\tcpcheck.c"
+      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.4\\src\\tcpcheck.c"
     }
   },
   "version": "3.4"

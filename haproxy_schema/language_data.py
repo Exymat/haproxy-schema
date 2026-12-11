@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 from urllib.parse import quote
 import json
 
@@ -11,7 +11,7 @@ from .dkall_parser import DkallParseResult, parse_dkall
 from .dkall_supplement import supplement_missing_tls_options
 from .doc_parser import DocParseResult, SECTIONS_MATRIX, parse_configuration
 from .enterprise_overlays import enterprise_module_docs_url
-from .merge import build_action_groups
+from .merge import build_action_groups, unregistered_compile_time_doc_keywords
 from .sample_doc_parser import is_sample_name
 
 
@@ -224,6 +224,7 @@ def build_language_data(
     *,
     docs_base: str | None = None,
     include_doc_only_samples: bool = False,
+    edition: Literal["oss", "hapee"] = "oss",
 ) -> HaproxyLanguageData:
     resolved_docs_base = (docs_base or f"https://docs.haproxy.org/{version}/configuration.html").rstrip("/")
     data = HaproxyLanguageData(version=version, docsBaseUrl=resolved_docs_base)
@@ -248,7 +249,15 @@ def build_language_data(
             for param in arguments
         ]
 
+    unavailable = set()
+    if edition == "oss":
+        unavailable = unregistered_compile_time_doc_keywords(
+            (name for name in doc.keyword_docs if name.startswith("51degrees-")),
+            dkall,
+        )
     for name, kdoc in sorted(doc.keyword_docs.items()):
+        if name in unavailable:
+            continue
         sections = list(kdoc.sections)
         signatures = kdoc.signatures or [name]
         chapter = kdoc.chapter or (
