@@ -724,7 +724,14 @@ def build_repository(schema: HaproxySchema) -> dict[str, Any]:
     )
 
     return {
-        "comments": {"patterns": [{"name": _COMMENT, "match": r"(?<!\\)#.*$"}]},
+        "comments": {
+            "patterns": [
+                # A line whose first non-space character is # is entirely a comment.
+                # Anchoring it at column 0 lets the tokenizer stop before any other rule.
+                {"name": _COMMENT, "match": r"^[ \t]*#.*$"},
+                {"name": _COMMENT, "match": r"(?<!\\)#.*$"},
+            ]
+        },
         "environment-variables": {
             "patterns": [{"name": "variable.other.environment.haproxy",
                           "match": r"\$(?:\{[A-Za-z_]\w*[^}]*\}|[A-Za-z_]\w*)"}]
@@ -969,7 +976,11 @@ def build_repository(schema: HaproxySchema) -> dict[str, Any]:
             "patterns": [
                 {
                     "name": _STRING,
-                    "match": r"\b[\w.-]+\.(?:lua|pem|crt|key|cfg|txt|json|xml|html|so|bin)\b",
+                    # `[\w.-]+\.` backtracks on dotted names and delays trailing comments.
+                    "match": (
+                        r"(?<![\w.-])[\w-]+(?:\.[\w-]+){0,6}\."
+                        r"(?:lua|pem|crt|key|cfg|txt|json|xml|html|so|bin)(?![\w.-])"
+                    ),
                 }
             ]
         },

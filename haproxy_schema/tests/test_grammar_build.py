@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import tempfile
+import time
 from copy import deepcopy
 from pathlib import Path
 
@@ -224,9 +225,10 @@ def test_sample_expressions_support_nested_brackets() -> None:
 def test_directive_value_and_escaped_comment_regressions() -> None:
     schema = HaproxySchema.from_json(SCHEMA_PATH.read_text(encoding="utf-8"))
     repo = build_tm_language(schema)["repository"]
-    comment = repo["comments"]["patterns"][0]["match"]
-    assert re.search(comment, "value # comment")
-    assert not re.search(comment, r"value \# literal")
+    line_comment, inline_comment = (pattern["match"] for pattern in repo["comments"]["patterns"])
+    assert re.search(line_comment, "    # whole line")
+    assert re.search(inline_comment, "value # comment")
+    assert not re.search(inline_comment, r"value \# literal")
     directive = repo["schema-directives"]["patterns"][0]["match"]
     assert re.search(directive, "    timeout client 5s")
     assert re.search(directive, "http-request set-header X-Label timeout").group(0) == "http-request"
@@ -235,6 +237,13 @@ def test_directive_value_and_escaped_comment_regressions() -> None:
     assert {"include": "#environment-variables"} in double["patterns"]
     assert {"include": "#escapes"} in double["patterns"]
     assert {"include": "#escapes"} not in single["patterns"]
+    filename = repo["filenames"]["patterns"][0]["match"]
+    assert r"[\w.-]+\." not in filename
+    assert re.search(filename, "file.name.cfg")
+    assert re.search(filename, "/etc/haproxy/cert.pem")
+    started = time.perf_counter()
+    assert re.search(filename, "a." * 4000) is None
+    assert time.perf_counter() - started < 0.05
     env = repo["environment-variables"]["patterns"][0]["match"]
     assert re.fullmatch(env, "$CONFIG_DIR")
     assert re.fullmatch(env, "${CONFIG_DIR}")
