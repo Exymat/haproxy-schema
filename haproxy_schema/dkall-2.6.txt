@@ -1,6 +1,6 @@
 # HAProxy keyword dump for schema tooling (dkall)
-# Generated: 2026-12-05T23:45:07Z
-# Binary: HAProxy version 2.6.37 2026/11/27 - https://haproxy.org/
+# Generated: 2026-12-25T17:51:39Z
+# Binary: HAProxy version 2.6.39-5458b68 2026/12/23 - https://haproxy.org/
 # Command: /mnt/c/Users/albin/Documents/projects/haproxy/haproxy_git/haproxy-2.6/haproxy -dKall -q -c -f /mnt/c/Users/albin/Documents/projects/haproxy/haproxy_git/haproxy-2.6/tests/conf/basic-check.cfg
 # Target schema version label: 2.6
 # List of registered ACL keywords:

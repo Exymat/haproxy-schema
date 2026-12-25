@@ -88,3 +88,45 @@ def test_hapee_3_2_adds_waf_profiles_captcha_options_and_rhi() -> None:
     assert enterprise_module_docs_url("rhi-announce").endswith(
         "route-health-injection/#rhi-announce"
     )
+    assert "udp-request" not in doc.section_keywords["udp-lb"]
+    assert "opentelemetry" in dkall.filters
+    assert "51degrees-update" in doc.section_keywords["global"]
+    assert "callback-token" not in doc.section_keywords["captcha"]
+
+
+def test_hapee_3_4_adds_module_keywords_missing_from_the_core_manual() -> None:
+    doc = DocParseResult()
+    dkall = DkallParseResult()
+    apply_enterprise_module_overlays("3.4r1", doc, dkall)
+    assert "51d-set-property-vars" in doc.action_matrix["http_request_actions"]
+    assert "51degrees-update" in doc.section_keywords["global"]
+    assert {"iwe body-limit", "iwe xml-levels", "iwe max-matches-processed", "crs rules-file"} <= doc.section_keywords[
+        "waf-profile"
+    ]
+    assert {"iwe body-limit", "crs max-cpu-usage", "use-large-buffer"} <= doc.section_keywords["waf-global"]
+    assert {"body-limit", "json-levels"} <= doc.section_keywords["waf-global"]
+    assert {"udp-request", "udp-check", "timeout check", "track"} <= doc.section_keywords["udp-lb"]
+    assert "req.payload" in doc.sample_reference.fetches
+    assert "opentelemetry" in dkall.filters
+    assert {
+        "callback-token",
+        "callback-token-lf",
+        "callback-valid-time",
+        "cookie-name",
+        "cust-html-file-lf",
+        "log-level",
+        "altcha-challenge-url",
+        "cap-verify-url",
+    } <= doc.section_keywords["captcha"]
+    assert "captcha" in doc.action_matrix["http_response_actions"]
+    assert "captcha.callback_token" in doc.sample_reference.fetches
+    assert "update" in doc.section_keywords["crt-store"]
+    assert doc.keyword_docs["htmldom"].signatures
+    assert "mode relaxed|strict" in doc.keyword_docs["htmldom"].signatures[0]
+    assert enterprise_module_docs_url("opentelemetry").endswith("/opentelemetry/")
+    assert enterprise_module_docs_url("iwe body-limit").startswith(
+        "https://customer-docs.haproxy.com/web-application-firewall/"
+    )
+    assert enterprise_module_docs_url("update").endswith("crt-store-updates/#update")
+    assert enterprise_module_docs_url("51degrees-update").endswith("51degrees/#51degrees-update")
+    assert enterprise_module_docs_url("udp-request").endswith("udp-load-balancing/reference/#udp-request")

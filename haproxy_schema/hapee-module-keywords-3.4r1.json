@@ -1,0 +1,31 @@
+{
+  "version": "3.4r1",
+  "http_request_actions": ["51d-set-property-vars", "waf-evaluate"],
+  "http_response_actions": ["captcha"],
+  "filters": ["htmldom", "opentelemetry", "waf", "botmgmt"],
+  "global": ["51degrees-update"],
+  "udp-lb": ["udp-request", "udp-check", "timeout check", "track"],
+  "waf-profile": [
+    "body-limit",
+    "iwe body-limit",
+    "iwe xml-levels",
+    "iwe max-matches-processed",
+    "crs rules-file"
+  ],
+  "waf-global": ["json-levels", "iwe body-limit", "crs max-cpu-usage"],
+  "captcha": [
+    "callback-token",
+    "callback-token-lf",
+    "callback-valid-time",
+    "cookie-name",
+    "cust-html-file-lf",
+    "log-level",
+    "altcha-challenge-url",
+    "altcha-verify-url",
+    "altcha-js-url",
+    "cap-challenge-url",
+    "cap-verify-url"
+  ],
+  "crt-store": ["update"],
+  "sample_fetches": ["captcha.callback_token", "req.payload", "req.len"]
+}

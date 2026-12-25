@@ -1,6 +1,6 @@
 # HAProxy keyword dump for schema tooling (dkall)
-# Generated: 2026-12-05T23:45:09Z
-# Binary: HAProxy version 3.4.9 2026/11/26 - https://haproxy.org/
+# Generated: 2026-12-25T17:57:30Z
+# Binary: HAProxy version 3.4.11-d76dac1 2026/12/23 - https://haproxy.org/
 # Command: /mnt/c/Users/albin/Documents/projects/haproxy/haproxy_git/haproxy-3.4/haproxy -dKall -q -c -f /mnt/c/Users/albin/Documents/projects/haproxy/haproxy_git/haproxy-3.4/tests/conf/basic-check.cfg
 # Target schema version label: 3.4
 # List of registered ACL keywords:
@@ -120,6 +120,9 @@ global
 	jwt.decrypt_enc_list
 	key-base
 	localpeer
+	lua-load
+	lua-load-per-thread
+	lua-prepend-path
 	master-worker
 	max-threads-per-group
 	maxsslconn
@@ -226,6 +229,16 @@ global
 	tune.idletimer
 	tune.listener.default-shards
 	tune.listener.multi-queue
+	tune.lua.bool-sample-conversion
+	tune.lua.burst-timeout
+	tune.lua.forced-yield
+	tune.lua.log.loggers
+	tune.lua.log.stderr
+	tune.lua.maxmem
+	tune.lua.openlibs
+	tune.lua.service-timeout
+	tune.lua.session-timeout
+	tune.lua.task-timeout
 	tune.max-checks-per-thread
 	tune.max-rules-at-once
 	tune.maxaccept
@@ -240,6 +253,51 @@ global
 	tune.pool-high-fd-ratio
 	tune.pool-low-fd-ratio
 	tune.pt.zero-copy-forwarding
+	tune.quic.be.cc.cubic-min-losses
+	tune.quic.be.cc.hystart
+	tune.quic.be.cc.max-frame-loss
+	tune.quic.be.cc.max-win-size
+	tune.quic.be.cc.reorder-ratio
+	tune.quic.be.max-idle-timeout
+	tune.quic.be.sec.glitches-threshold
+	tune.quic.be.stream.data-ratio
+	tune.quic.be.stream.max-concurrent
+	tune.quic.be.stream.rxbuf
+	tune.quic.be.tx.pacing
+	tune.quic.be.tx.udp-gso
+	tune.quic.cc-hystart
+	tune.quic.cc.cubic.min-losses
+	tune.quic.disable-tx-pacing
+	tune.quic.disable-udp-gso
+	tune.quic.fe.cc.cubic-min-losses
+	tune.quic.fe.cc.hystart
+	tune.quic.fe.cc.max-frame-loss
+	tune.quic.fe.cc.max-win-size
+	tune.quic.fe.cc.reorder-ratio
+	tune.quic.fe.max-idle-timeout
+	tune.quic.fe.sec.glitches-threshold
+	tune.quic.fe.sec.retry-threshold
+	tune.quic.fe.sock-per-conn
+	tune.quic.fe.stream.data-ratio
+	tune.quic.fe.stream.max-concurrent
+	tune.quic.fe.stream.max-total
+	tune.quic.fe.stream.rxbuf
+	tune.quic.fe.tx.pacing
+	tune.quic.fe.tx.udp-gso
+	tune.quic.frontend.default-max-window-size
+	tune.quic.frontend.glitches-threshold
+	tune.quic.frontend.max-data-size
+	tune.quic.frontend.max-idle-timeout
+	tune.quic.frontend.max-streams-bidi
+	tune.quic.frontend.max-tx-mem
+	tune.quic.frontend.stream-data-ratio
+	tune.quic.listen
+	tune.quic.max-frame-loss
+	tune.quic.mem.tx-max
+	tune.quic.reorder-ratio
+	tune.quic.retry-threshold
+	tune.quic.socket-owner
+	tune.quic.zero-copy-fwd-send
 	tune.rcvbuf.backend
 	tune.rcvbuf.client
 	tune.rcvbuf.frontend
@@ -278,6 +336,8 @@ global
 	tune.vars.reqres-max-size
 	tune.vars.sess-max-size
 	tune.vars.txn-max-size
+	tune.zlib.memlevel
+	tune.zlib.windowsize
 	unresolvable-server-fqdn
 	unsetenv
 	warn-blocked-traffic-after
@@ -305,6 +365,7 @@ listen
 	http-error
 	log-steps
 	max-keep-alive-queue
+	quic-initial
 	rate-limit
 	retry-on
 	srvtcpka-cnt
@@ -340,6 +401,9 @@ listen
 	bind <addr> nice +1
 	bind <addr> process +1
 	bind <addr> proto +1
+	bind <addr> quic-cc-algo +1
+	bind <addr> quic-force-retry
+	bind <addr> quic-socket +1
 	bind <addr> severity-output +1
 	bind <addr> shards +1
 	bind <addr> tcp-md5sig +1
@@ -484,6 +548,7 @@ listen
 	server <name> <addr> port +1
 	server <name> <addr> proto +1
 	server <name> <addr> proxy-v2-options +1
+	server <name> <addr> quic-cc-algo +1
 	server <name> <addr> redir +1
 	server <name> <addr> renegotiate
 	server <name> <addr> resolve-net +1
@@ -595,6 +660,7 @@ listen
 	tcp-request session unset-var*
 	tcp-request content do-log
 	tcp-request content do-resolve*
+	tcp-request content ot-group
 	tcp-request content sc-add-gpc*
 	tcp-request content sc-inc-gpc*
 	tcp-request content sc-inc-gpc0*
@@ -625,6 +691,7 @@ listen
 	tcp-request content unset-var*
 	tcp-request content use-service
 	tcp-response content do-log
+	tcp-response content ot-group
 	tcp-response content sc-add-gpc*
 	tcp-response content sc-inc-gpc*
 	tcp-response content sc-inc-gpc0*
@@ -660,6 +727,7 @@ listen
 	http-request do-resolve*
 	http-request early-hint
 	http-request normalize-uri
+	http-request ot-group
 	http-request pause
 	http-request redirect
 	http-request reject
@@ -723,6 +791,7 @@ listen
 	http-response del-map*
 	http-response deny
 	http-response do-log
+	http-response ot-group
 	http-response pause
 	http-response redirect
 	http-response replace-header
@@ -763,6 +832,7 @@ listen
 	http-after-response del-headers-bin
 	http-after-response del-map*
 	http-after-response do-log
+	http-after-response ot-group
 	http-after-response replace-header
 	http-after-response replace-value
 	http-after-response sc-add-gpc*
@@ -959,6 +1029,7 @@ show peers [WORKER]
 show pools [WORKER] 
 show proc [MASTER] 
 show profiling [WORKER] 
+show quic [WORKER] 
 show resolvers [WORKER] 
 show schema json [WORKER] 
 show servers conn [WORKER] 
@@ -1206,6 +1277,7 @@ comp-req [COMP]
 comp-res [COMP]
 compression [COMP]
 fcgi-app [FCGI]
+opentracing [OT]
 spoe [SPOE]
 trace [TRACE]
 # List of registered sample fetch functions:
@@ -1794,3 +1866,4 @@ trace [TRACE]
 [ Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y . Y ] wait_end: bool
 [ Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y Y . Y ] waiting_entity: str
 # List of registered service names:
+prometheus-exporter

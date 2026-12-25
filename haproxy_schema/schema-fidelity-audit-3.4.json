@@ -1,7 +1,7 @@
 {
   "version": "3.4",
-  "keywords_with_signatures_count": 652,
-  "keywords_with_argument_model_count": 652,
+  "keywords_with_signatures_count": 654,
+  "keywords_with_argument_model_count": 654,
   "keywords_without_argument_model": [],
   "keyword_argument_issues": [
     {
@@ -3766,7 +3766,7 @@
         "doc"
       ],
       "signature_count": 1,
-      "description_present": false,
+      "description_present": true,
       "doc_argument_count": 0,
       "doc_argument_value_count": 0,
       "statement_rule_kind": "",
@@ -7200,6 +7200,54 @@
       "issues": []
     },
     {
+      "keyword": "http-check set-vars-from-map",
+      "sections": [
+        "backend",
+        "defaults",
+        "healthcheck",
+        "listen"
+      ],
+      "sources": [
+        "doc"
+      ],
+      "signature_count": 1,
+      "description_present": true,
+      "doc_argument_count": 0,
+      "doc_argument_value_count": 0,
+      "statement_rule_kind": "",
+      "statement_rule_group": "",
+      "nested_start_index": null,
+      "fixed_slots": [],
+      "signatures": [
+        "http-check set-vars-from-map(<scope>,<map-file>[,<type>])"
+      ],
+      "argument_model_present": true,
+      "argument_model_min_args": 2,
+      "argument_model_max_args": 3,
+      "argument_model_slot_count": 3,
+      "argument_model_slots": [
+        {
+          "optional": false,
+          "variadic": false,
+          "enum": [],
+          "value_kind": "generic"
+        },
+        {
+          "optional": false,
+          "variadic": false,
+          "enum": [],
+          "value_kind": "path"
+        },
+        {
+          "optional": true,
+          "variadic": false,
+          "enum": [],
+          "value_kind": "generic"
+        }
+      ],
+      "issues": []
+    },
+    {
       "keyword": "http-check unset-var",
       "sections": [
         "backend",
@@ -9433,6 +9481,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -9484,6 +9533,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -9535,6 +9585,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -16580,6 +16631,7 @@
       "keyword": "quic-cc-algo",
       "sections": [],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 0,
@@ -16620,6 +16672,7 @@
       "keyword": "quic-force-retry",
       "sections": [],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 0,
@@ -16646,6 +16699,7 @@
         "listen"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -16677,6 +16731,7 @@
       "keyword": "quic-socket",
       "sections": [],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 0,
@@ -21504,6 +21559,54 @@
       "issues": []
     },
     {
+      "keyword": "tcp-check set-vars-from-map",
+      "sections": [
+        "backend",
+        "defaults",
+        "healthcheck",
+        "listen"
+      ],
+      "sources": [
+        "doc"
+      ],
+      "signature_count": 1,
+      "description_present": true,
+      "doc_argument_count": 0,
+      "doc_argument_value_count": 0,
+      "statement_rule_kind": "",
+      "statement_rule_group": "",
+      "nested_start_index": null,
+      "fixed_slots": [],
+      "signatures": [
+        "tcp-check set-vars-from-map(<scope>,<map-file>[,<type>])"
+      ],
+      "argument_model_present": true,
+      "argument_model_min_args": 2,
+      "argument_model_max_args": 3,
+      "argument_model_slot_count": 3,
+      "argument_model_slots": [
+        {
+          "optional": false,
+          "variadic": false,
+          "enum": [],
+          "value_kind": "generic"
+        },
+        {
+          "optional": false,
+          "variadic": false,
+          "enum": [],
+          "value_kind": "path"
+        },
+        {
+          "optional": true,
+          "variadic": false,
+          "enum": [],
+          "value_kind": "generic"
+        }
+      ],
+      "issues": []
+    },
+    {
       "keyword": "tcp-check unset-var",
       "sections": [
         "backend",
@@ -24399,6 +24502,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -24435,6 +24539,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -24468,6 +24573,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -24501,6 +24607,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -24537,6 +24644,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -24574,6 +24682,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -24607,6 +24716,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -24678,6 +24788,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -24711,6 +24822,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -24744,6 +24856,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25256,6 +25369,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25289,6 +25403,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25325,6 +25440,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25358,6 +25474,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25391,6 +25508,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25424,6 +25542,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25457,6 +25576,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25490,6 +25610,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25523,6 +25644,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25556,6 +25678,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25589,6 +25712,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25625,6 +25749,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25661,6 +25786,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25697,6 +25823,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25730,6 +25857,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25756,6 +25884,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25782,6 +25911,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25815,6 +25945,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25851,6 +25982,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25884,6 +26016,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25917,6 +26050,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25950,6 +26084,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -25983,6 +26118,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26016,6 +26152,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26049,6 +26186,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26085,6 +26223,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26118,6 +26257,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26151,6 +26291,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26184,6 +26325,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26217,6 +26359,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26253,6 +26396,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26289,6 +26433,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26322,6 +26467,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26355,6 +26501,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26388,6 +26535,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26421,6 +26569,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26454,6 +26603,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26487,6 +26637,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26520,6 +26671,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26556,6 +26708,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26589,6 +26742,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26622,6 +26776,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26655,6 +26810,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26688,6 +26844,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -26724,6 +26881,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -28037,6 +28195,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -28070,6 +28229,7 @@
         "global"
       ],
       "sources": [
+        "dkall",
         "doc"
       ],
       "signature_count": 1,
@@ -29533,8 +29693,8 @@
       "signature_count": 1,
       "description_present": true,
       "contexts": [],
-      "takes_value_expected": false,
-      "in_schema_value_group": false,
+      "takes_value_expected": true,
+      "in_schema_value_group": true,
       "issues": []
     },
     {
@@ -29553,8 +29713,8 @@
       "signature_count": 1,
       "description_present": true,
       "contexts": [],
-      "takes_value_expected": false,
-      "in_schema_value_group": false,
+      "takes_value_expected": true,
+      "in_schema_value_group": true,
       "issues": []
     },
     {
@@ -31055,8 +31215,8 @@
       "signature_count": 1,
       "description_present": true,
       "contexts": [],
-      "takes_value_expected": false,
-      "in_schema_value_group": false,
+      "takes_value_expected": true,
+      "in_schema_value_group": true,
       "issues": []
     },
     {
@@ -40270,15 +40430,15 @@
   "group_sync": [
     {
       "name": "bind_options",
-      "schema_count": 78,
-      "source_count": 78,
+      "schema_count": 81,
+      "source_count": 81,
       "missing_from_schema": [],
       "extra_in_schema": []
     },
     {
       "name": "server_options",
-      "schema_count": 125,
-      "source_count": 125,
+      "schema_count": 126,
+      "source_count": 126,
       "missing_from_schema": [],
       "extra_in_schema": []
     },
@@ -40291,36 +40451,36 @@
     },
     {
       "name": "http_request_actions",
-      "schema_count": 80,
-      "source_count": 80,
+      "schema_count": 81,
+      "source_count": 81,
       "missing_from_schema": [],
       "extra_in_schema": []
     },
     {
       "name": "http_response_actions",
-      "schema_count": 47,
-      "source_count": 47,
+      "schema_count": 48,
+      "source_count": 48,
       "missing_from_schema": [],
       "extra_in_schema": []
     },
     {
       "name": "http_after_response_actions",
-      "schema_count": 26,
-      "source_count": 26,
+      "schema_count": 27,
+      "source_count": 27,
       "missing_from_schema": [],
       "extra_in_schema": []
     },
     {
       "name": "tcp_request_actions",
-      "schema_count": 43,
-      "source_count": 43,
+      "schema_count": 44,
+      "source_count": 44,
       "missing_from_schema": [],
       "extra_in_schema": []
     },
     {
       "name": "tcp_response_actions",
-      "schema_count": 22,
-      "source_count": 22,
+      "schema_count": 23,
+      "source_count": 23,
       "missing_from_schema": [],
       "extra_in_schema": []
     },
@@ -40354,15 +40514,15 @@
     },
     {
       "name": "filters",
-      "schema_count": 9,
-      "source_count": 9,
+      "schema_count": 10,
+      "source_count": 10,
       "missing_from_schema": [],
       "extra_in_schema": []
     },
     {
       "name": "services",
-      "schema_count": 0,
-      "source_count": 0,
+      "schema_count": 1,
+      "source_count": 1,
       "missing_from_schema": [],
       "extra_in_schema": []
     }
@@ -40377,15 +40537,15 @@
     },
     {
       "name": "bind_options_with_value",
-      "schema_count": 51,
-      "source_count": 51,
+      "schema_count": 53,
+      "source_count": 53,
       "missing_from_schema": [],
       "extra_in_schema": []
     },
     {
       "name": "server_options_with_value",
-      "schema_count": 73,
-      "source_count": 72,
+      "schema_count": 74,
+      "source_count": 73,
       "missing_from_schema": [],
       "extra_in_schema": [
         "usesrc"

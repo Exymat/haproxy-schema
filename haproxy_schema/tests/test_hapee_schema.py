@@ -6,7 +6,7 @@ from typing import Any
 
 from haproxy_schema.hapee_versions import HAPEE_OSS_BASES, HAPEE_RELEASES
 
-from ._paths import hapee_language, hapee_schema, haproxy_vscode_root
+from ._paths import HAPEE_VERSIONS, hapee_language, hapee_schema, haproxy_vscode_root, schema_repo_root
 
 
 import pytest
@@ -95,6 +95,39 @@ def test_hapee_artifacts_preserve_optional_module_release_boundaries() -> None:
     assert "botmgmt" in schema["keyword_groups"]["filters"]
     assert "waf-profile" not in schema["sections"]
     assert "rhi-bgp" not in schema["sections"]
+
+
+def test_hapee_3_4r1_includes_module_keywords_omitted_from_the_core_manual() -> None:
+    schema = _load_json_artifact(hapee_schema("3.4r1"), "HAPEE schema artifact")
+    language = _load_json_artifact(hapee_language("3.4r1"), "HAPEE language artifact")
+    fixture = json.loads(
+        (schema_repo_root() / "haproxy_schema" / "hapee-module-keywords-3.4r1.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    assert fixture["version"] == "3.4r1"
+    for action in fixture["http_request_actions"]:
+        assert action in schema["keyword_groups"]["http_request_actions"]
+    for action in fixture["http_response_actions"]:
+        assert action in schema["keyword_groups"]["http_response_actions"]
+    for name in fixture["filters"]:
+        assert name in schema["keyword_groups"]["filters"]
+    for section in ("global", "udp-lb", "waf-profile", "waf-global", "captcha", "crt-store"):
+        assert set(fixture[section]) <= set(schema["sections"][section]["keywords"])
+    for fetch in fixture["sample_fetches"]:
+        assert fetch in schema["sample_fetches"]
+    htmldom = next(item for item in language["groups"]["filters"] if item["name"] == "htmldom")
+    assert "mode relaxed|strict" in htmldom["signature"]
+    assert htmldom["description"]
+
+
+@pytest.mark.parametrize("release", HAPEE_VERSIONS)
+def test_checked_in_hapee_coverage_reports_exist(release: str) -> None:
+    path = schema_repo_root() / "haproxy_schema" / f"coverage-{release}.json"
+    report = _load_json_artifact(path, "HAPEE coverage report")
+    assert report["version"] == release
+    assert report["hapee_doc_only_keywords"]
+    assert report["keywords_without_argument_model"] is not None
 
 
 def test_hapee_3_4r1_language_uses_enterprise_docs_url() -> None:

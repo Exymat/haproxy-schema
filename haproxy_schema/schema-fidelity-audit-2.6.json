@@ -2826,7 +2826,7 @@
         "doc"
       ],
       "signature_count": 1,
-      "description_present": false,
+      "description_present": true,
       "doc_argument_count": 0,
       "doc_argument_value_count": 0,
       "statement_rule_kind": "",

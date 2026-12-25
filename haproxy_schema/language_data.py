@@ -436,7 +436,19 @@ def build_language_data(
             examples=sample_converter_examples,
             docs_chapter="",
         ),
-        "filters": group_items(sorted(dkall.filters), {}, {}),
+        "filters": group_items(
+            sorted(dkall.filters),
+            {
+                name: doc.keyword_docs[name].description
+                for name in dkall.filters
+                if name in doc.keyword_docs and doc.keyword_docs[name].description
+            },
+            {
+                name: doc.keyword_docs[name].signatures[0]
+                for name in dkall.filters
+                if name in doc.keyword_docs and doc.keyword_docs[name].signatures
+            },
+        ),
         "acl_flags": _acl_group_items(doc.acl_reference.flags),
         "acl_match_methods": _acl_group_items(doc.acl_reference.match_methods, '-m {name}'),
         "acl_int_operators": _acl_group_items(doc.acl_reference.int_operators),

@@ -4,9 +4,9 @@
 
 Python package that builds HAProxy **2.6**, **2.8**, **3.0**, **3.2**, and **3.4** schemas, language data, and TextMate grammars from `configuration.txt` and `haproxy -dKall` keyword dumps.
 
-Documentation and keyword dumps were refreshed on **2026-12-06** from the latest
-stable release of each supported OSS branch: **2.6.37**, **2.8.33**, **3.0.32**,
-**3.2.28**, and **3.4.9**. CI pins these releases in
+Documentation and keyword dumps were refreshed on **2026-12-25** from the latest
+stable release of each supported OSS branch: **2.6.39**, **2.8.35**, **3.0.35**,
+**3.2.31**, and **3.4.11**. CI pins these releases in
 [`haproxy-releases.json`](haproxy-releases.json). The official HAPEE **2.6r1**,
 **2.8r1**, **3.0r1**, **3.2r1**, and **3.4r1** manuals were fetched again and
 verified against their pinned checksums. Regenerated artifacts use these manuals
@@ -68,6 +68,12 @@ haproxy-schema/
     coverage-3.0.json
     coverage-3.2.json
     coverage-3.4.json
+    coverage-2.6r1.json  # HAPEE coverage reports (written by build-hapee)
+    coverage-2.8r1.json
+    coverage-3.0r1.json
+    coverage-3.2r1.json
+    coverage-3.4r1.json
+    hapee-module-keywords-3.4r1.json  # overlay fixture for 3.4r1 module keywords
     doc-parse-audit-*.json       # checked-in doc-parse audit snapshots
     schema-fidelity-audit-*.json # checked-in schema-fidelity audit snapshots
     tests/
@@ -150,7 +156,7 @@ uv run haproxy-schema build \
   --version 3.2
 ```
 
-HAPEE LTS **2.6r1–3.4r1** is built as a complete OSS-base overlay: community keywords/actions/sample functions are preserved, the Enterprise manual overrides or extends them, and optional-module syntax that cannot appear in the OSS `-dkall` dump is applied from a versioned overlay. That overlay covers WAF and response-body injection in every supported release, UDP from 2.8r1, SAML/Captcha/Bot Management from 3.0r1, and OIDC/RHI from 3.2r1. The VS Code extension loads `haproxy-X.Yr1` schema, language, and grammar files when `haproxy.edition` is `hapee`. `--grammar-out` should target `haproxy-X.Yr1.tmLanguage.json`, never the community `haproxy-X.Y.tmLanguage.json` files.
+HAPEE LTS **2.6r1–3.4r1** is built as a complete OSS-base overlay: community keywords/actions/sample functions are preserved, the Enterprise **core** manual overrides or extends them, and optional-module syntax that cannot appear in the OSS `-dkall` dump is applied from a versioned overlay. That overlay covers WAF and response-body injection in every supported release, UDP from 2.8r1, SAML/Captcha/Bot Management from 3.0r1, OIDC/RHI/OpenTelemetry from 3.2r1, and 3.4r1 additions such as programmable UDP, WAF `iwe`/`crs` directives, Captcha 3.3/3.4 options, and `crt-store` `update`. Completeness stops at the core manual plus that overlay: generation does not run `hapee-lb -dKall`, and it does not fully ingest optional module reference pages. The VS Code extension loads `haproxy-X.Yr1` schema, language, and grammar files when `haproxy.edition` is `hapee`. `--grammar-out` should target `haproxy-X.Yr1.tmLanguage.json`, never the community `haproxy-X.Y.tmLanguage.json` files.
 
 | HAPEE | OSS base | Schema / language / grammar files                                                           | Docs                                                                        |
 | ----- | -------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
@@ -167,7 +173,8 @@ uv run haproxy-schema build-hapee \
   --dkall haproxy_schema/dkall-3.2.txt \
   --out ../haproxy-vscode/schemas/haproxy-3.2r1.schema.json \
   --language-data-out ../haproxy-vscode/schemas/haproxy-3.2r1.language.json \
-  --grammar-out ../haproxy-vscode/syntaxes/haproxy-3.2r1.tmLanguage.json
+  --grammar-out ../haproxy-vscode/syntaxes/haproxy-3.2r1.tmLanguage.json \
+  --coverage-out haproxy_schema/coverage-3.2r1.json
 ```
 
 `--fetch` downloads the HAPEE configuration manual HTML (old dconv renderer, not `/new/`). Its SHA-256 is pinned per release, so an upstream edit fails the build until reviewed; `--allow-unpinned-html` exists only for custom fixtures and parser development. Full HTML is cached locally and not committed. From **haproxy-vscode**, `npm run generate:schema:hapee` rebuilds all five HAPEE schema, language, and grammar files through the locked `uv` environment.

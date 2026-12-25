@@ -1,14 +1,12 @@
 {
   "version": "3.4",
-  "keyword_docs_count": 665,
-  "signature_keywords_count": 665,
-  "signatures_total_count": 692,
+  "keyword_docs_count": 667,
+  "signature_keywords_count": 667,
+  "signatures_total_count": 694,
   "section_keywords_count": 15,
   "action_reference_count": 92,
-  "language_keywords_count": 656,
-  "keywords_missing_description": [
-    "docroot"
-  ],
+  "language_keywords_count": 658,
+  "keywords_missing_description": [],
   "keywords_missing_signatures": [],
   "signature_keywords_missing_keyword_doc": [],
   "keyword_docs_missing_language_payload": [
@@ -23,9 +21,7 @@
     "51degrees-use-predictive-graph"
   ],
   "language_keywords_missing_doc_source": [],
-  "language_keywords_empty_description": [
-    "docroot"
-  ],
+  "language_keywords_empty_description": [],
   "actions_missing_description": [],
   "actions_without_rulesets": [
     "attach-srv",

@@ -77,7 +77,8 @@ jobs:
             --oss-doc "../haproxy_git/haproxy-${VERSION}/doc/configuration.txt" \
             --out "../haproxy-vscode/schemas/haproxy-${RELEASE}.schema.json" \
             --language-data-out "../haproxy-vscode/schemas/haproxy-${RELEASE}.language.json" \
-            --grammar-out "../haproxy-vscode/syntaxes/haproxy-${RELEASE}.tmLanguage.json"
+            --grammar-out "../haproxy-vscode/syntaxes/haproxy-${RELEASE}.tmLanguage.json" \
+            --coverage-out "haproxy_schema/coverage-${RELEASE}.json"
 
       - name: Check grammar coverage
         run: |
