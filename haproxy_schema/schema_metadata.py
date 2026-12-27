@@ -24,6 +24,8 @@ def _resolve_refs(data: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(ref, str):
         return data
     ref_obj = resources.files(__package__).joinpath("curated_metadata", ref)
+    if not ref_obj.is_file():
+        raise FileNotFoundError(f"missing curated metadata $ref: {ref}")
     resolved = _resolve_refs(json.loads(ref_obj.read_text(encoding="utf-8")))
     extra = {key: value for key, value in data.items() if key != "$ref"}
     return _deep_merge(resolved, extra)

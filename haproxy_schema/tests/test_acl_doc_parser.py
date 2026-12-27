@@ -23,6 +23,8 @@ def test_parse_acl_reference_from_configuration_txt() -> None:
     assert "str" in acl.string_match_methods
     assert "sub" in acl.string_match_methods
     assert "HTTP" in acl.predefined_acls
+    assert "HTTP_1.0" in acl.predefined_acls
+    assert "HTTP_1.1" in acl.predefined_acls
 
     assert "binary or string samples" in acl.match_methods["dom"]
     assert "jsess_present" not in acl.match_methods["dom"]

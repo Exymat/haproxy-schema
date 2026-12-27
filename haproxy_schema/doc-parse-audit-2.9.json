@@ -1,16 +1,13 @@
 {
-  "version": "2.9",
-  "keyword_docs_count": 510,
-  "signature_keywords_count": 510,
-  "signatures_total_count": 534,
-  "section_keywords_count": 10,
+  "action_matrix_only": [],
   "action_reference_count": 80,
-  "language_keywords_count": 501,
-  "keywords_missing_description": [
-    "docroot"
+  "action_reference_only": [],
+  "actions_missing_description": [],
+  "actions_without_rulesets": [],
+  "bind_options_missing_hover_docs": [
+    "process"
   ],
-  "keywords_missing_signatures": [],
-  "signature_keywords_missing_keyword_doc": [],
+  "keyword_docs_count": 510,
   "keyword_docs_missing_language_payload": [
     "51degrees-allow-unmatched",
     "51degrees-cache-size",
@@ -20,29 +17,30 @@
     "51degrees-property-name-list",
     "51degrees-property-separator",
     "51degrees-use-performance-graph",
-    "51degrees-use-predictive-graph"
+    "51degrees-use-predictive-graph",
+    "wurfl-cache-size",
+    "wurfl-data-file",
+    "wurfl-information-list",
+    "wurfl-information-list-separator",
+    "wurfl-patch-file"
   ],
-  "language_keywords_missing_doc_source": [],
+  "keywords_missing_description": [
+    "docroot"
+  ],
+  "keywords_missing_signatures": [],
+  "language_keywords_count": 496,
   "language_keywords_empty_description": [
     "docroot"
   ],
-  "actions_missing_description": [],
-  "actions_without_rulesets": [
-    "attach-srv",
-    "close",
-    "switch-mode",
-    "switch-mode http"
-  ],
-  "action_reference_only": [
-    "switch-mode http"
-  ],
-  "action_matrix_only": [],
+  "language_keywords_missing_doc_source": [],
   "proxy_options_missing_hover_docs": [],
-  "bind_options_missing_hover_docs": [
-    "process"
-  ],
+  "section_keywords_count": 10,
   "server_options_missing_hover_docs": [
     "no-check-send-proxy",
     "usesrc"
-  ]
+  ],
+  "signature_keywords_count": 510,
+  "signature_keywords_missing_keyword_doc": [],
+  "signatures_total_count": 534,
+  "version": "2.9"
 }

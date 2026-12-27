@@ -211,6 +211,13 @@ _BALANCE_ALGORITHMS = (
 
 _MODE_VALUES = ("http", "tcp", "health")
 
+
+def _mode_values(schema: HaproxySchema) -> list[str]:
+    runtime = schema.symbols.get("runtime_modes") if isinstance(schema.symbols, dict) else None
+    if isinstance(runtime, list) and runtime:
+        return [str(value) for value in runtime if value]
+    return list(_MODE_VALUES)
+
 _LOG_LEVELS = (
     "emerg",
     "alert",
@@ -352,7 +359,7 @@ def _collect_boolean_value_directives(schema: HaproxySchema) -> list[str]:
 
 def _collect_enum_words(schema: HaproxySchema) -> list[str]:
     words: set[str] = set(schema.keyword_groups.get("options", []))
-    words.update(_MODE_VALUES)
+    words.update(_mode_values(schema))
     words.update(_BALANCE_ALGORITHMS)
     words.update(_LOG_LEVELS)
     words.update(_REDIRECT_WORDS)
@@ -460,7 +467,7 @@ def _build_directives_with_values(schema: HaproxySchema) -> dict[str, Any]:
             "captures": _captures(_DIRECTIVE, _STORAGE),
         },
         {
-            "match": rf"\b(mode)\s+({alt_pattern(list(_MODE_VALUES))})\b",
+            "match": rf"\b(mode)\s+({alt_pattern(_mode_values(schema))})\b",
             "captures": _captures(_DIRECTIVE, _STORAGE),
         },
         {
@@ -521,6 +528,16 @@ def _build_rule_actions(schema: HaproxySchema) -> dict[str, Any]:
         patterns.append(
             {
                 "match": rf"^[ \t]*\b({re.escape(rule_kw)})\s+({act_alt})\b",
+                "captures": _captures(_DIRECTIVE, _DIRECTIVE),
+            }
+        )
+
+    quic_actions = schema.keyword_groups.get("quic_initial_actions", [])
+    if quic_actions:
+        act_alt = alt_pattern(quic_actions, limit=200)
+        patterns.append(
+            {
+                "match": rf"^[ \t]*\b(quic-initial)\s+({act_alt})\b",
                 "captures": _captures(_DIRECTIVE, _DIRECTIVE),
             }
         )

@@ -30,6 +30,9 @@ accept
     assert "http-response" in actions["deny"].rulesets
     assert "quic-initial" in actions["accept"].rulesets
     assert "tcp-request connection" in actions["accept"].rulesets
+    assert "tcp-request session" in actions["accept"].rulesets
+    assert "tcp-request content" in actions["accept"].rulesets
+    assert "tcp-response content" in actions["accept"].rulesets
 
 
 def test_parse_actions_registers_each_alternate_signature(tmp_path: Path) -> None:

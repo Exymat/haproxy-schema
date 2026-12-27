@@ -102,8 +102,10 @@ def _derive_symbols(schema: HaproxySchema) -> tuple[dict[str, Any], dict[str, An
         "backend",
         "listen",
         "defaults",
+        "cache",
         "peers",
         "userlist",
+        "resolvers",
         "mailers",
         "http-errors",
         "ring",
@@ -115,6 +117,12 @@ def _derive_symbols(schema: HaproxySchema) -> tuple[dict[str, Any], dict[str, An
         "crt-store",
         "traces",
         "program",
+        "captcha",
+        "botmgmt-profile",
+        "waf-profile",
+        "oidc-sso",
+        "rhi-bgp",
+        "udp-lb",
     )
     section_kind_order = (
         ("frontend", "proxy-section"),

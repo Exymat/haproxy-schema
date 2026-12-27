@@ -43,11 +43,15 @@ class ValidationResult:
 
 
 def _tokenize_line(line: str) -> list[ParsedToken]:
+    """Tokenize like the vscode parser: '#' comments, weak/strong quotes, escapes."""
     tokens: list[ParsedToken] = []
+    stripped = line.lstrip(" \t")
+    if stripped.startswith("#"):
+        return tokens
+
     i = 0
     token_start = -1
     quote: str | None = None
-    escaped = False
 
     def flush(end: int) -> None:
         nonlocal token_start
@@ -59,29 +63,35 @@ def _tokenize_line(line: str) -> list[ParsedToken]:
 
     while i < len(line):
         ch = line[i]
-        if quote:
-            if escaped:
-                escaped = False
-            elif ch == "\\":
-                escaped = True
-            elif ch == quote:
+        if quote == "'":
+            if ch == "'":
                 quote = None
             i += 1
             continue
-        if token_start < 0 and ch == "#":
-            break
-        if ch in {"'", '"'}:
-            if token_start < 0:
-                token_start = i
-            quote = ch
+        if quote == '"':
+            if ch == "\\" and i + 1 < len(line):
+                i += 2
+                continue
+            if ch == '"':
+                quote = None
             i += 1
             continue
+        if ch == "\\" and i + 1 < len(line):
+            if token_start < 0:
+                token_start = i
+            i += 2
+            continue
+        if ch == "#":
+            flush(i)
+            break
         if ch.isspace():
             flush(i)
             i += 1
             continue
         if token_start < 0:
             token_start = i
+        if ch in {"'", '"'}:
+            quote = ch
         i += 1
     flush(i)
     return tokens
@@ -240,10 +250,6 @@ def validate_config(content: str, schema: HaproxySchema) -> ValidationResult:
             continue
 
         allowed = _section_allowed(schema, line.section)
-        if line.section and line.section not in schema.sections:
-            # Compatibility path: avoid false positives for valid newer sections
-            # that the current schema version does not model yet.
-            continue
         if _is_option_line(line) and _option_allowed(allowed):
             continue
         if _is_no_prefix_line(line, allowed, no_prefix):
@@ -267,6 +273,17 @@ def validate_config(content: str, schema: HaproxySchema) -> ValidationResult:
 
         other = schema.keywords.get(keyword.lower())
         if other and line.section and line.section not in other.sections:
+            result.issues.append(
+                ValidationIssue(
+                    line=line.line,
+                    code="unknown-keyword",
+                    message=(
+                        f"Keyword '{keyword}' is not valid in section "
+                        f"'{line.section}'"
+                    ),
+                    keyword=keyword,
+                )
+            )
             continue
 
         result.issues.append(

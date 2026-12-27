@@ -252,10 +252,7 @@ def build_language_data(
 
     unavailable = set()
     if edition == "oss":
-        unavailable = unregistered_compile_time_doc_keywords(
-            (name for name in doc.keyword_docs if name.startswith("51degrees-")),
-            dkall,
-        )
+        unavailable = unregistered_compile_time_doc_keywords(doc.keyword_docs, dkall)
     for name, kdoc in sorted(doc.keyword_docs.items()):
         if name in unavailable:
             continue

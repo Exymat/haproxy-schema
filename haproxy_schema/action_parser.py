@@ -22,10 +22,10 @@ _MARKS_LINE_RE = re.compile(r"^\s+[-Xx| ]+\s*$")
 # Column labels in "Usable in:" rows (4.3 / 4.4) -> HAProxy ruleset phrase used in configs.
 _COLUMN_RULESETS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"quic\s*ini", re.I), "quic-initial"),
-    (re.compile(r"tcp\s*rqcon", re.I), "tcp-request connection"),
-    (re.compile(r"tcp\s*rqses", re.I), "tcp-request session"),
-    (re.compile(r"tcp\s*rqcnt", re.I), "tcp-request content"),
-    (re.compile(r"tcp\s*rscnt", re.I), "tcp-response content"),
+    (re.compile(r"(?:tcp\s*)?rqcon", re.I), "tcp-request connection"),
+    (re.compile(r"(?:tcp\s*)?rqses", re.I), "tcp-request session"),
+    (re.compile(r"(?:tcp\s*)?rqcnt", re.I), "tcp-request content"),
+    (re.compile(r"(?:tcp\s*)?rscnt", re.I), "tcp-response content"),
     (re.compile(r"http\s*req", re.I), "http-request"),
     (re.compile(r"http\s*res", re.I), "http-response"),
     (re.compile(r"http\s*aft", re.I), "http-after-response"),

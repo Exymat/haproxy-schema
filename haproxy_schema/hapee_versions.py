@@ -148,13 +148,8 @@ def verify_hapee_source_text(html: str, release: HapeeRelease) -> str:
 
 
 def verify_hapee_source(path: Path, release: HapeeRelease) -> None:
-    actual = hapee_source_sha256(path)
-    if actual != release.source_sha256:
-        raise ValueError(
-            f"HAPEE {release.version} source checksum changed: expected "
-            f"{release.source_sha256}, got {actual}. Review the upstream manual and "
-            "update the pinned checksum deliberately before regenerating artifacts."
-        )
+    html = path.read_text(encoding="utf-8", errors="replace")
+    verify_hapee_source_text(html, release)
 
 
 def default_hapee_html_fixture(version: str) -> Path:

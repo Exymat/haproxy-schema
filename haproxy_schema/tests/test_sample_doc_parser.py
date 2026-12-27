@@ -24,6 +24,8 @@ def test_parse_sample_reference_from_configuration_txt() -> None:
     assert "lower" in result.converters
     assert result.converters["lower"].signature == "lower"
     assert result.converters["lower"].description
+    assert result.fetches["req.ssl_cipherlist"].description
+    assert result.converters["map"].description
 
 
 def test_parse_sample_reference_from_2_6_configuration_txt() -> None:

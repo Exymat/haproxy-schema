@@ -50,3 +50,5 @@ def test_build_language_data_preserves_distinct_acl_flags() -> None:
     assert "int" not in converter_names
     assert "http-response set-header bytes_var1_var3" not in converter_names
     assert all(" " not in name and not name.startswith("|") for name in fetch_names | converter_names)
+    assert "wurfl-data-file" not in data.keywords
+    assert "HTTP_1.0" in {item.name for item in data.groups.get("acl_predefined", [])}

@@ -62,6 +62,8 @@ def is_sample_name(name: str) -> bool:
 
 
 def _sample_name(signature: str) -> str:
+    if signature.lower().startswith("map_<"):
+        return "map"
     name = extract_keyword_name(signature)
     if not is_sample_name(name):
         return ""
@@ -162,17 +164,31 @@ def _detailed_header_signature(line: str, *, converters: bool) -> tuple[str, boo
         return None
     if converters:
         matched = match_dconv_keyword_line(line)
-        if not matched:
-            return None
-        signature = matched[1]
-        deprecated = signature.lower().endswith("(deprecated)")
-        signature = re.sub(r"\s+\(deprecated\)$", "", signature, flags=re.IGNORECASE)
-        return signature, deprecated
+        if matched:
+            signature = matched[1]
+            deprecated = signature.lower().endswith("(deprecated)")
+            signature = re.sub(r"\s+\(deprecated\)$", "", signature, flags=re.IGNORECASE)
+            return signature, deprecated
+        alias = re.match(
+            r"^(map_<match_type>(?:_<output_type>)?\([^)]*\))(?:\s+\(deprecated\))?$",
+            stripped,
+            flags=re.IGNORECASE,
+        )
+        if alias:
+            return alias.group(1), stripped.lower().endswith("(deprecated)")
+        return None
     match = re.match(r"^(.+?)\s*:\s*([a-zA-Z0-9_+ /-]+)(?:\s+\(deprecated\))?$", stripped)
-    if not match:
+    if match:
+        deprecated = bool(re.search(r"\s+\(deprecated\)$", stripped, flags=re.IGNORECASE))
+        return match.group(1).strip(), deprecated
+    colonless = re.match(
+        r"^([A-Za-z0-9][A-Za-z0-9_.+-]*(?:\([^)]*\))?)\s+([A-Za-z][A-Za-z0-9_+./-]*)(?:\s+\(deprecated\))?$",
+        stripped,
+    )
+    if not colonless:
         return None
     deprecated = bool(re.search(r"\s+\(deprecated\)$", stripped, flags=re.IGNORECASE))
-    return match.group(1).strip(), deprecated
+    return colonless.group(1).strip(), deprecated
 
 
 def _extract_description(lines: list[str], start: int, end: int) -> str:

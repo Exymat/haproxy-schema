@@ -321,14 +321,14 @@ def test_validate_config_keyword_valid_in_other_section() -> None:
     if not schema_path.is_file():
         pytest.skip("schema not built")
     schema = HaproxySchema.from_json(schema_path.read_text(encoding="utf-8"))
-    # server-template is backend-only; using it in frontend should not flag if keyword exists elsewhere
+    # server-template is backend-only; using it in frontend is a wrong-section keyword
     content = """\
 frontend fe
   bind :80
   server-template web 5 srv:8080 check
 """
     issues = validate_config(content, schema).unknown_keyword_issues
-    assert issues == [] or all(i.keyword != "server-template" for i in issues)
+    assert any(i.keyword.startswith("server-template") for i in issues)
 
 
 # --- dconv_bridge ---
@@ -958,7 +958,8 @@ frontend fe
   bind :80
   timeout connect 5s
 """
-    assert validate_config(content, schema).unknown_keyword_issues == []
+    issues = validate_config(content, schema).unknown_keyword_issues
+    assert any(issue.keyword == "timeout connect" for issue in issues)
 
 
 def test_dconv_bridge_remaining_branches() -> None:

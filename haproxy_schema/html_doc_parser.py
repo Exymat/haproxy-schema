@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import re
 from copy import deepcopy
 from html import unescape
-import re
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -23,10 +23,15 @@ from .sample_doc_parser import SampleDoc, SampleReferenceDoc
 from .stick_table_docs import supplement_stick_table_docs
 
 _CHAPTER_H2_RE = re.compile(r"^chapter-(\d+(?:\.\d+)*)$")
+_CHAPTER_ID_RE = re.compile(r"^chapter-")
 _ARGUMENT_LABEL_RE = re.compile(r"^arguments?\s*:?\s*$", re.I)
 _EXAMPLE_LABEL_RE = re.compile(r"^examples?\s*:?\s*$", re.I)
 _SEE_ALSO_LABEL_RE = re.compile(r"^see also\s*:?\s*$", re.I)
 _MODULES_HEADING_RE = re.compile(r"^(\d+(?:\.\d+)*)\.\s+Modules\s*$", re.I)
+_CONTEXTS_LEAK_RE = re.compile(
+    r"\s*May be used in the following contexts\s*:.*",
+    re.I,
+)
 
 
 def load_hapee_html(*, path: Path | None = None, url: str | None = None) -> str:
@@ -134,7 +139,8 @@ def _usage_table_lines(node: Tag) -> list[str] | None:
         ]
     return [
         "  May be used in sections : " + " | ".join(headings),
-        "                           " + " | ".join("yes" if mark else "no" for mark in marks),
+        "                           "
+        + " | ".join("yes" if mark else "no" for mark in marks),
     ]
 
 
@@ -150,16 +156,18 @@ def _convert_separator(separator: Tag) -> list[str]:
     label = _tag_text(label_span).strip() if label_span else ""
     lines: list[str] = []
     if _ARGUMENT_LABEL_RE.match(label):
-        lines.append("Arguments :")
+        lines.append("  Arguments :")
         pre = separator.find("pre", class_="arguments")
         if pre is not None:
             for line in _pre_lines(pre):
                 if not line:
                     lines.append("")
-                elif line.startswith(" "):
+                elif line.startswith("    "):
                     lines.append(line)
+                elif line.startswith(" "):
+                    lines.append(f"    {line.lstrip()}")
                 else:
-                    lines.append(f"   {line}")
+                    lines.append(f"    {line}")
     elif _EXAMPLE_LABEL_RE.match(label):
         lines.append("Example:")
         pre = separator.find("pre")
@@ -191,10 +199,16 @@ def _convert_block(node: Tag | NavigableString) -> list[str]:
         return [_keyword_signature(node)]
 
     if node.name == "div" and "text" in (node.get("class") or []):
-        text = node.get_text(" ", strip=True)
+        text = _CONTEXTS_LEAK_RE.sub("", node.get_text(" ", strip=True)).strip()
         if not text:
             return []
         return [text]
+
+    if node.name == "div" and "page-header" in (node.get("class") or []):
+        if _chapter_heading_in(node) is not None:
+            return []
+        text = node.get_text(" ", strip=True)
+        return [text] if text else []
 
     if node.name == "div" and "separator" in (node.get("class") or []):
         return _convert_separator(node)
@@ -235,10 +249,37 @@ def _is_chapter_heading(node: Tag | NavigableString | None) -> bool:
     )
 
 
+def _chapter_heading_in(node: Tag | NavigableString | None) -> Tag | None:
+    if _is_chapter_heading(node):
+        return node if isinstance(node, Tag) else None
+    if not isinstance(node, Tag):
+        return None
+    found = node.find(["h1", "h2", "h3"], id=_CHAPTER_ID_RE)
+    return found if isinstance(found, Tag) else None
+
+
+def _is_chapter_boundary(node: Tag | NavigableString | None) -> bool:
+    return _chapter_heading_in(node) is not None
+
+
+def _chapter_walk_start(heading: Tag) -> Tag | NavigableString | None:
+    if heading.next_sibling is not None:
+        return heading.next_sibling
+    parent = heading.parent
+    if isinstance(parent, Tag) and parent.name not in {"body", "[document]", "html"}:
+        return parent.next_sibling
+    return None
+
+
 def html_to_configuration_lines(html: str) -> list[str]:
     soup = _documentation_soup(html)
     chapters = soup.select('h1[id^="chapter-"], h2[id^="chapter-"], h3[id^="chapter-"]')
-    lines: list[str] = ["Configuration Manual", "-------------------", "Summary", "-------"]
+    lines: list[str] = [
+        "Configuration Manual",
+        "-------------------",
+        "Summary",
+        "-------",
+    ]
     for heading in chapters:
         chapter_id, title = _chapter_title(heading)
         if not chapter_id:
@@ -246,9 +287,9 @@ def html_to_configuration_lines(html: str) -> list[str]:
         lines.append(f"{chapter_id}. {title}")
         lines.append("-" * max(len(f"{chapter_id}. {title}"), 3))
         lines.append("")
-        sibling = heading.next_sibling
+        sibling = _chapter_walk_start(heading)
         while sibling is not None:
-            if _is_chapter_heading(sibling):
+            if _is_chapter_boundary(sibling):
                 break
             if isinstance(sibling, Tag):
                 for block_line in _convert_block(sibling):
@@ -260,9 +301,9 @@ def html_to_configuration_lines(html: str) -> list[str]:
 
 def _sample_chapter_nodes(heading: Tag) -> list[Tag]:
     nodes: list[Tag] = []
-    sibling = heading.next_sibling
+    sibling = _chapter_walk_start(heading)
     while sibling is not None:
-        if _is_chapter_heading(sibling):
+        if _is_chapter_boundary(sibling):
             break
         if isinstance(sibling, Tag):
             nodes.append(sibling)
@@ -378,19 +419,25 @@ def parse_sample_reference_html(html: str) -> SampleReferenceDoc:
                 for row in table.find_all("tr"):
                     if row.find_parent("table") is not table:
                         continue
-                    _merge_sample_table_row(row, bucket, chapter=chapter_id, converters=converters)
+                    _merge_sample_table_row(
+                        row, bucket, chapter=chapter_id, converters=converters
+                    )
             keyword_divs: list[Tag] = []
             if node.name == "div" and "keyword" in (node.get("class") or []):
                 keyword_divs.append(node)
             keyword_divs.extend(
-                tag for tag in node.find_all("div") if "keyword" in (tag.get("class") or [])
+                tag
+                for tag in node.find_all("div")
+                if "keyword" in (tag.get("class") or [])
             )
             for keyword_div in keyword_divs:
                 _merge_sample_keyword_div(keyword_div, bucket, chapter=chapter_id)
     return out
 
 
-def _overlay_doc_parse_result(base: DocParseResult, enterprise: DocParseResult) -> DocParseResult:
+def _overlay_doc_parse_result(
+    base: DocParseResult, enterprise: DocParseResult
+) -> DocParseResult:
     """Return the complete OSS parse with Enterprise additions overlaid on it."""
     result = deepcopy(base)
     result.global_keywords.update(enterprise.global_keywords)
@@ -410,9 +457,19 @@ def _overlay_doc_parse_result(base: DocParseResult, enterprise: DocParseResult) 
             if signature not in merged:
                 merged.append(signature)
 
-    _merge_keyword_docs(result.keyword_docs, enterprise.keyword_docs, prefer_source_description=True)
-    _merge_keyword_docs(result.bind_option_docs, enterprise.bind_option_docs, prefer_source_description=True)
-    _merge_keyword_docs(result.server_option_docs, enterprise.server_option_docs, prefer_source_description=True)
+    _merge_keyword_docs(
+        result.keyword_docs, enterprise.keyword_docs, prefer_source_description=True
+    )
+    _merge_keyword_docs(
+        result.bind_option_docs,
+        enterprise.bind_option_docs,
+        prefer_source_description=True,
+    )
+    _merge_keyword_docs(
+        result.server_option_docs,
+        enterprise.server_option_docs,
+        prefer_source_description=True,
+    )
 
     for name, action in enterprise.action_reference.items():
         existing = result.action_reference.get(name)
@@ -440,8 +497,12 @@ def _overlay_doc_parse_result(base: DocParseResult, enterprise: DocParseResult) 
             if existing is not None:
                 # A summary inventory row may have no detailed Enterprise block.
                 # Keep real reference text instead of replacing it with emptiness.
-                replacement.description = replacement.description or existing.description
-                replacement.examples = replacement.examples or deepcopy(existing.examples)
+                replacement.description = (
+                    replacement.description or existing.description
+                )
+                replacement.examples = replacement.examples or deepcopy(
+                    existing.examples
+                )
                 replacement.deprecated = replacement.deprecated or existing.deprecated
             target[name] = replacement
     result.hapee_only_keywords = set(enterprise.hapee_only_keywords)
@@ -493,9 +554,13 @@ def parse_configuration_html(
     enterprise.sample_reference.fetches.update(html_samples.fetches)
     if oss_reference_doc is not None and oss_reference_doc.is_file():
         oss_doc = parse_configuration(oss_reference_doc)
-        enterprise.hapee_only_keywords = _all_doc_keywords(enterprise) - _all_doc_keywords(oss_doc)
+        enterprise.hapee_only_keywords = _all_doc_keywords(
+            enterprise
+        ) - _all_doc_keywords(oss_doc)
         result = _overlay_doc_parse_result(oss_doc, enterprise)
-        oss_lines = oss_reference_doc.read_text(encoding="utf-8", errors="replace").splitlines()
+        oss_lines = oss_reference_doc.read_text(
+            encoding="utf-8", errors="replace"
+        ).splitlines()
         # Overlay can add HAPEE 4.2 stick-table variants with empty arguments.
         # Re-apply §11.1 onto the merged docs from OSS text and converted HTML.
         supplement_stick_table_docs(result.keyword_docs, oss_lines)

@@ -27,7 +27,7 @@ _STRING_MATCH_RE = re.compile(
     r"\(-m\s+(\w+)\)\s*:\s*(.*)$",
     re.IGNORECASE,
 )
-_PREDEFINED_ACL_RE = re.compile(r"^([A-Z][A-Z0-9_]+)\s{2,}")
+_PREDEFINED_ACL_RE = re.compile(r"^([A-Z][A-Z0-9_.]+)\s{2,}")
 
 
 @dataclass

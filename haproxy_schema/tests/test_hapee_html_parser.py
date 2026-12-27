@@ -335,6 +335,41 @@ def test_deprecated_sample_alias_keeps_its_description_and_deprecation() -> None
     assert doc.fetches["cook"].deprecated is True
 
 
+def test_html_keeps_see_also_link_text_in_prose_and_emits_argument_blocks() -> None:
+    html = '''<h2 id="chapter-4.2">4.2. Proxy keywords</h2>
+    <div class="keyword"><b>balance</b> &lt;algorithm&gt;</div>
+    <div class="text">Load balancing strategy.
+May be used in the following contexts: tcp, http</div>
+    <div class="separator"><span>Arguments:</span>
+      <pre class="arguments">&lt;algorithm&gt; is the algorithm used to select a server.</pre>
+    </div>
+    <div class="page-header"><b>See also:</b> <a href="#5">section 5</a> about bind options.</div>'''
+    lines = html_to_configuration_lines(html)
+    text = "\n".join(lines)
+    assert "See also: section 5 about bind options." in text
+    assert "section 5" in text
+    assert not any(line.strip() == "section 5" for line in lines)
+    assert "  Arguments :" in lines
+    assert any(line.startswith("    <algorithm>") for line in lines)
+    assert "May be used in the following contexts" not in text
+
+
+def test_html_wrapped_chapter_headings_stop_previous_chapter() -> None:
+    html = '''<h2 id="chapter-4.2">4.2. Proxy keywords</h2>
+    <div class="keyword"><b>proxy-option</b></div>
+    <div class="text">Only this paragraph belongs to proxy-option.</div>
+    <div class="page-header"><h1 id="chapter-5">5. Bind and server options</h1></div>
+    <div class="text">This introduction belongs to the next chapter.</div>
+    <h2 id="chapter-5.1">5.1. Bind options</h2>
+    <div class="keyword"><b>bind-option</b></div>
+    <div class="text">Only this paragraph belongs to bind-option.</div>'''
+    lines = html_to_configuration_lines(html)
+    start, end = lines.index("4.2. Proxy keywords"), lines.index("5. Bind and server options")
+    assert "This introduction belongs to the next chapter." not in lines[start:end]
+    chapter5 = lines[lines.index("5. Bind and server options") :]
+    assert "This introduction belongs to the next chapter." in chapter5
+
+
 def test_html_top_level_chapters_stop_legacy_proxy_descriptions() -> None:
     from haproxy_schema.dconv_bridge import extract_description_after_header
 

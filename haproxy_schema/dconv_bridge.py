@@ -92,6 +92,10 @@ class KeywordDoc:
                     return variant
             elif len(chapter_variants) == 1:
                 return chapter_variants[0]
+        if not signatures and not sections:
+            variant = KeywordVariantDoc(chapter=chapter)
+            self.variants.append(variant)
+            return variant
         variant = KeywordVariantDoc(chapter=chapter)
         if signatures:
             variant.signatures.extend(signatures)
@@ -116,6 +120,12 @@ class KeywordDoc:
             self.variants.append(KeywordVariantDoc(chapter=value))
             return
         if len(self.variants) == 1:
+            self.variants[0].chapter = value
+            return
+        for variant in self.variants:
+            if variant.chapter == value:
+                return
+        if self.variants:
             self.variants[0].chapter = value
 
     @property
@@ -256,7 +266,10 @@ def extract_keyword_name(signature: str) -> str:
         if part.endswith("*"):
             break
         tokens.append(_strip_paren_suffix(part))
-    return " ".join(tokens) if tokens else _strip_paren_suffix(sig.split()[0])
+    if tokens:
+        return " ".join(tokens)
+    parts = sig.split()
+    return _strip_paren_suffix(parts[0]) if parts else ""
 
 
 _SECTIONS_MATRIX = ("defaults", "frontend", "listen", "backend")

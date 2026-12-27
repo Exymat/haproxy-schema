@@ -105,7 +105,7 @@ def test_config_validator_remaining_branches() -> None:
     if not schema_path.is_file():
         pytest.skip("schema not built")
     schema = HaproxySchema.from_json(schema_path.read_text(encoding="utf-8"))
-    assert validate_config("{expr}\n", schema).issues == [] or True
+    assert isinstance(validate_config("{expr}\n", schema).issues, list)
     content = """\
 log-profile keylog-fc
   on any format "fmt"
@@ -648,7 +648,10 @@ def test_config_validator_prefix_and_unknown_section() -> None:
     schema.keywords["stats show-leg"] = Keyword(
         name="stats show-leg", sections=["frontend"], signatures=["stats show-leg"]
     )
-    assert validate_config("log-profile lp\n  orphan-kw\n", schema).issues == []
+    assert any(
+        issue.keyword == "orphan-kw"
+        for issue in validate_config("log-profile lp\n  orphan-kw\n", schema).issues
+    )
     assert validate_config("frontend fe\n  stats show-leg\n", schema).issues == []
 
 

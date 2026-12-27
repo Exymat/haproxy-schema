@@ -91,6 +91,7 @@
     "silent-drop",
     "strict-mode",
     "switch-mode",
+    "switch-mode http",
     "tarpit",
     "track-sc0",
     "track-sc1",
