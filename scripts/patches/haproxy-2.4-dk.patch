@@ -1,0 +1,732 @@
+diff --git a/include/haproxy/acl.h b/include/haproxy/acl.h
+index bd6e1db..8a5409b 100644
+--- a/include/haproxy/acl.h
++++ b/include/haproxy/acl.h
+@@ -146,6 +146,8 @@ void acl_unregister_keywords(struct acl_kw_list *kwl);
+  */
+ int init_acl();
+ 
++void acl_dump_kwd(void);
++
+ void free_acl_cond(struct acl_cond *cond);
+ 
+ #endif /* _HAPROXY_ACL_H */
+diff --git a/include/haproxy/action.h b/include/haproxy/action.h
+index ee9b201..7b57521 100644
+--- a/include/haproxy/action.h
++++ b/include/haproxy/action.h
+@@ -116,5 +116,6 @@ static inline void release_timeout_action(struct act_rule *rule)
+ }
+ 
+ void free_act_rules(struct list *rules);
++void dump_act_rules(const struct list *rules, const char *pfx);
+ 
+ #endif /* _HAPROXY_ACTION_H */
+diff --git a/include/haproxy/cfgparse.h b/include/haproxy/cfgparse.h
+index 6e47b90..68b5f54 100644
+--- a/include/haproxy/cfgparse.h
++++ b/include/haproxy/cfgparse.h
+@@ -128,6 +128,7 @@ void free_email_alert(struct proxy *p);
+ const char *cfg_find_best_match(const char *word, const struct list *list, int section, const char **extra);
+ int warnifnotcap(struct proxy *proxy, int cap, const char *file, int line, const char *arg, const char *hint);
+ int failifnotcap(struct proxy *proxy, int cap, const char *file, int line, const char *arg, const char *hint);
++void cfg_dump_registered_keywords();
+ 
+ /* simplified way to define a section parser */
+ #define REGISTER_CONFIG_SECTION(name, parse, post)                            \
+diff --git a/include/haproxy/cli.h b/include/haproxy/cli.h
+index 3102043..c73216e 100644
+--- a/include/haproxy/cli.h
++++ b/include/haproxy/cli.h
+@@ -33,6 +33,7 @@
+ 
+ void cli_register_kw(struct cli_kw_list *kw_list);
+ struct cli_kw* cli_find_kw_exact(char **args);
++void cli_list_keywords(void);
+ 
+ int cli_has_level(struct appctx *appctx, int level);
+ 
+diff --git a/include/haproxy/global-t.h b/include/haproxy/global-t.h
+index d4b91a3..e42578c 100644
+--- a/include/haproxy/global-t.h
++++ b/include/haproxy/global-t.h
+@@ -40,6 +40,7 @@
+ #define	MODE_DIAG	0x400   /* extra warnings */
+ #define	MODE_STOPPING   0x1000  /* the process is in the deinit phase, the event loop is not running anymore. */
+ #define	MODE_DUMP_LIBS  0x2000  /* dump loaded libraries at the end of init phase */
++#define	MODE_DUMP_KWD   0x4000  /* dump registered keywords (see kwd_dump for the list) */
+ 
+ /* list of last checks to perform, depending on config options */
+ #define LSTCHK_CAP_BIND	0x00000001	/* check that we can bind to any port */
+diff --git a/include/haproxy/sample.h b/include/haproxy/sample.h
+index 2db4edf..0730835 100644
+--- a/include/haproxy/sample.h
++++ b/include/haproxy/sample.h
+@@ -49,6 +49,8 @@ void sample_register_convs(struct sample_conv_kw_list *psl);
+ const char *sample_src_names(unsigned int use);
+ const char *sample_ckp_names(unsigned int use);
+ struct sample_fetch *find_sample_fetch(const char *kw, int len);
++void smp_dump_fetch_kw(void);
++void smp_dump_conv_kw(void);
+ struct sample_fetch *sample_fetch_getnext(struct sample_fetch *current, int *idx);
+ struct sample_conv *sample_conv_getnext(struct sample_conv *current, int *idx);
+ int smp_resolve_args(struct proxy *p, char **err);
+diff --git a/include/haproxy/tools.h b/include/haproxy/tools.h
+index 42258c5..6aeb64e 100644
+--- a/include/haproxy/tools.h
++++ b/include/haproxy/tools.h
+@@ -927,6 +927,8 @@ void calltrace(char *fmt, ...);
+ /* same as strstr() but case-insensitive */
+ const char *strnistr(const char *str1, int len_str1, const char *str2, int len_str2);
+ 
++int strordered(const char *s1, const char *s2, const char *s3);
++
+ /* after increasing a pointer value, it can exceed the first buffer
+  * size. This function transform the value of <ptr> according with
+  * the expected position. <chunks> is an array of the one or two
+diff --git a/src/acl.c b/src/acl.c
+index 6d11a0b..5122661 100644
+--- a/src/acl.c
++++ b/src/acl.c
+@@ -1308,6 +1308,35 @@ int init_acl()
+ 	return err;
+ }
+ 
++/* dump known ACL keywords on stdout */
++void acl_dump_kwd(void)
++{
++	struct acl_kw_list *kwl;
++	const struct acl_keyword *kwp, *kw;
++	const char *name;
++	int index;
++
++	for (kw = kwp = NULL;; kwp = kw) {
++		list_for_each_entry(kwl, &acl_keywords.list, list) {
++			for (index = 0; kwl->kw[index].kw != NULL; index++) {
++				if (strordered(kwp ? kwp->kw : NULL,
++					       kwl->kw[index].kw,
++					       kw != kwp ? kw->kw : NULL))
++					kw = &kwl->kw[index];
++			}
++		}
++
++		if (kw == kwp)
++			break;
++
++		name = kw->fetch_kw;
++		if (!name)
++			name = kw->kw;
++
++		printf("%s = %s -m %s\n", kw->kw, name, pat_match_names[kw->match_type]);
++	}
++}
++
+ void free_acl_cond(struct acl_cond *cond)
+ {
+ 	struct acl_term_suite *suite, *suiteb;
+diff --git a/src/action.c b/src/action.c
+index 51193e7..2b0bea5 100644
+--- a/src/action.c
++++ b/src/action.c
+@@ -302,3 +302,28 @@ void free_act_rules(struct list *rules)
+ 		free(rule);
+ 	}
+ }
++
++/* dumps all known actions registered in action rules <rules> after prefix
++ * <pfx> to stdout. The actions are alphabetically sorted. Those with the
++ * KWF_MATCH_PREFIX flag have their name suffixed with '*'.
++ */
++void dump_act_rules(const struct list *rules, const char *pfx)
++{
++	const struct action_kw *akwp, *akwn;
++	struct action_kw_list *akwl;
++	int index;
++
++	for (akwn = akwp = NULL;; akwp = akwn) {
++		list_for_each_entry(akwl, rules, list) {
++			for (index = 0; akwl->kw[index].kw != NULL; index++)
++				if (strordered(akwp ? akwp->kw : NULL,
++					       akwl->kw[index].kw,
++					       akwn != akwp ? akwn->kw : NULL))
++					akwn = &akwl->kw[index];
++		}
++		if (akwn == akwp)
++			break;
++		printf("%s%s%s\n", pfx ? pfx : "", akwn->kw,
++		       (akwn->flags & KWF_MATCH_PREFIX) ? "*" : "");
++	}
++}
+diff --git a/src/cfgparse.c b/src/cfgparse.c
+index 789000e..a5c981a 100644
+--- a/src/cfgparse.c
++++ b/src/cfgparse.c
+@@ -4600,6 +4600,132 @@ void cfg_restore_sections(struct list *backup_sections)
+ 	}
+ }
+ 
++/* dumps all registered keywords by section on stdout */
++void cfg_dump_registered_keywords()
++{
++	const char* sect_names[] = { "", "global", "listen", "userlist", "peers", 0 };
++	int section;
++	int index;
++
++	for (section = 1; sect_names[section]; section++) {
++		struct cfg_kw_list *kwl;
++		const struct cfg_keyword *kwp, *kwn;
++
++		printf("%s\n", sect_names[section]);
++
++		for (kwn = kwp = NULL;; kwp = kwn) {
++			list_for_each_entry(kwl, &cfg_keywords.list, list) {
++				for (index = 0; kwl->kw[index].kw != NULL; index++)
++					if (kwl->kw[index].section == section &&
++					    strordered(kwp ? kwp->kw : NULL, kwl->kw[index].kw, kwn != kwp ? kwn->kw : NULL))
++						kwn = &kwl->kw[index];
++			}
++			if (kwn == kwp)
++				break;
++			printf("\t%s\n", kwn->kw);
++		}
++
++		if (section == CFG_LISTEN) {
++			/* there are plenty of other keywords there */
++			extern struct list tcp_req_conn_keywords, tcp_req_sess_keywords,
++				tcp_req_cont_keywords, tcp_res_cont_keywords;
++			extern struct bind_kw_list bind_keywords;
++			extern struct ssl_bind_kw ssl_bind_kws[] __maybe_unused;
++			extern struct srv_kw_list srv_keywords;
++			struct bind_kw_list *bkwl;
++			struct srv_kw_list *skwl;
++			const struct bind_kw *bkwp, *bkwn;
++			const struct srv_kw *skwp, *skwn;
++			const struct ssl_bind_kw *sbkwp __maybe_unused, *sbkwn __maybe_unused;
++			const struct cfg_opt *coptp, *coptn;
++
++			for (bkwn = bkwp = NULL;; bkwp = bkwn) {
++				list_for_each_entry(bkwl, &bind_keywords.list, list) {
++					for (index = 0; bkwl->kw[index].kw != NULL; index++)
++						if (strordered(bkwp ? bkwp->kw : NULL,
++							       bkwl->kw[index].kw,
++							       bkwn != bkwp ? bkwn->kw : NULL))
++							bkwn = &bkwl->kw[index];
++				}
++				if (bkwn == bkwp)
++					break;
++
++				if (!bkwn->skip)
++					printf("\tbind <addr> %s\n", bkwn->kw);
++				else
++					printf("\tbind <addr> %s +%d\n", bkwn->kw, bkwn->skip);
++			}
++
++#if defined(USE_OPENSSL)
++			for (sbkwn = sbkwp = NULL;; sbkwp = sbkwn) {
++				for (index = 0; ssl_bind_kws[index].kw != NULL; index++) {
++					if (strordered(sbkwp ? sbkwp->kw : NULL,
++						       ssl_bind_kws[index].kw,
++						       sbkwn != sbkwp ? sbkwn->kw : NULL))
++						sbkwn = &ssl_bind_kws[index];
++				}
++				if (sbkwn == sbkwp)
++					break;
++				if (!sbkwn->skip)
++					printf("\tbind <addr> ssl %s\n", sbkwn->kw);
++				else
++					printf("\tbind <addr> ssl %s +%d\n", sbkwn->kw, sbkwn->skip);
++			}
++#endif
++
++			for (skwn = skwp = NULL;; skwp = skwn) {
++				list_for_each_entry(skwl, &srv_keywords.list, list) {
++					for (index = 0; skwl->kw[index].kw != NULL; index++)
++						if (strordered(skwp ? skwp->kw : NULL,
++							       skwl->kw[index].kw,
++							       skwn != skwp ? skwn->kw : NULL))
++							skwn = &skwl->kw[index];
++				}
++				if (skwn == skwp)
++					break;
++
++				if (!skwn->skip)
++					printf("\tserver <name> <addr> %s\n", skwn->kw);
++				else
++					printf("\tserver <name> <addr> %s +%d\n", skwn->kw, skwn->skip);
++			}
++
++			for (coptn = coptp = NULL;; coptp = coptn) {
++				for (index = 0; cfg_opts[index].name; index++)
++					if (strordered(coptp ? coptp->name : NULL,
++						       cfg_opts[index].name,
++						       coptn != coptp ? coptn->name : NULL))
++						coptn = &cfg_opts[index];
++
++				for (index = 0; cfg_opts2[index].name; index++)
++					if (strordered(coptp ? coptp->name : NULL,
++						       cfg_opts2[index].name,
++						       coptn != coptp ? coptn->name : NULL))
++						coptn = &cfg_opts2[index];
++				if (coptn == coptp)
++					break;
++
++				printf("\toption %s [ ", coptn->name);
++				if (coptn->cap & PR_CAP_FE)
++					printf("FE ");
++				if (coptn->cap & PR_CAP_BE)
++					printf("BE ");
++				if (coptn->mode == PR_MODE_HTTP)
++					printf("HTTP ");
++				printf("]\n");
++			}
++
++			dump_act_rules(&tcp_req_conn_keywords,        "\ttcp-request connection ");
++			dump_act_rules(&tcp_req_sess_keywords,        "\ttcp-request session ");
++			dump_act_rules(&tcp_req_cont_keywords,        "\ttcp-request content ");
++			dump_act_rules(&tcp_res_cont_keywords,        "\ttcp-response content ");
++			dump_act_rules(&http_req_keywords.list,       "\thttp-request ");
++			dump_act_rules(&http_res_keywords.list,       "\thttp-response ");
++			dump_act_rules(&http_after_res_keywords.list, "\thttp-after-response ");
++		}
++	}
++}
++
+ /* these are the config sections handled by default */
+ REGISTER_CONFIG_SECTION("listen",         cfg_parse_listen,    NULL);
+ REGISTER_CONFIG_SECTION("frontend",       cfg_parse_listen,    NULL);
+diff --git a/src/cli.c b/src/cli.c
+index 965aabc..5400739 100644
+--- a/src/cli.c
++++ b/src/cli.c
+@@ -363,6 +363,43 @@ void cli_register_kw(struct cli_kw_list *kw_list)
+ 	LIST_APPEND(&cli_keywords.list, &kw_list->list);
+ }
+ 
++/* list all known keywords on stdout, one per line */
++void cli_list_keywords(void)
++{
++	struct cli_kw_list *kw_list;
++	struct cli_kw *kwp, *kwn, *kw;
++	int idx;
++
++	for (kwn = kwp = NULL;; kwp = kwn) {
++		list_for_each_entry(kw_list, &cli_keywords.list, list) {
++			/* note: we sort based on the usage message when available,
++			 * otherwise we fall back to the first keyword.
++			 */
++			for (kw = &kw_list->kw[0]; kw->str_kw[0]; kw++) {
++				if (strordered(kwp ? kwp->usage ? kwp->usage : kwp->str_kw[0] : NULL,
++					       kw->usage ? kw->usage : kw->str_kw[0],
++					       kwn != kwp ? kwn->usage ? kwn->usage : kwn->str_kw[0] : NULL))
++					kwn = kw;
++			}
++		}
++
++		if (kwn == kwp)
++			break;
++
++		for (idx = 0; kwn->str_kw[idx]; idx++) {
++			printf("%s ", kwn->str_kw[idx]);
++		}
++		if (kwn->level & (ACCESS_MASTER_ONLY|ACCESS_MASTER))
++			printf("[MASTER] ");
++		if (!(kwn->level & ACCESS_MASTER_ONLY))
++			printf("[WORKER] ");
++		if (kwn->level & ACCESS_EXPERT)
++			printf("[EXPERT] ");
++		if (kwn->level & ACCESS_EXPERIMENTAL)
++			printf("[EXPERIM] ");
++		printf("\n");
++	}
++}
+ 
+ /* allocate a new stats frontend named <name>, and return it
+  * (or NULL in case of lack of memory).
+diff --git a/src/filters.c b/src/filters.c
+index 0826a9a..97907e0 100644
+--- a/src/filters.c
++++ b/src/filters.c
+@@ -130,6 +130,7 @@ flt_find_kw(const char *kw)
+ /*
+  * Dumps all registered "filter" keywords to the <out> string pointer. The
+  * unsupported keywords are only dumped if their supported form was not found.
++ * If <out> is NULL, the output is emitted using a more compact format on stdout.
+  */
+ void
+ flt_dump_kws(char **out)
+@@ -137,18 +138,20 @@ flt_dump_kws(char **out)
+ 	struct flt_kw_list *kwl;
+ 	int index;
+ 
+-	if (!out)
+-		return;
+-
+-	*out = NULL;
++	if (out)
++		*out = NULL;
+ 	list_for_each_entry(kwl, &flt_keywords.list, list) {
+ 		for (index = 0; kwl->kw[index].kw != NULL; index++) {
+ 			if (kwl->kw[index].parse ||
+ 			    flt_find_kw(kwl->kw[index].kw) == &kwl->kw[index]) {
+-				memprintf(out, "%s[%4s] %s%s\n", *out ? *out : "",
+-				          kwl->scope,
+-				          kwl->kw[index].kw,
+-				          kwl->kw[index].parse ? "" : " (not supported)");
++				if (out)
++					memprintf(out, "%s[%4s] %s%s\n", *out ? *out : "",
++					          kwl->scope,
++					          kwl->kw[index].kw,
++					          kwl->kw[index].parse ? "" : " (not supported)");
++				else
++					printf("%s [%s]\n",
++					       kwl->kw[index].kw, kwl->scope);
+ 			}
+ 		}
+ 	}
+diff --git a/src/haproxy.c b/src/haproxy.c
+index 87933d6..7d89d0a 100644
+--- a/src/haproxy.c
++++ b/src/haproxy.c
+@@ -244,6 +244,8 @@ const struct linger nolinger = { .l_onoff = 1, .l_linger = 0 };
+ 
+ char hostname[MAX_HOSTNAME_LEN];
+ char *localpeer = NULL;
++static char *kwd_dump = NULL; // list of keyword dumps to produce
++static void dump_registered_keywords(void);
+ 
+ static char **old_argv = NULL; /* previous argv but cleaned up */
+ 
+@@ -603,6 +605,7 @@ static void usage(char *name)
+ #if defined(HA_HAVE_DUMP_LIBS)
+ 		"        -dL dumps loaded object files after config checks\n"
+ #endif
++		"        -dK{class[,...]} dump registered keywords (use 'help' for list)\n"
+ 		"        -dr ignores server address resolution failures\n"
+ 		"        -dV disables SSL verify on servers side\n"
+ 		"        -dW fails if any warning is emitted\n"
+@@ -1636,6 +1639,10 @@ static void init(int argc, char **argv)
+ 			else if (*flag == 'd' && flag[1] == 'L')
+ 				arg_mode |= MODE_DUMP_LIBS;
+ #endif
++			else if (*flag == 'd' && flag[1] == 'K') {
++				arg_mode |= MODE_DUMP_KWD;
++				kwd_dump = flag + 2;
++			}
+ 			else if (*flag == 'd')
+ 				arg_mode |= MODE_DEBUG;
+ 			else if (*flag == 'c')
+@@ -1775,7 +1782,7 @@ static void init(int argc, char **argv)
+ 
+ 	global.mode |= (arg_mode & (MODE_DAEMON | MODE_MWORKER | MODE_FOREGROUND | MODE_VERBOSE
+ 				    | MODE_QUIET | MODE_CHECK | MODE_DEBUG | MODE_ZERO_WARNING
+-				    | MODE_DIAG | MODE_DUMP_LIBS));
++				    | MODE_DIAG | MODE_DUMP_LIBS | MODE_DUMP_KWD));
+ 
+ 	if (getenv("HAPROXY_MWORKER_WAIT_ONLY")) {
+ 		unsetenv("HAPROXY_MWORKER_WAIT_ONLY");
+@@ -2053,6 +2060,9 @@ static void init(int argc, char **argv)
+ 	}
+ #endif
+ 
++	if (global.mode & MODE_DUMP_KWD)
++		dump_registered_keywords();
++
+ 	if (global.mode & MODE_CHECK) {
+ 		struct peers *pr;
+ 		struct proxy *px;
+@@ -3571,6 +3581,72 @@ int main(int argc, char **argv)
+ 	deinit_and_exit(0);
+ }
+ 
++/* call the various keyword dump functions based on the comma-delimited list of
++ * classes in kwd_dump.
++ */
++static void dump_registered_keywords(void)
++{
++	char *end;
++	int all __maybe_unused = 0;
++
++	for (; kwd_dump && *kwd_dump; kwd_dump = end) {
++		end = strchr(kwd_dump, ',');
++		if (end)
++			*(end++) = 0;
++
++		if (strcmp(kwd_dump, "help") == 0) {
++			printf("# List of supported keyword classes:\n");
++			printf("all: list all keywords\n");
++			printf("acl: ACL keywords\n");
++			printf("cfg: configuration keywords\n");
++			printf("cli: CLI keywords\n");
++			printf("cnv: sample converter keywords\n");
++			printf("flt: filter names\n");
++			printf("smp: sample fetch functions\n");
++			printf("svc: service names\n");
++			continue;
++		}
++		else if (strcmp(kwd_dump, "all") == 0) {
++			all = 1;
++		}
++
++		if (all || strcmp(kwd_dump, "acl") == 0) {
++			printf("# List of registered ACL keywords:\n");
++			acl_dump_kwd();
++		}
++
++		if (all || strcmp(kwd_dump, "cfg") == 0) {
++			printf("# List of registered configuration keywords:\n");
++			cfg_dump_registered_keywords();
++		}
++
++		if (all || strcmp(kwd_dump, "cli") == 0) {
++			printf("# List of registered CLI keywords:\n");
++			cli_list_keywords();
++		}
++
++		if (all || strcmp(kwd_dump, "cnv") == 0) {
++			printf("# List of registered sample converter functions:\n");
++			smp_dump_conv_kw();
++		}
++
++		if (all || strcmp(kwd_dump, "flt") == 0) {
++			printf("# List of registered filter names:\n");
++			flt_dump_kws(NULL);
++		}
++
++		if (all || strcmp(kwd_dump, "smp") == 0) {
++			printf("# List of registered sample fetch functions:\n");
++			smp_dump_fetch_kw();
++		}
++
++		if (all || strcmp(kwd_dump, "svc") == 0) {
++			printf("# List of registered service names:\n");
++			list_services(NULL);
++		}
++	}
++}
++
+ /*
+  * Local variables:
+  *  c-indent-level: 8
+diff --git a/src/listener.c b/src/listener.c
+index 1d5e2c2..6eb874f 100644
+--- a/src/listener.c
++++ b/src/listener.c
+@@ -38,7 +38,7 @@
+ 
+ 
+ /* List head of all known bind keywords */
+-static struct bind_kw_list bind_keywords = {
++struct bind_kw_list bind_keywords = {
+ 	.list = LIST_HEAD_INIT(bind_keywords.list)
+ };
+ 
+diff --git a/src/sample.c b/src/sample.c
+index a8d1d3d..3d90a18 100644
+--- a/src/sample.c
++++ b/src/sample.c
+@@ -432,6 +432,123 @@ struct sample_fetch *find_sample_fetch(const char *kw, int len)
+ 	return NULL;
+ }
+ 
++/* dump list of registered sample fetch keywords on stdout */
++void smp_dump_fetch_kw(void)
++{
++	struct sample_fetch_kw_list *kwl;
++	struct sample_fetch *kwp, *kw;
++	uint64_t mask;
++	int index;
++	int arg;
++	int bit;
++
++	for (bit = 0; bit <= SMP_CKP_ENTRIES + 1; bit++) {
++		putchar('#');
++		for (index = 0; bit + index <= SMP_CKP_ENTRIES; index++)
++			putchar(' ');
++		for (index = 0; index < bit && index < SMP_CKP_ENTRIES; index++)
++			printf((bit <= SMP_CKP_ENTRIES) ? "/ " : " |");
++		for (index = bit; bit < SMP_CKP_ENTRIES && index < SMP_CKP_ENTRIES + 2; index++)
++			if (index == bit)
++				putchar('_');
++			else if (index == bit + 1)
++				putchar('.');
++			else
++				putchar('-');
++		printf(" %s\n", (bit < SMP_CKP_ENTRIES) ? fetch_ckp_names[bit] : "");
++	}
++
++	for (kw = kwp = NULL;; kwp = kw) {
++		list_for_each_entry(kwl, &sample_fetches.list, list) {
++			for (index = 0; kwl->kw[index].kw != NULL; index++) {
++				if (strordered(kwp ? kwp->kw : NULL,
++					       kwl->kw[index].kw,
++					       kw != kwp ? kw->kw : NULL))
++					kw = &kwl->kw[index];
++			}
++		}
++
++		if (kw == kwp)
++			break;
++
++		printf("[ ");
++		for (bit = 0; bit < SMP_CKP_ENTRIES; bit++)
++			printf("%s", (kw->val & (1 << bit)) ? "Y " : ". ");
++
++		printf("] %s", kw->kw);
++		if (kw->arg_mask) {
++			mask = kw->arg_mask >> ARGM_BITS;
++			printf("(");
++			for (arg = 0;
++			     arg < ARGM_NBARGS && ((mask >> (arg * ARGT_BITS)) & ARGT_MASK);
++			     arg++) {
++				if (arg == (kw->arg_mask & ARGM_MASK)) {
++					/* now dumping extra args */
++					printf("[");
++				}
++				if (arg)
++					printf(",");
++				printf("%s", arg_type_names[(mask >> (arg * ARGT_BITS)) & ARGT_MASK]);
++			}
++			if (arg > (kw->arg_mask & ARGM_MASK)) {
++				/* extra args were dumped */
++				printf("]");
++			}
++			printf(")");
++		}
++		printf(": %s", smp_to_type[kw->out_type]);
++		printf("\n");
++	}
++}
++
++/* dump list of registered sample converter keywords on stdout */
++void smp_dump_conv_kw(void)
++{
++	struct sample_conv_kw_list *kwl;
++	struct sample_conv *kwp, *kw;
++	uint64_t mask;
++	int index;
++	int arg;
++
++	for (kw = kwp = NULL;; kwp = kw) {
++		list_for_each_entry(kwl, &sample_convs.list, list) {
++			for (index = 0; kwl->kw[index].kw != NULL; index++) {
++				if (strordered(kwp ? kwp->kw : NULL,
++					       kwl->kw[index].kw,
++					       kw != kwp ? kw->kw : NULL))
++					kw = &kwl->kw[index];
++			}
++		}
++
++		if (kw == kwp)
++			break;
++
++		printf("%s", kw->kw);
++		if (kw->arg_mask) {
++			mask = kw->arg_mask >> ARGM_BITS;
++			printf("(");
++			for (arg = 0;
++			     arg < ARGM_NBARGS && ((mask >> (arg * ARGT_BITS)) & ARGT_MASK);
++			     arg++) {
++				if (arg == (kw->arg_mask & ARGM_MASK)) {
++					/* now dumping extra args */
++					printf("[");
++				}
++				if (arg)
++					printf(",");
++				printf("%s", arg_type_names[(mask >> (arg * ARGT_BITS)) & ARGT_MASK]);
++			}
++			if (arg > (kw->arg_mask & ARGM_MASK)) {
++				/* extra args were dumped */
++				printf("]");
++			}
++			printf(")");
++		}
++		printf(": %s => %s", smp_to_type[kw->out_type], smp_to_type[kw->in_type]);
++		printf("\n");
++	}
++}
++
+ /* This function browses the list of available sample fetches. <current> is
+  * the last used sample fetch. If it is the first call, it must set to NULL.
+  * <idx> is the index of the next sample fetch entry. It is used as private
+diff --git a/src/server.c b/src/server.c
+index c835335..e9328a6 100644
+--- a/src/server.c
++++ b/src/server.c
+@@ -62,7 +62,7 @@ static const char *extra_kw_list[] = {
+ };
+ 
+ /* List head of all known server keywords */
+-static struct srv_kw_list srv_keywords = {
++struct srv_kw_list srv_keywords = {
+ 	.list = LIST_HEAD_INIT(srv_keywords.list)
+ };
+ 
+diff --git a/src/stream.c b/src/stream.c
+index 4441dd1..c5b7d85 100644
+--- a/src/stream.c
++++ b/src/stream.c
+@@ -3045,21 +3045,37 @@ struct action_kw *service_find(const char *kw)
+ 	return action_lookup(&service_keywords, kw);
+ }
+ 
+-/* Lists the known services on <out> */
++/* Lists the known services on <out>. If <out> is null, emit them on stdout one
++ * per line.
++ */
+ void list_services(FILE *out)
+ {
++	const struct action_kw *akwp, *akwn;
+ 	struct action_kw_list *kw_list;
+ 	int found = 0;
+ 	int i;
+ 
+-	fprintf(out, "Available services :");
+-	list_for_each_entry(kw_list, &service_keywords, list) {
+-		for (i = 0; kw_list->kw[i].kw != NULL; i++) {
+-			found = 1;
+-			fprintf(out, " %s", kw_list->kw[i].kw);
++	if (out)
++		fprintf(out, "Available services :");
++
++	for (akwn = akwp = NULL;; akwp = akwn) {
++		list_for_each_entry(kw_list, &service_keywords, list) {
++			for (i = 0; kw_list->kw[i].kw != NULL; i++) {
++				if (strordered(akwp ? akwp->kw : NULL,
++					       kw_list->kw[i].kw,
++					       akwn != akwp ? akwn->kw : NULL))
++					akwn = &kw_list->kw[i];
++				found = 1;
++			}
+ 		}
++		if (akwn == akwp)
++			break;
++		if (out)
++			fprintf(out, " %s", akwn->kw);
++		else
++			printf("%s\n", akwn->kw);
+ 	}
+-	if (!found)
++	if (!found && out)
+ 		fprintf(out, " none\n");
+ }
+ 
+diff --git a/src/tools.c b/src/tools.c
+index 627d961..d590f71 100644
+--- a/src/tools.c
++++ b/src/tools.c
+@@ -4390,6 +4390,15 @@ const char *strnistr(const char *str1, int len_str1, const char *str2, int len_s
+ 	return NULL;
+ }
+ 
++/* Returns true if s1 < s2 < s3 otherwise zero. Both s1 and s3 may be NULL and
++ * in this case only non-null strings are compared. This allows to pass initial
++ * values in iterators and in sort functions.
++ */
++int strordered(const char *s1, const char *s2, const char *s3)
++{
++	return (!s1 || strcmp(s1, s2) < 0) && (!s3 || strcmp(s2, s3) < 0);
++}
++
+ /* This function read the next valid utf8 char.
+  * <s> is the byte srray to be decode, <len> is its length.
+  * The function returns decoded char encoded like this:

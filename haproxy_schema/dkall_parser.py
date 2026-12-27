@@ -168,7 +168,8 @@ def _parse_cfg_block(lines: list[str], start: int, end: int, result: DkallParseR
 
         if entry.startswith("option "):
             section_set.add("option")
-            m = re.match(r"^option\s+([^\s]+)", entry)
+            # An empty proxy list, "option transparent [ ]", marks an option no proxy accepts.
+            m = None if re.search(r"\[\s*\]$", entry) else re.match(r"^option\s+([^\s]+)", entry)
             if m:
                 result.options.add(m.group(1).rstrip("*"))
             continue

@@ -13,6 +13,7 @@ from .dconv_bridge import KeywordDoc, KeywordVariantDoc
 from .dkall_parser import DkallParseResult
 from .doc_parser import DocParseResult
 from .sample_doc_parser import SampleDoc
+from .versions import version_tuple
 
 _ENTERPRISE_DOC_BASE = "https://www.haproxy.com/documentation/haproxy-enterprise/enterprise-modules"
 _OIDC_DOC = f"{_ENTERPRISE_DOC_BASE}/single-sign-on/sso-openid-connect/"
@@ -702,7 +703,7 @@ def apply_enterprise_module_overlays(
     dkall.filters.add("htmldom")
     _add_filter_docs(doc, "htmldom", _HTMLDOM_SIGNATURE, _HTMLDOM_DESCRIPTION)
 
-    base = tuple(int(part) for part in version.removesuffix("r1").split("."))
+    base = version_tuple(version)
     _add_waf_module(doc, dkall, base)
     _add_51degrees_module(doc, base)
     if base >= (2, 8):

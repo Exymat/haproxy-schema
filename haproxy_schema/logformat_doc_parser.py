@@ -1,4 +1,4 @@
-"""Parse log-format alias and flag reference data from configuration.txt §8.2.6."""
+"""Parse log-format alias and flag reference data from the "Custom log format" chapter."""
 
 from __future__ import annotations
 
@@ -29,6 +29,7 @@ class LogformatAlias:
 
 @dataclass
 class LogformatReferenceDoc:
+    chapter: str = "8.2.6"
     flags: dict[str, str] = field(default_factory=dict)
     aliases: dict[str, LogformatAlias] = field(default_factory=dict)
 
@@ -42,6 +43,15 @@ def _find_body_section(lines: list[str], section_id: str) -> int:
             if idx + offset < len(lines) and set(lines[idx + offset].strip()) == {"-"}:
                 return idx
     return -1
+
+
+def custom_log_format_chapter(lines: list[str]) -> str | None:
+    """Chapter number of the custom log format, 8.2.6 since 2.5 and 8.2.4 in 2.4."""
+    for chapter in ("8.2.6", "8.2.4"):
+        start = _find_body_section(lines, chapter)
+        if start >= 0 and "custom log format" in lines[start].lower():
+            return chapter
+    return None
 
 
 def _split_table_row(line: str) -> list[str]:
@@ -137,6 +147,10 @@ def _parse_aliases_table(lines: list[str], start: int, end: int, out: LogformatR
         if cols[0].lower() in {"r", "alias", "var"} or "sample fetch" in " ".join(cols).lower():
             continue
 
+        # Manuals up to 2.8 list one alias per line, without a border in between.
+        if pending and pending.alias and len(cols) > 1 and cols[1]:
+            category = _commit_table_row(pending, category, out)
+            pending = None
         if pending is None:
             pending = _PendingTableRow()
         _merge_physical_line(pending, cols)
@@ -176,9 +190,11 @@ def parse_logformat_reference(path: Path) -> LogformatReferenceDoc:
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
     out = LogformatReferenceDoc()
 
-    section_start = _find_body_section(lines, "8.2.6")
-    if section_start < 0:
+    chapter = custom_log_format_chapter(lines)
+    if chapter is None:
         return out
+    out.chapter = chapter
+    section_start = _find_body_section(lines, chapter)
 
     section_end = _find_body_section(lines, "8.3")
     if section_end < 0:

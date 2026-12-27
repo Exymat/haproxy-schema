@@ -14,8 +14,7 @@ concurrency:
 
 env:
   UV_VERSION: "0.13.6"
-  HAPROXY_VERSIONS: "2.6 2.8 3.0 3.2 3.4"
-  HAPEE_VERSIONS: "2.6r1 2.8r1 3.0r1 3.2r1 3.4r1"
+  HAPROXY_VERSIONS: "2.4 2.5 2.6 2.7 2.8 2.9 3.0 3.1 3.2 3.3 3.4 3.5 3.6-dev"
 
 jobs:
   build:
@@ -24,7 +23,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        haproxy-version: ["2.6", "2.8", "3.0", "3.2", "3.4"]
+        haproxy-version:
+          ["2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "3.0", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6-dev"]
 
     steps:
       - uses: actions/checkout@v7
@@ -43,50 +43,8 @@ jobs:
       - name: Install the project
         run: uv sync --locked --dev
 
-      - name: Clone upstream HAProxy source
-        run: |
-          mkdir -p ../haproxy_git
-          VERSION="${{ matrix.haproxy-version }}"
-          REF=$(python -c "import json; print(json.load(open('haproxy-releases.json'))['${VERSION}'])")
-          git clone --depth 1 --branch "${REF}" \
-            "http://git.haproxy.org/git/haproxy-${{ matrix.haproxy-version }}.git" \
-            "../haproxy_git/haproxy-${{ matrix.haproxy-version }}"
-
-      - name: Build schema artifacts
-        run: |
-          VERSION="${{ matrix.haproxy-version }}"
-          mkdir -p ../haproxy-vscode/schemas ../haproxy-vscode/syntaxes
-          DOC="../haproxy_git/haproxy-${VERSION}/doc/configuration.txt"
-          uv run haproxy-schema build \
-            --doc "${DOC}" \
-            --dkall "haproxy_schema/dkall-${VERSION}.txt" \
-            --out "../haproxy-vscode/schemas/haproxy-${VERSION}.schema.json" \
-            --language-data-out "../haproxy-vscode/schemas/haproxy-${VERSION}.language.json" \
-            --grammar-out "../haproxy-vscode/syntaxes/haproxy-${VERSION}.tmLanguage.json" \
-            --coverage-out "haproxy_schema/coverage-${VERSION}.json" \
-            --version "${VERSION}"
-
-      - name: Build HAPEE schema artifacts
-        run: |
-          VERSION="${{ matrix.haproxy-version }}"
-          RELEASE="${VERSION}r1"
-          uv run haproxy-schema build-hapee \
-            --hapee-version "${RELEASE}" \
-            --fetch \
-            --dkall "haproxy_schema/dkall-${VERSION}.txt" \
-            --oss-doc "../haproxy_git/haproxy-${VERSION}/doc/configuration.txt" \
-            --out "../haproxy-vscode/schemas/haproxy-${RELEASE}.schema.json" \
-            --language-data-out "../haproxy-vscode/schemas/haproxy-${RELEASE}.language.json" \
-            --grammar-out "../haproxy-vscode/syntaxes/haproxy-${RELEASE}.tmLanguage.json" \
-            --coverage-out "haproxy_schema/coverage-${RELEASE}.json"
-
-      - name: Check grammar coverage
-        run: |
-          VERSION="${{ matrix.haproxy-version }}"
-          uv run haproxy-schema check-grammar \
-            --schema "../haproxy-vscode/schemas/haproxy-${VERSION}.schema.json"
-          uv run haproxy-schema check-grammar \
-            --schema "../haproxy-vscode/schemas/haproxy-${VERSION}r1.schema.json"
+      - name: Build and check artifacts
+        run: bash scripts/build-artifacts.sh "${{ matrix.haproxy-version }}"
 
   test:
     name: Tests
@@ -110,45 +68,8 @@ jobs:
       - name: Install the project
         run: uv sync --locked --dev
 
-      - name: Clone upstream HAProxy sources
-        run: |
-          mkdir -p ../haproxy_git
-          for version in ${HAPROXY_VERSIONS}; do
-            REF=$(python -c "import json; print(json.load(open('haproxy-releases.json'))['${version}'])")
-            git clone --depth 1 --branch "${REF}" \
-              "http://git.haproxy.org/git/haproxy-${version}.git" \
-              "../haproxy_git/haproxy-${version}"
-          done
-
-      - name: Build schema artifacts
-        run: |
-          mkdir -p ../haproxy-vscode/schemas ../haproxy-vscode/syntaxes
-          for version in ${HAPROXY_VERSIONS}; do
-            DOC="../haproxy_git/haproxy-${version}/doc/configuration.txt"
-            uv run haproxy-schema build \
-              --doc "${DOC}" \
-              --dkall "haproxy_schema/dkall-${version}.txt" \
-              --out "../haproxy-vscode/schemas/haproxy-${version}.schema.json" \
-              --language-data-out "../haproxy-vscode/schemas/haproxy-${version}.language.json" \
-              --grammar-out "../haproxy-vscode/syntaxes/haproxy-${version}.tmLanguage.json" \
-              --coverage-out "haproxy_schema/coverage-${version}.json" \
-              --version "${version}"
-          done
-
-      - name: Build HAPEE schema artifacts
-        run: |
-          mkdir -p ../haproxy-vscode/schemas ../haproxy-vscode/syntaxes
-          for release in ${HAPEE_VERSIONS}; do
-            BASE="${release%r1}"
-            uv run haproxy-schema build-hapee \
-              --hapee-version "${release}" \
-              --fetch \
-              --dkall "haproxy_schema/dkall-${BASE}.txt" \
-              --oss-doc "../haproxy_git/haproxy-${BASE}/doc/configuration.txt" \
-              --out "../haproxy-vscode/schemas/haproxy-${release}.schema.json" \
-              --language-data-out "../haproxy-vscode/schemas/haproxy-${release}.language.json" \
-              --grammar-out "../haproxy-vscode/syntaxes/haproxy-${release}.tmLanguage.json"
-          done
+      - name: Build artifacts
+        run: bash scripts/build-artifacts.sh ${HAPROXY_VERSIONS}
 
       - name: Run tests with coverage
         run: uv run pytest -q

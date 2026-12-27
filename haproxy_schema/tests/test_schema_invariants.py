@@ -1,19 +1,17 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 
 import pytest
 
 from haproxy_schema.line_layout import prefix_subcommands
 
-PACKAGE_DIR = Path(__file__).resolve().parents[1]
-VERSIONS = ("2.6", "2.8", "3.0", "3.2", "3.4")
+from ._paths import SUPPORTED_VERSIONS, built_schema
 
 
-@pytest.fixture(params=VERSIONS)
+@pytest.fixture(params=SUPPORTED_VERSIONS)
 def schema_dict(request: pytest.FixtureRequest) -> dict:
-    path = PACKAGE_DIR.parent / ".." / "haproxy-vscode" / "schemas" / f"haproxy-{request.param}.schema.json"
+    path = built_schema(request.param)
     if not path.exists():
         pytest.skip(f"missing schema artifact: {path}")
     return json.loads(path.read_text(encoding="utf-8"))
@@ -79,14 +77,14 @@ def test_schema_has_reference_patterns(schema_dict: dict) -> None:
 
 
 def test_schema_kind_sets_are_stable_across_versions() -> None:
-    reference_path = PACKAGE_DIR.parent / ".." / "haproxy-vscode" / "schemas" / "haproxy-3.2.schema.json"
+    reference_path = built_schema("3.2")
     reference = json.loads(reference_path.read_text(encoding="utf-8"))
     reference_rule_kinds = sorted({rule["kind"] for rule in reference.get("statement_rules", [])})
     reference_action_kinds = sorted(
         reference.get("semantic_groups", {}).get("completion_kind_to_action_group", {}).keys()
     )
-    for version in VERSIONS:
-        path = PACKAGE_DIR.parent / ".." / "haproxy-vscode" / "schemas" / f"haproxy-{version}.schema.json"
+    for version in SUPPORTED_VERSIONS:
+        path = built_schema(version)
         if not path.exists():
             continue
         schema = json.loads(path.read_text(encoding="utf-8"))

@@ -17,16 +17,12 @@ if (-not (Test-Path (Join-Path $VscodeDir "package.json"))) {
 }
 
 Write-Host "== grammar coverage checks =="
-$SchemaDir = Join-Path $VscodeDir "schemas"
-$Versions = @("2.6", "2.8", "3.0", "3.2", "3.4")
-foreach ($version in $Versions) {
-  $SchemaPath = Join-Path $SchemaDir "haproxy-$version.schema.json"
-  if (-not (Test-Path $SchemaPath)) {
-    Write-Host "skip grammar check for $version (missing schema artifact)"
-    continue
+$ExtraDir = Join-Path (Split-Path -Parent $ToolsRoot) "haproxy-extra-versions"
+foreach ($ExtensionDir in @($VscodeDir, $ExtraDir)) {
+  foreach ($Schema in Get-ChildItem -ErrorAction SilentlyContinue (Join-Path $ExtensionDir "schemas/*.schema.json")) {
+    uv run --directory $ToolsRoot haproxy-schema check-grammar --schema $Schema.FullName
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
   }
-  uv run --directory $ToolsRoot haproxy-schema check-grammar --schema $SchemaPath
-  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 }
 
 Write-Host "== haproxy-vscode npm test =="
@@ -34,4 +30,13 @@ Push-Location $VscodeDir
 npm test
 $code = $LASTEXITCODE
 Pop-Location
+if ($code -ne 0) { exit $code }
+
+if (Test-Path (Join-Path $ExtraDir "package.json")) {
+  Write-Host "== haproxy-extra-versions npm test =="
+  Push-Location $ExtraDir
+  npm test
+  $code = $LASTEXITCODE
+  Pop-Location
+}
 exit $code

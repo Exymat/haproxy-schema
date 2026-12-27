@@ -7,16 +7,15 @@ import pytest
 
 from haproxy_schema.schema_fidelity_audit import build_schema_fidelity_report
 
-from ._paths import dkall_dump, haproxy_configuration_txt, schema_repo_root
+from ._paths import SUPPORTED_VERSIONS, dkall_dump, haproxy_configuration_txt, schema_repo_root
 
-VERSIONS = ("2.6", "2.8", "3.0", "3.2", "3.4")
 
 
 def _expected_audit_path(version: str) -> Path:
     return schema_repo_root() / "haproxy_schema" / f"schema-fidelity-audit-{version}.json"
 
 
-@pytest.mark.parametrize("version", VERSIONS)
+@pytest.mark.parametrize("version", SUPPORTED_VERSIONS)
 def test_schema_fidelity_audit_snapshot(version: str) -> None:
     expected_path = _expected_audit_path(version)
     doc_path = haproxy_configuration_txt(version)

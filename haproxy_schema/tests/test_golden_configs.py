@@ -7,14 +7,9 @@ import pytest
 from haproxy_schema.config_validator import validate_config_file
 from haproxy_schema.schema import HaproxySchema
 
-from ._paths import hapee_root, hapee_schema, haproxy_vscode_root, monorepo_root
+from ._paths import SUPPORTED_VERSIONS, built_schema, hapee_root, hapee_schema, monorepo_root
 
 _MONO = monorepo_root()
-VERSIONS = ("2.6", "2.8", "3.0", "3.2", "3.4")
-
-
-def _schema_path(version: str) -> Path:
-    return haproxy_vscode_root() / "schemas" / f"haproxy-{version}.schema.json"
 
 
 def _conf_dirs(version: str) -> list[Path]:
@@ -49,9 +44,9 @@ def _schema_for(version: str, cfg_path: Path, oss_schema: HaproxySchema) -> Hapr
     return oss_schema
 
 
-@pytest.mark.parametrize("version", VERSIONS)
+@pytest.mark.parametrize("version", SUPPORTED_VERSIONS)
 def test_valid_config_has_no_unknown_keyword(version: str) -> None:
-    schema_path = _schema_path(version)
+    schema_path = built_schema(version)
     if not schema_path.is_file():
         pytest.skip(f"schema not built: {schema_path}")
     cfg_files = _conf_dirs(version)

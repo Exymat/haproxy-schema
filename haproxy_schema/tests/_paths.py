@@ -4,16 +4,19 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from haproxy_schema.hapee_versions import HAPEE_OSS_BASES
+from haproxy_schema.versions import ALL_VERSIONS, extension_for, version_tuple
+
 _SCHEMA_REPO = Path(__file__).resolve().parents[2]
 
 # HAProxy releases this package builds schemas for (see README).
-SUPPORTED_VERSIONS: tuple[str, ...] = ("2.6", "2.8", "3.0", "3.2", "3.4")
+SUPPORTED_VERSIONS: tuple[str, ...] = ALL_VERSIONS
 
-HAPEE_VERSIONS: tuple[str, ...] = ("2.6r1", "2.8r1", "3.0r1", "3.2r1", "3.4r1")
+HAPEE_VERSIONS: tuple[str, ...] = tuple(f"{base}r1" for base in HAPEE_OSS_BASES)
 
-# Legacy docs (2.6/2.8) vs modern §4.3/§4.4 reference (3.0+).
-LEGACY_DOC_VERSIONS: frozenset[str] = frozenset({"2.6", "2.8"})
-MODERN_DOC_VERSIONS: frozenset[str] = frozenset({"3.0", "3.2", "3.4"})
+# 2.9 moved rule actions from the proxy keywords to their own §4.3/§4.4 reference.
+LEGACY_DOC_VERSIONS: frozenset[str] = frozenset(v for v in ALL_VERSIONS if version_tuple(v) < (2, 9))
+MODERN_DOC_VERSIONS: frozenset[str] = frozenset(ALL_VERSIONS) - LEGACY_DOC_VERSIONS
 
 
 def schema_repo_root() -> Path:
@@ -33,6 +36,15 @@ def haproxy_vscode_root() -> Path:
     return sibling
 
 
+def extension_root(artifact_id: str) -> Path:
+    """Checkout that ships an artifact: the core extension or the Extra Versions pack."""
+    return _SCHEMA_REPO.parent / extension_for(artifact_id)
+
+
+def built_schema(artifact_id: str) -> Path:
+    return extension_root(artifact_id) / "schemas" / f"haproxy-{artifact_id}.schema.json"
+
+
 def hapee_root() -> Path | None:
     path = _SCHEMA_REPO.parent / "HAPEE"
     return path if path.is_dir() else None
@@ -40,12 +52,12 @@ def hapee_root() -> Path | None:
 
 def hapee_schema(version: str) -> Path:
     release = version if version.endswith("r1") else f"{version}r1"
-    return haproxy_vscode_root() / "schemas" / f"haproxy-{release}.schema.json"
+    return built_schema(release)
 
 
 def hapee_language(version: str) -> Path:
     release = version if version.endswith("r1") else f"{version}r1"
-    return haproxy_vscode_root() / "schemas" / f"haproxy-{release}.language.json"
+    return extension_root(release) / "schemas" / f"haproxy-{release}.language.json"
 
 
 def dkall_dump(version: str) -> Path:

@@ -13,6 +13,7 @@ from .doc_parser import DocParseResult, SECTIONS_MATRIX, parse_configuration
 from .enterprise_overlays import enterprise_module_docs_url
 from .merge import build_action_groups, unregistered_compile_time_doc_keywords
 from .sample_doc_parser import is_sample_name
+from .versions import docs_base_url
 
 
 @dataclass
@@ -152,7 +153,7 @@ def docs_anchor(keyword: str, chapter: str = "") -> str:
 
 
 def docs_url(version: str, keyword: str, chapter: str = "", *, base: str | None = None) -> str:
-    resolved = (base or f"https://docs.haproxy.org/{version}/configuration.html").rstrip("/")
+    resolved = (base or docs_base_url(version)).rstrip("/")
     return f"{resolved}#{docs_anchor(keyword, chapter)}"
 
 
@@ -226,7 +227,7 @@ def build_language_data(
     include_doc_only_samples: bool = False,
     edition: Literal["oss", "hapee"] = "oss",
 ) -> HaproxyLanguageData:
-    resolved_docs_base = (docs_base or f"https://docs.haproxy.org/{version}/configuration.html").rstrip("/")
+    resolved_docs_base = (docs_base or docs_base_url(version)).rstrip("/")
     data = HaproxyLanguageData(version=version, docsBaseUrl=resolved_docs_base)
 
     def href(keyword: str, chapter: str = "") -> str:
@@ -462,7 +463,7 @@ def build_language_data(
                 name=item.name,
                 description=_logformat_alias_description(item),
                 signature=item.name,
-                docsUrl=href(item.name.lstrip("%"), "8.2.6"),
+                docsUrl=href(item.name.lstrip("%"), doc.logformat_reference.chapter),
             )
             for item in sorted(
                 doc.logformat_reference.aliases.values(),

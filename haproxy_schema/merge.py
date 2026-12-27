@@ -27,6 +27,7 @@ from .line_layout import build_line_layout
 from .logformat_slots import collect_logformat_slots
 from .metadata_builder import apply_built_schema_metadata, build_schema_metadata, infer_haproxy_root
 from .options_metadata import collect_options_with_value
+from .removed_keywords import extract_removed_keywords
 from .signature_model import attach_argument_models
 from .slot_model import enrich_statement_rules
 from .statement_rules import (
@@ -61,6 +62,22 @@ def _mark_source(schema: HaproxySchema, keyword: str, source: str) -> None:
 # Documented tcp rule actions not enumerated in dkall's action registry.
 _TCP_RULE_ACTIONS = {"accept", "reject", "inspect-delay", "expect-proxy"}
 _COMPILE_TIME_DOC_KEYWORD_PREFIXES = ("51degrees-", "wurfl-")
+# Registered by their first word since 3.5, but rejected without a documented
+# subcommand. Listing the bare word would accept lines such as "capture foo".
+# "usesrc" is registered only to say that it belongs after "source".
+_SUBCOMMAND_ONLY_KEYWORDS = frozenset(
+    {
+        "capture",
+        "decompression",
+        "email-alert",
+        "master-worker",
+        "monitor",
+        "persist",
+        "redirect",
+        "stick-table",
+        "usesrc",
+    }
+)
 
 
 def build_action_groups(doc: DocParseResult, dkall: DkallParseResult) -> dict[str, list[str]]:
@@ -222,6 +239,9 @@ def merge_schema(
         supplement_missing_tls_options(dkall, dkall_package_dir)
 
     schema = HaproxySchema(version=version)
+    if haproxy_root is None:
+        haproxy_root = infer_haproxy_root(version)
+    rejected_keywords = extract_removed_keywords(haproxy_root) | _SUBCOMMAND_ONLY_KEYWORDS
 
     # Doc is authoritative for top-level section applicability.
     for keyword in doc.global_keywords:
@@ -277,6 +297,8 @@ def merge_schema(
     # Dkall complements top-level sections not fully covered by doc.
     for section, keywords in dkall.section_keywords.items():
         for keyword in keywords:
+            if keyword in rejected_keywords and keyword not in doc.signatures:
+                continue
             if section in {"defaults", "frontend", "listen", "backend", "global"}:
                 if keyword in schema.keywords and edition != "hapee":
                     _mark_source(schema, keyword, "dkall")
@@ -485,7 +507,7 @@ def merge_schema(
 
     metadata_build = build_schema_metadata(
         version,
-        haproxy_root if haproxy_root is not None else infer_haproxy_root(version),
+        haproxy_root,
         schema,
     )
     apply_built_schema_metadata(schema, metadata_build)

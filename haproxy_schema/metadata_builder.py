@@ -242,7 +242,23 @@ def _derive_symbols(schema: HaproxySchema) -> tuple[dict[str, Any], dict[str, An
             "stick-table": "stick-table",
         },
     }
+    if "http-hardening" in sections:
+        _add_http_hardening_symbols(symbols)
     return symbols, {"origin": "derived", "rule": "sections, statement_rules, and mode docs"}
+
+
+def _add_http_hardening_symbols(symbols: dict[str, Any]) -> None:
+    """Describe http-hardening profiles, only for releases that have the section.
+
+    HAProxy presets three profiles and applies two of them on its own, so a
+    profile without an explicit reference is not reported as unused.
+    """
+    kind = "http-hardening"
+    symbols["named_sections"].append(kind)
+    symbols["section_definition_kinds"][kind] = kind
+    symbols["unused_symbol_skipped_kinds"].append(kind)
+    symbols["duplicate_section_kinds"].append(kind)
+    symbols["symbol_kind_labels"][kind] = "http-hardening section"
 
 
 def _derive_semantic_groups(schema: HaproxySchema) -> tuple[dict[str, Any], dict[str, Any]]:

@@ -10,9 +10,8 @@ from haproxy_schema.dkall_parser import parse_dkall
 from haproxy_schema.doc_parser import parse_configuration
 from haproxy_schema.merge import merge_schema
 
-from ._paths import dkall_dump, haproxy_configuration_txt, schema_repo_root
+from ._paths import SUPPORTED_VERSIONS, dkall_dump, haproxy_configuration_txt, schema_repo_root
 
-VERSIONS = ("2.6", "2.8", "3.0", "3.2", "3.4")
 _MAX_DOC_ONLY_DELTA = 5
 _MAX_WITHOUT_MODEL_DELTA = 3
 
@@ -21,7 +20,7 @@ def _expected_coverage_path(version: str) -> Path:
     return schema_repo_root() / "haproxy_schema" / f"coverage-{version}.json"
 
 
-@pytest.mark.parametrize("version", VERSIONS)
+@pytest.mark.parametrize("version", SUPPORTED_VERSIONS)
 def test_coverage_reports_do_not_drift_unexpectedly(version: str) -> None:
     expected_path = _expected_coverage_path(version)
     doc_path = haproxy_configuration_txt(version)

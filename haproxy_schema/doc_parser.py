@@ -23,6 +23,7 @@ from .dconv_bridge import (
 )
 
 from .doc_layout import DocLayout, detect_doc_layout
+from .http_hardening_docs import parse_http_hardening_checks
 from .legacy_action_parser import is_legacy_action_doc_keyword, parse_legacy_proxy_actions
 from .line_option_docs import walk_line_option_docs
 from .sample_doc_parser import SampleReferenceDoc, parse_sample_reference
@@ -70,6 +71,7 @@ _STANDALONE_SECTION_TITLE_MAP: dict[str, str] = {
     "traces": "traces",
     "acme": "acme",
     "healthchecks": "healthcheck",
+    "http hardening": "http-hardening",
 }
 
 GLOBAL_DOC_CHAPTERS = frozenset({"3.1", "3.2", "3.3"})
@@ -92,6 +94,7 @@ _SECTION_DECLARATION_KEYWORDS = frozenset(
         "acme",
         "log-forward",
         "log-profile",
+        "http-hardening",
     }
 )
 
@@ -462,6 +465,8 @@ def _parse_standalone_sections(
             )
             and _is_standalone_directive(name)
         }
+        if config_section == "http-hardening":
+            inner.update(parse_http_hardening_checks(lines, start, end, section_id))
         if inner:
             bucket = section_keywords.setdefault(config_section, set())
             bucket.update(name for name in inner if name != config_section)

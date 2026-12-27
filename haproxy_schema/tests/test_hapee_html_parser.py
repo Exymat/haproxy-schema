@@ -18,6 +18,8 @@ from haproxy_schema.html_doc_parser import (
     parse_sample_reference_html,
 )
 
+from haproxy_schema.versions import CORE_HAPEE_BASES, EXTRA_HAPEE_BASES
+
 from ._paths import haproxy_configuration_txt
 
 # Minimal dconv HTML: Modules chapter plus the chapters parse_configuration_lines requires.
@@ -53,8 +55,8 @@ def oss_configuration_txt() -> Path:
     return path
 
 
-def test_hapee_releases_cover_lts_and_modules_chapters() -> None:
-    assert set(HAPEE_RELEASES) == {"2.6r1", "2.8r1", "3.0r1", "3.2r1", "3.4r1"}
+def test_hapee_releases_cover_known_versions_and_modules_chapters() -> None:
+    assert {version.removesuffix("r1") for version in HAPEE_RELEASES} == {*CORE_HAPEE_BASES, *EXTRA_HAPEE_BASES}
     assert HAPEE_RELEASES["2.6r1"].extra_global_chapters == ("3.11",)
     assert HAPEE_RELEASES["2.8r1"].extra_global_chapters == ("3.11",)
     assert HAPEE_RELEASES["3.0r1"].extra_global_chapters == ("3.13",)
@@ -62,6 +64,16 @@ def test_hapee_releases_cover_lts_and_modules_chapters() -> None:
     assert HAPEE_RELEASES["3.2r1"].oss_base == "3.2"
     assert HAPEE_RELEASES["3.4r1"].extra_global_chapters == ("3.5",)
     assert HAPEE_RELEASES["3.4r1"].oss_base == "3.4"
+    for version, chapters in {
+        "2.4r1": ("3.11",),
+        "2.5r1": ("3.11",),
+        "2.7r1": ("3.11",),
+        "2.9r1": ("3.12",),
+        "3.1r1": ("3.13",),
+        "3.3r1": ("3.5",),
+    }.items():
+        assert HAPEE_RELEASES[version].extra_global_chapters == chapters
+        assert HAPEE_RELEASES[version].source_sha256
 
 
 def test_hapee_source_pin_normalizes_line_endings_and_rejects_changes() -> None:

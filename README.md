@@ -2,9 +2,16 @@
 
 [![License](https://img.shields.io/github/license/Exymat/haproxy-schema)](LICENSE)
 
-Python package that builds HAProxy **2.6**, **2.8**, **3.0**, **3.2**, and **3.4** schemas, language data, and TextMate grammars from `configuration.txt` and `haproxy -dKall` keyword dumps.
+Python package that builds HAProxy schemas, language data, and TextMate grammars from `configuration.txt` and `haproxy -dKall` keyword dumps.
 
-Documentation and keyword dumps were refreshed on **2026-12-25** from the latest
+| Extension                | Community versions                              | HAProxy Enterprise                       |
+| ------------------------ | ----------------------------------------------- | ---------------------------------------- |
+| `haproxy-vscode`         | 2.6, 2.8, 3.0, 3.2, 3.4                         | 2.6r1, 2.8r1, 3.0r1, 3.2r1, 3.4r1        |
+| `haproxy-extra-versions` | 2.4, 2.5, 2.7, 2.9, 3.1, 3.3, 3.5, 3.6-dev      | 2.4r1, 2.5r1, 2.7r1, 2.9r1, 3.1r1, 3.3r1 |
+
+`haproxy_schema/versions.py` is the source of truth for this table.
+
+For the core extension, documentation and keyword dumps were refreshed on **2026-12-25** from the latest
 stable release of each supported OSS branch: **2.6.39**, **2.8.35**, **3.0.35**,
 **3.2.31**, and **3.4.11**. CI pins these releases in
 [`haproxy-releases.json`](haproxy-releases.json). The official HAPEE **2.6r1**,
@@ -48,7 +55,7 @@ Outputs (written by **haproxy-vscode** `npm run generate:schema:<version>` or di
 | `haproxy-X.Y.tmLanguage.json` | Fully generated TextMate grammar for syntax highlighting                                                                                                                                                                                                                                  |
 | `coverage-X.Y.json`           | Doc vs dkall gap report (keywords missing from either side)                                                                                                                                                                                                                               |
 
-**2.6** and **2.8** use the legacy `configuration.txt` layout: rule actions are listed inline under each proxy keyword in §4.2 rather than in the separate §4.3/§4.4 reference used from 3.0 onward. The parser detects this automatically (`doc_layout.py`, `legacy_action_parser.py`).
+Versions up to **2.8** use the legacy `configuration.txt` layout: rule actions are listed inline under each proxy keyword in §4.2 rather than in the separate §4.3/§4.4 reference used from 2.9 onward. The parser detects this automatically (`doc_layout.py`, `legacy_action_parser.py`).
 
 ## Repository layout
 
@@ -103,7 +110,7 @@ uv run pytest
 
 ## Testing
 
-The suite has **389 tests** covering parsing, schema merge, grammar emission, CLI commands, and audit snapshots. Many integration tests are parametrized over all five supported releases (`2.6`, `2.8`, `3.0`, `3.2`, `3.4`); the canonical version list lives in `haproxy_schema/tests/_paths.py` as `SUPPORTED_VERSIONS`.
+The suite covers parsing, schema merge, grammar emission, CLI commands, and audit snapshots. Many integration tests are parametrized over every community release listed in `haproxy_schema/versions.py`.
 
 `haproxy_schema/tests/test_per_version.py` runs end-to-end checks for every release: doc parsing, layout detection, schema merge, language data, coverage reports, schema invariants, audit artifacts, and JSON round-trip.
 
@@ -218,6 +225,10 @@ For **2.6** and **2.8**, build or install matching binaries from `haproxy_git/ha
 
 If a parent directory also contains `haproxy_git/haproxy-<version>/`, the script uses that tree’s `tests/conf/basic-check.cfg` when it produces a dump; otherwise it falls back to `/dev/null` (non-zero exit is normal). Version-specific binaries in `haproxy_schema/bin/haproxy-<ver>` are used when present (`install-haproxy-binary.sh` for 3.0/3.2; `build-haproxy-3.4.sh` for 3.4).
 
+### Extra versions
+
+`scripts/build-haproxy.sh <version> <source-dir>` builds a suitable DEBUG binary for any version. HAProxy 2.4 and 2.5 have no `-dK` option, so apply the matching patch from [`scripts/patches`](scripts/patches/README.md) first. `scripts/build-artifacts.sh <version>` then clones the pinned source if needed and writes the artifacts, including the Enterprise ones, into the extension that ships them.
+
 ## VS Code extension
 
 The **haproxy-vscode** extension consumes generated `schema.json`, `language.json`, and grammar files. Clone both repositories as siblings under the same parent directory:
@@ -226,6 +237,7 @@ The **haproxy-vscode** extension consumes generated `schema.json`, `language.jso
 parent/
   haproxy-schema/
   haproxy-vscode/
+  haproxy-extra-versions/  # optional
   haproxy_git/             # haproxy-2.6/, haproxy-2.8/, haproxy-3.0/, … for doc sources and integration tests
 ```
 

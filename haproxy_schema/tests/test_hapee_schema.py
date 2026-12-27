@@ -6,7 +6,7 @@ from typing import Any
 
 from haproxy_schema.hapee_versions import HAPEE_OSS_BASES, HAPEE_RELEASES
 
-from ._paths import HAPEE_VERSIONS, hapee_language, hapee_schema, haproxy_vscode_root, schema_repo_root
+from ._paths import HAPEE_VERSIONS, built_schema, hapee_language, hapee_schema, schema_repo_root
 
 
 import pytest
@@ -28,7 +28,7 @@ def test_checked_in_hapee_schema_includes_module_keywords(oss_base: str) -> None
     assert "module-path" in schema["keywords"]
     assert "module-load" in schema["sections"]["global"]["keywords"]
     assert "module-path" in schema["sections"]["global"]["keywords"]
-    oss_path = haproxy_vscode_root() / "schemas" / f"haproxy-{oss_base}.schema.json"
+    oss_path = built_schema(oss_base)
     oss = _load_json_artifact(oss_path, "OSS schema")
     assert "module-load" not in oss["keywords"]
     assert "module-path" not in oss["keywords"]
@@ -52,7 +52,7 @@ def test_hapee_3_2r1_preserves_oss_has_ctl_converter() -> None:
     groups = (schema.get("keyword_groups") or {}).get("sample_converters") or []
     assert "has_ctl" in converters
     assert "has_ctl" in groups
-    oss_path = haproxy_vscode_root() / "schemas" / "haproxy-3.2.schema.json"
+    oss_path = built_schema("3.2")
     oss = _load_json_artifact(oss_path, "OSS schema")
     # The latest OSS 3.2 releases include this former Enterprise-only converter.
     assert "has_ctl" in oss["sample_converters"]
@@ -95,6 +95,29 @@ def test_hapee_artifacts_preserve_optional_module_release_boundaries() -> None:
     assert "botmgmt" in schema["keyword_groups"]["filters"]
     assert "waf-profile" not in schema["sections"]
     assert "rhi-bgp" not in schema["sections"]
+
+
+@pytest.mark.parametrize(
+    ("release", "present", "absent"),
+    [
+        ("2.4r1", set(), {"udp-lb", "captcha", "botmgmt-profile", "waf-profile", "oidc-sso", "rhi-bgp"}),
+        ("2.5r1", set(), {"udp-lb", "captcha", "botmgmt-profile", "waf-profile", "oidc-sso", "rhi-bgp"}),
+        ("2.7r1", set(), {"udp-lb", "captcha", "botmgmt-profile", "waf-profile", "oidc-sso", "rhi-bgp"}),
+        ("2.9r1", {"udp-lb"}, {"captcha", "botmgmt-profile", "waf-profile", "oidc-sso", "rhi-bgp"}),
+        ("3.1r1", {"udp-lb", "captcha", "botmgmt-profile"}, {"waf-profile", "oidc-sso", "rhi-bgp"}),
+        (
+            "3.3r1",
+            {"udp-lb", "captcha", "botmgmt-profile", "waf-profile", "oidc-sso", "rhi-bgp"},
+            set(),
+        ),
+    ],
+)
+def test_extra_hapee_releases_follow_the_module_boundaries(
+    release: str, present: set[str], absent: set[str]
+) -> None:
+    sections = set(_load_json_artifact(hapee_schema(release), "HAPEE schema artifact")["sections"])
+    assert present <= sections
+    assert not absent & sections
 
 
 def test_hapee_3_4r1_includes_module_keywords_omitted_from_the_core_manual() -> None:

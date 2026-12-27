@@ -8,7 +8,7 @@ import pytest
 
 from haproxy_schema import metadata_contract as contract
 from haproxy_schema.typescript_contract import main, render, typescript_type
-from ._paths import haproxy_vscode_root
+from ._paths import HAPEE_VERSIONS, SUPPORTED_VERSIONS, built_schema, haproxy_vscode_root
 
 
 def test_type_mapping():
@@ -79,8 +79,11 @@ def _assert_shape(value, annotation, path):
         assert type(value) is annotation, path
 
 
-@pytest.mark.parametrize("path", sorted((haproxy_vscode_root() / "schemas").glob("*.schema.json")))
-def test_generated_metadata_matches_contract(path: Path):
+@pytest.mark.parametrize("artifact", SUPPORTED_VERSIONS + HAPEE_VERSIONS)
+def test_generated_metadata_matches_contract(artifact: str):
+    path = built_schema(artifact)
+    if not path.is_file():
+        pytest.skip(f"schema not built: {path}")
     schema = json.loads(path.read_text(encoding="utf-8"))
     for key, model in [("symbols", contract.SchemaSymbols),
                        ("semantic_groups", contract.SchemaSemanticGroups),

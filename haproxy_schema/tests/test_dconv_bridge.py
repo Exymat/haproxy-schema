@@ -12,7 +12,7 @@ from haproxy_schema.dconv_bridge import (
     walk_keyword_docs,
 )
 
-from ._paths import haproxy_configuration_txt
+from ._paths import MODERN_DOC_VERSIONS, SUPPORTED_VERSIONS, haproxy_configuration_txt
 
 
 def test_match_dconv_keyword_line() -> None:
@@ -129,7 +129,7 @@ def test_extract_description_after_indented_arguments_block() -> None:
     assert "capture request header Host len 15" not in text
 
 
-@pytest.mark.parametrize("version", ("3.0", "3.2", "3.4"))
+@pytest.mark.parametrize("version", sorted(MODERN_DOC_VERSIONS))
 def test_configuration_txt_preserves_prose_after_arguments(version: str) -> None:
     doc_path = haproxy_configuration_txt(version)
     if not doc_path.is_file():
@@ -311,7 +311,7 @@ def test_collect_signature_lines_ignores_example_blocks() -> None:
     assert not is_signature_continuation_line(lines[1])
 
 
-@pytest.mark.parametrize("version", ("2.6", "2.8", "3.0", "3.2", "3.4"))
+@pytest.mark.parametrize("version", SUPPORTED_VERSIONS)
 def test_configuration_txt_has_no_missed_signature_continuations(version: str) -> None:
     doc_path = haproxy_configuration_txt(version)
     if not doc_path.is_file():

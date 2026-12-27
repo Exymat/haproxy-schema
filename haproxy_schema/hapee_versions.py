@@ -1,4 +1,4 @@
-"""HAPEE release metadata: mapping r1 documentation to OSS LTS base versions."""
+"""HAPEE release metadata: mapping r1 documentation to OSS base versions."""
 
 from __future__ import annotations
 
@@ -6,9 +6,11 @@ from dataclasses import dataclass
 import hashlib
 from pathlib import Path
 
+from .versions import CORE_HAPEE_BASES, EXTRA_HAPEE_BASES
+
 _HAPEE_DOC_BASE = "https://www.haproxy.com/documentation/haproxy-configuration-manual"
 
-HAPEE_OSS_BASES: tuple[str, ...] = ("2.6", "2.8", "3.0", "3.2", "3.4")
+HAPEE_OSS_BASES: tuple[str, ...] = CORE_HAPEE_BASES + EXTRA_HAPEE_BASES
 
 
 @dataclass(frozen=True)
@@ -18,7 +20,8 @@ class HapeeRelease:
     doc_slug: str
     source_sha256: str
     # HAPEE "Modules" (module-load / module-path) is not at a fixed chapter:
-    # 2.6/2.8 → 3.11, 3.0 → 3.13, 3.2/3.4 → 3.5. OSS 3.5 is Peers on older docs.
+    # 2.4 to 2.8 → 3.11, 2.9 → 3.12, 3.0/3.1 → 3.13, 3.2+ → 3.5.
+    # OSS 3.5 is Peers on older docs.
     extra_global_chapters: tuple[str, ...] = ()
 
     @property
@@ -60,6 +63,49 @@ HAPEE_RELEASES: dict[str, HapeeRelease] = {
         oss_base="3.4",
         doc_slug="3-4r1",
         source_sha256="f8c19b01036f32656cfc285e2f690feaccf3e97a7ac64be519d2d8ca74af5e5f",
+        extra_global_chapters=("3.5",),
+    ),
+    # Shipped by the Extra Versions pack.
+    "2.4r1": HapeeRelease(
+        version="2.4r1",
+        oss_base="2.4",
+        doc_slug="2-4r1",
+        source_sha256="83af83425d0918ceb8c85c282e01ccdecd44a9cfa8be4b322643ff48ef0f524e",
+        extra_global_chapters=("3.11",),
+    ),
+    "2.5r1": HapeeRelease(
+        version="2.5r1",
+        oss_base="2.5",
+        doc_slug="2-5r1",
+        source_sha256="ce7792358ec4f1c0e692ebbd8b2bcfce0848b119c5f27772226e6f228509d9b8",
+        extra_global_chapters=("3.11",),
+    ),
+    "2.7r1": HapeeRelease(
+        version="2.7r1",
+        oss_base="2.7",
+        doc_slug="2-7r1",
+        source_sha256="4689206a5ed5799368b7b6a2f1633c409a492e8375f5ace4033783672ab16891",
+        extra_global_chapters=("3.11",),
+    ),
+    "2.9r1": HapeeRelease(
+        version="2.9r1",
+        oss_base="2.9",
+        doc_slug="2-9r1",
+        source_sha256="af8215cc2ffd3edddb9c31b84f592cdacb08347bc1a8abbca39825d618884836",
+        extra_global_chapters=("3.12",),
+    ),
+    "3.1r1": HapeeRelease(
+        version="3.1r1",
+        oss_base="3.1",
+        doc_slug="3-1r1",
+        source_sha256="23bf215eff87bbc9418c67172e089f51ea774d537b31a847955a1fe8d72723be",
+        extra_global_chapters=("3.13",),
+    ),
+    "3.3r1": HapeeRelease(
+        version="3.3r1",
+        oss_base="3.3",
+        doc_slug="3-3r1",
+        source_sha256="8f0a24fd8a8d5a80bcb3449f7fbccb3e734402df174f6fd4828d72390b9f15fd",
         extra_global_chapters=("3.5",),
     ),
 }

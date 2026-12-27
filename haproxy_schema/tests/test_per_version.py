@@ -15,14 +15,15 @@ from haproxy_schema.language_data import build_language_data
 from haproxy_schema.line_layout import prefix_subcommands
 from haproxy_schema.merge import merge_schema
 from haproxy_schema.schema import HaproxySchema
+from haproxy_schema.versions import version_tuple
 
 from ._paths import (
     LEGACY_DOC_VERSIONS,
     MODERN_DOC_VERSIONS,
     SUPPORTED_VERSIONS,
+    built_schema,
     dkall_dump,
     haproxy_configuration_txt,
-    haproxy_vscode_root,
     schema_repo_root,
 )
 
@@ -38,7 +39,7 @@ def _require_sources(version: str) -> tuple[Path, Path]:
 
 
 def _load_built_schema(version: str) -> dict:
-    schema_path = haproxy_vscode_root() / "schemas" / f"haproxy-{version}.schema.json"
+    schema_path = built_schema(version)
     if not schema_path.is_file():
         pytest.skip(f"schema not built: {schema_path}")
     return json.loads(schema_path.read_text(encoding="utf-8"))
@@ -64,7 +65,7 @@ def test_doc_layout_matches_release(version: str) -> None:
         assert layout.standalone == "chapter3"
     elif version in MODERN_DOC_VERSIONS:
         assert layout.actions == "modern"
-        if version in {"3.2", "3.4"}:
+        if version_tuple(version) >= (3, 2):
             assert layout.standalone == "chapter12"
         else:
             assert layout.standalone == "chapter3"
@@ -83,8 +84,11 @@ def test_merge_schema(version: str) -> None:
     assert schema.keyword_groups.get("http_request_actions")
     assert schema.keyword_groups.get("bind_options") is not None
     assert schema.line_layout.get("prefix_families")
-    assert "httpclient.ssl.verify" in schema.sections["global"].keywords
-    assert schema.keywords["httpclient.ssl.verify"].sections == ["global"]
+    if version_tuple(version) >= (2, 6):
+        assert "httpclient.ssl.verify" in schema.sections["global"].keywords
+        assert schema.keywords["httpclient.ssl.verify"].sections == ["global"]
+    else:
+        assert "httpclient.ssl.verify" not in schema.keywords
     assert "51degrees-cache-size" in doc.global_keywords
     assert "51degrees-cache-size" not in schema.keywords
     assert "module-load" not in schema.keywords

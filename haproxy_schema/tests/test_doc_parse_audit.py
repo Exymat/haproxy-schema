@@ -7,16 +7,15 @@ import pytest
 
 from haproxy_schema.doc_parse_audit import build_doc_parse_audit_report
 
-from ._paths import dkall_dump, haproxy_configuration_txt, schema_repo_root
+from ._paths import SUPPORTED_VERSIONS, dkall_dump, haproxy_configuration_txt, schema_repo_root
 
-VERSIONS = ("2.6", "2.8", "3.0", "3.2", "3.4")
 
 
 def _expected_audit_path(version: str) -> Path:
     return schema_repo_root() / "haproxy_schema" / f"doc-parse-audit-{version}.json"
 
 
-@pytest.mark.parametrize("version", VERSIONS)
+@pytest.mark.parametrize("version", SUPPORTED_VERSIONS)
 def test_doc_parse_audit_snapshot(version: str) -> None:
     expected_path = _expected_audit_path(version)
     doc_path = haproxy_configuration_txt(version)

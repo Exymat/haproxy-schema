@@ -145,7 +145,11 @@ def _function_body(text: str, name: str) -> str:
 
 def extract_cookie_modes(haproxy_root: Path) -> tuple[list[str], dict[str, Any]]:
     source = haproxy_root / "src" / "cfgparse-listen.c"
-    block = _block_after(_read(source), 'strcmp(args[0], "cookie") == 0', "}/* end else if")
+    text = _read(source)
+    # 3.5 moved each proxy keyword to its own parser function.
+    block = _function_body(text, "static int proxy_parse_cookie(") or _block_after(
+        text, 'strcmp(args[0], "cookie") == 0', "}/* end else if"
+    )
     modes = sorted(set(re.findall(r"strcmp\(args\[cur_arg\], \"([^\"]+)\"\)", block)))
     return modes, {"origin": "extracted", "source": str(source), "parser": "cookie"}
 
@@ -164,7 +168,10 @@ def extract_mysql_check_rule(haproxy_root: Path) -> tuple[dict[str, list[str]], 
 
 def extract_http_send_name_header_rule(haproxy_root: Path, version: str) -> tuple[dict[str, Any], dict[str, Any]]:
     source = haproxy_root / "src" / "cfgparse-listen.c"
-    block = _block_after(_read(source), 'strcmp(args[0], "http-send-name-header") == 0', 'else if (strcmp(args[0], "block")')
+    text = _read(source)
+    block = _function_body(text, "static int proxy_parse_be_opts(") or _block_after(
+        text, 'strcmp(args[0], "http-send-name-header") == 0', 'else if (strcmp(args[0], "block")'
+    )
     forbidden = sorted(set(re.findall(r"strcasecmp\(args\[1\], \"([^\"]+)\"\)", block)))
     return {"forbidden_first_arg_by_min_version": {version: forbidden} if forbidden else {}}, {
         "origin": "extracted",

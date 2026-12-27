@@ -25,6 +25,7 @@ from .doc_audit import build_doc_audit_report
 from .merge import merge_schema
 from .schema_fidelity_audit import build_schema_fidelity_report
 from .schema import HaproxySchema
+from .undocumented_options import supplement_undocumented_options
 
 
 def _audit_docs_cmd(args: argparse.Namespace) -> int:
@@ -197,6 +198,7 @@ def _build_hapee_cmd(args: argparse.Namespace) -> int:
 
     html = load_hapee_html(path=html_path)
     doc = parse_configuration_html(html, release=release, oss_reference_doc=oss_doc)
+    supplement_undocumented_options(release.version, doc)
 
     dkall_path = Path(args.dkall)
     dkall = parse_dkall(dkall_path)
@@ -246,6 +248,7 @@ def _build_hapee_cmd(args: argparse.Namespace) -> int:
 def _build_cmd(args: argparse.Namespace) -> int:
     doc_path = Path(args.doc)
     doc = parse_configuration(doc_path)
+    supplement_undocumented_options(args.version, doc)
     dkall_path = Path(args.dkall)
     dkall = parse_dkall(dkall_path)
     dkall_dir = dkall_path.parent

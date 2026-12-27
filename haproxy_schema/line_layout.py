@@ -36,6 +36,7 @@ KNOWN_SECTION_HEADERS = (
     "log-forward",
     # Compatibility shim for newer upstream examples until schema sections expose it.
     "log-profile",
+    "http-hardening",
 )
 
 STATS_SOCKET_LEVELS = ("admin", "operator", "user")
