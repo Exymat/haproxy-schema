@@ -151,6 +151,7 @@ def _derive_symbols(schema: HaproxySchema) -> tuple[dict[str, Any], dict[str, An
         for rule in schema.statement_rules
         if rule.definition_kind and rule.definition_kind not in {"proxy-section", "defaults-profile"}
     }
+    modes = _mode_values(schema)
     symbols = {
         "proxy_sections": proxy_sections,
         "entry_point_sections": entry_point_sections,
@@ -158,8 +159,8 @@ def _derive_symbols(schema: HaproxySchema) -> tuple[dict[str, Any], dict[str, An
         "bind_detect_keywords": sorted(
             keyword for keyword in ("bind", "bind-process") if keyword == "bind-process" or keyword in schema.keywords
         ),
-        "runtime_modes": _mode_values(schema),
-        "runtime_mode_context_values": ["http", "tcp"],
+        "runtime_modes": modes,
+        "runtime_mode_context_values": modes.copy(),
         "section_definition_kinds": section_definition_kinds,
         "scoped_symbol_kinds": sorted(definition_kinds),
         "defaults_section_name": "defaults",

@@ -17,6 +17,16 @@ def _emit(seen: set[tuple], slots: list[dict], kind: str, **fields: object) -> N
 
 def _scan_signature(sig: str, seen: set[tuple], slots: list[dict]) -> None:
     sig = sig.strip()
+    # Older manuals call these arguments <string>. Other string arguments
+    # (for example log-tag) are literal text and must not enable alias parsing.
+    if sig in {
+        "log-format <string>",
+        "log-format-sd <string>",
+        "error-log-format <string>",
+        "unique-id-format <string>",
+    }:
+        _emit(seen, slots, "line_tail", directive=sig.split()[0], skip=0)
+        return
     if "<fmt>" not in sig:
         return
     if not sig.endswith(" <fmt>"):

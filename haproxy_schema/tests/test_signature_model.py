@@ -5,6 +5,22 @@ from haproxy_schema.signature_model import (
 )
 
 
+def test_filter_parameters_and_order_expressions_are_variadic() -> None:
+    for name, signature, minimum in [
+        ("filter-config", "filter-config <class> [id <id>] [enabled] [<parameters>]", 1),
+        ("filter-sequence", "filter-sequence {global|request|response} <instance>:before(<entity>) [<instance>:after(<entity>) ...]", 2),
+    ]:
+        model = build_argument_model(name, [signature])
+        assert model is not None
+        _patch_argument_model(name, model)
+        assert model.min_args == minimum
+        assert model.max_args is None
+        assert model.slots[-1].variadic
+        if name == "filter-sequence":
+            assert len(model.slots) == 2
+            assert set(model.slots[0].enum) == {"global", "request", "response"}
+
+
 def test_mode_single_enum_argument() -> None:
     model = build_argument_model("mode", ["mode { tcp|http|log }"])
     assert model is not None

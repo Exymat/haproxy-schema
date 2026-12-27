@@ -6170,7 +6170,7 @@
       ],
       "argument_model_present": true,
       "argument_model_min_args": 1,
-      "argument_model_max_args": 5,
+      "argument_model_max_args": null,
       "argument_model_slot_count": 5,
       "argument_model_slots": [
         {
@@ -6203,7 +6203,7 @@
         },
         {
           "optional": true,
-          "variadic": false,
+          "variadic": true,
           "enum": [],
           "value_kind": "generic"
         }
@@ -6344,9 +6344,9 @@
         "filter-sequence {global|request|response} <instance>:before(<entity>) [<instance>:after(<entity>) ...]"
       ],
       "argument_model_present": true,
-      "argument_model_min_args": 4,
-      "argument_model_max_args": 7,
-      "argument_model_slot_count": 7,
+      "argument_model_min_args": 2,
+      "argument_model_max_args": null,
+      "argument_model_slot_count": 2,
       "argument_model_slots": [
         {
           "optional": false,
@@ -6360,41 +6360,7 @@
         },
         {
           "optional": false,
-          "variadic": false,
-          "enum": [],
-          "value_kind": "generic"
-        },
-        {
-          "optional": false,
-          "variadic": false,
-          "enum": [
-            "before"
-          ],
-          "value_kind": "enum"
-        },
-        {
-          "optional": false,
-          "variadic": false,
-          "enum": [],
-          "value_kind": "generic"
-        },
-        {
-          "optional": true,
-          "variadic": false,
-          "enum": [],
-          "value_kind": "generic"
-        },
-        {
-          "optional": true,
-          "variadic": false,
-          "enum": [
-            "after"
-          ],
-          "value_kind": "enum"
-        },
-        {
-          "optional": true,
-          "variadic": false,
+          "variadic": true,
           "enum": [],
           "value_kind": "generic"
         }

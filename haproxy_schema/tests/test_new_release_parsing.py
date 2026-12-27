@@ -137,14 +137,20 @@ static int proxy_parse_cookie(char **args) {
     }
 
 
-@pytest.mark.parametrize(("version", "chapter"), [("2.4", "8.2.4"), ("2.5", "8.2.6"), ("2.7", "8.2.6")])
+@pytest.mark.parametrize(
+    ("version", "chapter"),
+    [("2.4", "8.2.4"), *[(f"2.{minor}", "8.2.6") for minor in range(5, 9)]],
+)
 def test_compact_logformat_table_yields_every_alias(version: str, chapter: str) -> None:
     path = haproxy_configuration_txt(version)
     if not path.is_file():
         pytest.skip(f"missing HAProxy {version} manual")
     reference = parse_logformat_reference(path)
     assert reference.chapter == chapter
+    assert len(reference.aliases) == 64
     assert {"%ci", "%cp", "%ST", "%tsc", "%r"} <= set(reference.aliases)
+    assert reference.aliases["%ci"].field_name.startswith("client_ip")
+    assert reference.aliases["%ST"].field_name == "status_code"
     assert reference.aliases["%tsc"].field_name == "termination_state with cookie status"
     assert reference.aliases["%HM"].restrictions == "H"
     assert {"Q", "E"} <= set(reference.flags)

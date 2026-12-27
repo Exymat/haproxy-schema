@@ -7,8 +7,8 @@ import pytest
 from haproxy_schema.doc_parser import parse_configuration
 from haproxy_schema.dkall_parser import parse_dkall
 from haproxy_schema.merge import merge_schema
-from haproxy_schema.metadata_builder import _derive_balance_variant_algorithms, build_schema_metadata
-from haproxy_schema.schema import HaproxySchema
+from haproxy_schema.metadata_builder import _derive_symbols, _derive_balance_variant_algorithms, build_schema_metadata
+from haproxy_schema.schema import HaproxySchema, Keyword
 from haproxy_schema.schema_metadata import iter_curated_entries, load_curated_metadata
 from haproxy_schema.source_metadata_extractors import (
     extract_address_policies,
@@ -243,6 +243,14 @@ def test_generated_metadata_has_provenance_for_every_supported_version(version: 
         "acl_predefined",
     ]
     assert schema.validation_rules["special_argument_rules"]["cookie"]["modes"]
+
+
+@pytest.mark.parametrize("modes", [["tcp", "http"], ["tcp", "http", "log", "spop"]])
+def test_context_modes_follow_release(modes: list[str]) -> None:
+    schema = HaproxySchema(version="test")
+    schema.keywords["mode"] = Keyword(name="mode", signatures=["mode { " + "|".join(modes) + " }"])
+    symbols, _ = _derive_symbols(schema)
+    assert symbols["runtime_mode_context_values"] == sorted(modes)
 
 
 def test_schema_metadata_round_trip(tmp_path: Path) -> None:

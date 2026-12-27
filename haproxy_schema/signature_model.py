@@ -618,7 +618,16 @@ def _patch_balance_url_param_argument_model(model: ArgumentModel) -> None:
 
 def _patch_argument_model(keyword: str, model: ArgumentModel) -> None:
     lower = keyword.lower()
-    if lower == "log":
+    if lower == "filter-config" and model.slots:
+        # The class-specific parameter list occupies the rest of the line.
+        model.slots[-1].variadic = True
+        model.max_args = None
+    elif lower == "filter-sequence" and model.slots:
+        # An ordering expression (including the parenthesized target) is one word.
+        model.slots = [model.slots[0], ArgSlot(value_kind="generic", optional=False, variadic=True)]
+        model.min_args = 2
+        model.max_args = None
+    elif lower == "log":
         _patch_log_argument_model(model)
     elif lower == "balance url_param":
         _patch_balance_url_param_argument_model(model)
