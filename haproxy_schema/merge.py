@@ -6,8 +6,16 @@ from typing import Any, Literal, cast
 
 from .dkall_parser import DkallParseResult, SampleFunctionInfo, parse_sample_args
 from .dkall_supplement import supplement_missing_tls_options
-from .usesrc_supplement import supplement_usesrc_metadata
 from .doc_parser import DocParseResult
+from .line_layout import build_line_layout
+from .logformat_slots import collect_logformat_slots
+from .metadata_builder import (
+    apply_built_schema_metadata,
+    build_schema_metadata,
+    infer_haproxy_root,
+)
+from .options_metadata import collect_options_with_value
+from .removed_keywords import extract_removed_keywords
 from .sample_doc_parser import is_sample_name
 from .schema import (
     ArgumentParamDoc,
@@ -23,11 +31,6 @@ from .schema import (
     Section,
     StatementRule,
 )
-from .line_layout import build_line_layout
-from .logformat_slots import collect_logformat_slots
-from .metadata_builder import apply_built_schema_metadata, build_schema_metadata, infer_haproxy_root
-from .options_metadata import collect_options_with_value
-from .removed_keywords import extract_removed_keywords
 from .signature_model import attach_argument_models
 from .slot_model import enrich_statement_rules
 from .statement_rules import (
@@ -36,6 +39,7 @@ from .statement_rules import (
     statement_rules_from_dicts,
     statement_rules_to_dict,
 )
+from .usesrc_supplement import supplement_usesrc_metadata
 
 
 def _ensure_keyword(schema: HaproxySchema, keyword: str) -> Keyword:
@@ -80,7 +84,9 @@ _SUBCOMMAND_ONLY_KEYWORDS = frozenset(
 )
 
 
-def build_action_groups(doc: DocParseResult, dkall: DkallParseResult) -> dict[str, list[str]]:
+def build_action_groups(
+    doc: DocParseResult, dkall: DkallParseResult
+) -> dict[str, list[str]]:
     """Merge section 4.3 action matrix (doc) with dkall action registries."""
     am = doc.action_matrix
 
@@ -88,16 +94,25 @@ def build_action_groups(doc: DocParseResult, dkall: DkallParseResult) -> dict[st
         return set(am.get(key, set()))
 
     return {
-        "http_request_actions": sorted(dkall.http_request_actions | doc_actions("http_request_actions")),
-        "http_response_actions": sorted(dkall.http_response_actions | doc_actions("http_response_actions")),
+        "http_request_actions": sorted(
+            dkall.http_request_actions | doc_actions("http_request_actions")
+        ),
+        "http_response_actions": sorted(
+            dkall.http_response_actions | doc_actions("http_response_actions")
+        ),
         "http_after_response_actions": sorted(
-            dkall.http_after_response_actions | doc_actions("http_after_response_actions")
+            dkall.http_after_response_actions
+            | doc_actions("http_after_response_actions")
         ),
         "tcp_request_actions": sorted(
-            dkall.tcp_request_actions | doc_actions("tcp_request_actions") | _TCP_RULE_ACTIONS
+            dkall.tcp_request_actions
+            | doc_actions("tcp_request_actions")
+            | _TCP_RULE_ACTIONS
         ),
         "tcp_response_actions": sorted(
-            dkall.tcp_response_actions | doc_actions("tcp_response_actions") | {"accept", "reject"}
+            dkall.tcp_response_actions
+            | doc_actions("tcp_response_actions")
+            | {"accept", "reject"}
         ),
         "quic_initial_actions": sorted(doc_actions("quic_initial_actions")),
     }
@@ -128,7 +143,8 @@ def _argument_docs_from_variant(arguments: list[Any]) -> list[ArgumentParamDoc]:
             parameter=argument.parameter,
             description=argument.description,
             values=[
-                ArgumentValueDoc(name=value.name, description=value.description) for value in argument.values
+                ArgumentValueDoc(name=value.name, description=value.description)
+                for value in argument.values
             ],
         )
         for argument in arguments
@@ -166,12 +182,15 @@ def _merge_keyword_variant_docs(
             (
                 variant
                 for variant in variants
-                if variant.chapter == source_variant.chapter and variant.sections == target_sections
+                if variant.chapter == source_variant.chapter
+                and variant.sections == target_sections
             ),
             None,
         )
         if target is None:
-            target = KeywordVariant(chapter=source_variant.chapter, sections=target_sections)
+            target = KeywordVariant(
+                chapter=source_variant.chapter, sections=target_sections
+            )
             variants.append(target)
         for signature in source_variant.signatures:
             if signature not in target.signatures:
@@ -241,7 +260,9 @@ def merge_schema(
     schema = HaproxySchema(version=version)
     if haproxy_root is None:
         haproxy_root = infer_haproxy_root(version)
-    rejected_keywords = extract_removed_keywords(haproxy_root) | _SUBCOMMAND_ONLY_KEYWORDS
+    rejected_keywords = (
+        extract_removed_keywords(haproxy_root) | _SUBCOMMAND_ONLY_KEYWORDS
+    )
 
     # Doc is authoritative for top-level section applicability.
     for keyword in doc.global_keywords:
@@ -319,7 +340,8 @@ def merge_schema(
     action_groups = build_action_groups(doc, dkall)
     option_signature_map = {
         name[len("option ") :].lower(): [
-            sig[len("option ") :] if sig.lower().startswith("option ") else sig for sig in kdoc.signatures
+            sig[len("option ") :] if sig.lower().startswith("option ") else sig
+            for sig in kdoc.signatures
         ]
         for name, kdoc in doc.keyword_docs.items()
         if name.startswith("option ")
@@ -335,11 +357,15 @@ def merge_schema(
         ),
         "server_options": sorted(dkall.server_options),
         "server_options_with_value": sorted(
-            collect_options_with_value(sorted(dkall.server_options), server_signature_map)
+            collect_options_with_value(
+                sorted(dkall.server_options), server_signature_map
+            )
         ),
         "options": sorted(set(dkall.options) | doc_options),
         "options_with_value": sorted(
-            collect_options_with_value(sorted(set(dkall.options) | doc_options), option_signature_map)
+            collect_options_with_value(
+                sorted(set(dkall.options) | doc_options), option_signature_map
+            )
         ),
         "acl_criteria": sorted(dkall.acl_criteria),
         "sample_fetches": sorted(dkall.sample_fetches),
@@ -355,10 +381,14 @@ def merge_schema(
             if name.startswith("option ") and kdoc.contexts
         },
         "bind_options": {
-            name: list(kdoc.contexts) for name, kdoc in doc.bind_option_docs.items() if kdoc.contexts
+            name: list(kdoc.contexts)
+            for name, kdoc in doc.bind_option_docs.items()
+            if kdoc.contexts
         },
         "server_options": {
-            name: list(kdoc.contexts) for name, kdoc in doc.server_option_docs.items() if kdoc.contexts
+            name: list(kdoc.contexts)
+            for name, kdoc in doc.server_option_docs.items()
+            if kdoc.contexts
         },
     }
 
@@ -392,7 +422,9 @@ def merge_schema(
         keyword.contexts.sort()
         keyword.signatures.sort()
         keyword.sources.sort()
-        keyword.line_option_semantics.sort(key=lambda item: (item.parent_kind, item.option_group))
+        keyword.line_option_semantics.sort(
+            key=lambda item: (item.parent_kind, item.option_group)
+        )
         keyword.variants.sort(key=lambda variant: variant.chapter)
         for variant in keyword.variants:
             variant.sections.sort()
@@ -446,7 +478,9 @@ def merge_schema(
     ]
     for section in sorted(dkall.section_keywords.keys()):
         if section not in schema.sections:
-            schema.sections[section] = Section(name=section, keywords=sorted(dkall.section_keywords[section]))
+            schema.sections[section] = Section(
+                name=section, keywords=sorted(dkall.section_keywords[section])
+            )
 
     schema.sample_fetches = {
         name: SampleFunction(
@@ -456,10 +490,18 @@ def merge_schema(
             contexts=info.contexts,
             min_args=_explicit_min_args(info),
             max_args=len(info.args),
-            signature=doc.sample_reference.fetches[name].signature if name in doc.sample_reference.fetches else "",
-            description=doc.sample_reference.fetches[name].description if name in doc.sample_reference.fetches else "",
-            chapter=doc.sample_reference.fetches[name].chapter if name in doc.sample_reference.fetches else "",
-            deprecated=doc.sample_reference.fetches[name].deprecated if name in doc.sample_reference.fetches else False,
+            signature=doc.sample_reference.fetches[name].signature
+            if name in doc.sample_reference.fetches
+            else "",
+            description=doc.sample_reference.fetches[name].description
+            if name in doc.sample_reference.fetches
+            else "",
+            chapter=doc.sample_reference.fetches[name].chapter
+            if name in doc.sample_reference.fetches
+            else "",
+            deprecated=doc.sample_reference.fetches[name].deprecated
+            if name in doc.sample_reference.fetches
+            else False,
         )
         for name, info in dkall.sample_fetches_structured.items()
     }
@@ -471,10 +513,18 @@ def merge_schema(
             out_type=info.out_type,
             min_args=_explicit_min_args(info),
             max_args=len(info.args),
-            signature=doc.sample_reference.converters[name].signature if name in doc.sample_reference.converters else "",
-            description=doc.sample_reference.converters[name].description if name in doc.sample_reference.converters else "",
-            chapter=doc.sample_reference.converters[name].chapter if name in doc.sample_reference.converters else "",
-            deprecated=doc.sample_reference.converters[name].deprecated if name in doc.sample_reference.converters else False,
+            signature=doc.sample_reference.converters[name].signature
+            if name in doc.sample_reference.converters
+            else "",
+            description=doc.sample_reference.converters[name].description
+            if name in doc.sample_reference.converters
+            else "",
+            chapter=doc.sample_reference.converters[name].chapter
+            if name in doc.sample_reference.converters
+            else "",
+            deprecated=doc.sample_reference.converters[name].deprecated
+            if name in doc.sample_reference.converters
+            else False,
         )
         for name, info in dkall.sample_converters_structured.items()
     }
@@ -494,7 +544,9 @@ def merge_schema(
     }
     schema.logformat_slots = collect_logformat_slots(schema.keywords)
 
-    schema.line_layout = build_line_layout(schema.keywords.keys(), schema.sections.keys())
+    schema.line_layout = build_line_layout(
+        schema.keywords.keys(), schema.sections.keys()
+    )
 
     schema.tokens["no_prefix_keywords"] = sorted(doc.no_prefix_keywords)
     schema.tokens["named_defaults_keywords"] = sorted(doc.named_defaults_keywords)
@@ -511,6 +563,7 @@ def merge_schema(
         version,
         haproxy_root,
         schema,
+        checkpoint_labels=dkall.sample_checkpoint_labels,
     )
     apply_built_schema_metadata(schema, metadata_build)
 
@@ -526,7 +579,13 @@ def _explicit_min_args(info: SampleFunctionInfo) -> int:
             return 0
         # str() is an empty literal. These converters accept an empty
         # string for their optional separator, prefix or encoding.
-        if info.args[0] == "string" and info.name in {"str", "be2hex", "concat", "json", "url_enc"}:
+        if info.args[0] == "string" and info.name in {
+            "str",
+            "be2hex",
+            "concat",
+            "json",
+            "url_enc",
+        }:
             return 0
     return info.min_args
 
@@ -592,22 +651,29 @@ def _add_doc_only_sample_functions(schema: HaproxySchema, doc: DocParseResult) -
         _add_group_name(schema, "sample_fetches", name)
 
 
-def unregistered_compile_time_doc_keywords(names: Iterable[str], dkall: DkallParseResult) -> set[str]:
-    registered = {keyword for keywords in dkall.section_keywords.values() for keyword in keywords}
+def unregistered_compile_time_doc_keywords(
+    names: Iterable[str], dkall: DkallParseResult
+) -> set[str]:
+    registered = {
+        keyword for keywords in dkall.section_keywords.values() for keyword in keywords
+    }
     return {
         keyword
         for keyword in names
-        if keyword.startswith(_COMPILE_TIME_DOC_KEYWORD_PREFIXES) and keyword not in registered
+        if keyword.startswith(_COMPILE_TIME_DOC_KEYWORD_PREFIXES)
+        and keyword not in registered
     }
 
 
-def _prune_compile_time_doc_keywords(schema: HaproxySchema, dkall: DkallParseResult) -> None:
+def _prune_compile_time_doc_keywords(
+    schema: HaproxySchema, dkall: DkallParseResult
+) -> None:
     to_remove = unregistered_compile_time_doc_keywords(schema.keywords, dkall)
     if not to_remove:
         return
     for keyword in to_remove:
         schema.keywords.pop(keyword, None)
     for section in schema.sections.values():
-        section.keywords = [keyword for keyword in section.keywords if keyword not in to_remove]
-
-
+        section.keywords = [
+            keyword for keyword in section.keywords if keyword not in to_remove
+        ]

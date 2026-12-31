@@ -5,7 +5,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .schema import HaproxySchema
+from .schema import HaproxySchema, SampleFunction
+from .metadata_contract import FetchReference
 from .schema_metadata import apply_schema_metadata, iter_curated_entries, load_curated_metadata
 from .source_metadata_extractors import (
     extract_address_policies,
@@ -14,6 +15,7 @@ from .source_metadata_extractors import (
     extract_log_address_skip,
     extract_mysql_check_rule,
     extract_sample_casts,
+    extract_sample_checkpoints,
     extract_sample_fetch_references,
     extract_sample_types,
 )
@@ -94,6 +96,29 @@ def _mode_values(schema: HaproxySchema) -> list[str]:
     return sorted(set(value for value in ("tcp", "http", "log", "spop", "haterm") if value in signatures))
 
 
+def _sample_references(samples: dict[str, SampleFunction]) -> dict[str, FetchReference]:
+    """Keep fetches and converters separate even when their names coincide."""
+    rules: dict[str, FetchReference] = {}
+    for name, sample in samples.items():
+        for index, arg in enumerate(sample.args):
+            rule: FetchReference
+            if arg in ("backend", "frontend"):
+                rule = {"reference_kind": "proxy-section", "proxy_capability": arg}
+            elif arg == "server":
+                rule = {"reference_kind": "server", "scope": "section", "qualification": "backend/server"}
+            elif arg in ("table", "<table>"):
+                rule = {"reference_kind": "stick-table", "qualification": "peers/table"}
+            elif arg == "user list":
+                rule = {"reference_kind": "userlist"}
+            else:
+                continue
+            rule["argument_index"] = index
+            rule.setdefault("scope", "global")
+            rules[name] = rule
+            break
+    return rules
+
+
 def _derive_symbols(schema: HaproxySchema) -> tuple[dict[str, Any], dict[str, Any]]:
     sections = set(schema.sections)
     named_section_order = (
@@ -159,7 +184,12 @@ def _derive_symbols(schema: HaproxySchema) -> tuple[dict[str, Any], dict[str, An
         if rule.definition_kind and rule.definition_kind not in {"proxy-section", "defaults-profile"}
     }
     modes = _mode_values(schema)
+    fetches = _sample_references(schema.sample_fetches)
+    if "acl" in schema.sample_fetches:
+        fetches["acl"] = {"reference_kind": "acl", "argument_index": 0, "scope": "section"}
     symbols = {
+        "sample_fetch_references": fetches,
+        "sample_converter_references": _sample_references(schema.sample_converters),
         "proxy_sections": proxy_sections,
         "entry_point_sections": entry_point_sections,
         "named_sections": [section for section in named_section_order if section in sections],
@@ -511,10 +541,21 @@ def build_schema_metadata(
     version: str,
     haproxy_root: Path | None,
     schema: HaproxySchema,
+    checkpoint_labels: list[str] | None = None,
 ) -> MetadataBuild:
     extracted, extracted_provenance = _extract_runtime_metadata(version, haproxy_root)
     symbols, symbols_provenance = _derive_symbols(schema)
     semantic_groups, semantic_provenance = _derive_semantic_groups(schema)
+    if checkpoint_labels and haproxy_root:
+        checkpoints = extract_sample_checkpoints(haproxy_root, checkpoint_labels)
+        if checkpoints:
+            for name, fetch in schema.sample_fetches.items():
+                if fetch.contexts and len(fetch.contexts) != len(checkpoints):
+                    raise ValueError(f"{name}: sample context width differs from checkpoint legend")
+            semantic_groups["sample_checkpoints"] = checkpoints
+            extracted_provenance["semantic_groups.sample_checkpoints"] = {
+                "origin": "extracted", "source": "sample-t.h, sample.c and -dKall legend",
+            }
     validation_rules, validation_provenance = _derive_validation_rules(schema)
     derived = {
         "symbols": symbols,

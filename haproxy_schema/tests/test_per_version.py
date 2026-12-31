@@ -145,6 +145,26 @@ def test_built_schema_has_core_invariants(version: str) -> None:
     assert len(schema.sample_fetches) > 20
     assert len(schema.sample_converters) > 10
     fetches, converters = schema.sample_fetches, schema.sample_converters
+    columns = schema.semantic_groups["sample_checkpoints"]
+    assert len(columns) == len(dkall.sample_checkpoint_labels)
+    assert all(len(fetch.contexts) == len(columns) for fetch in fetches.values())
+    for phase in ("FE_HRQ_HDR", "BE_HRQ_HDR"):
+        assert fetches["path"].contexts[columns.index(phase)]
+        assert not fetches["status"].contexts[columns.index(phase)]
+    for phase in ("FE_HRS_HDR", "BE_HRS_HDR"):
+        assert fetches["status"].contexts[columns.index(phase)]
+        assert not fetches["path"].contexts[columns.index(phase)]
+    refs = schema.symbols["sample_fetch_references"]
+    conv_refs = schema.symbols["sample_converter_references"]
+    assert refs["nbsrv"]["proxy_capability"] == "backend"
+    assert refs["fe_conn"]["proxy_capability"] == "frontend"
+    assert refs["srv_is_up"]["qualification"] == "backend/server"
+    assert refs["sc_http_req_rate"]["argument_index"] == 1
+    assert conv_refs["table_http_req_rate"]["qualification"] == "peers/table"
+    assert "nbsrv" not in conv_refs
+    if "sc_get_gpc" in fetches:
+        assert refs["sc_get_gpc"]["argument_index"] == 2
+        assert conv_refs["table_gpc"]["argument_index"] == 1
     assert (converters["length"].in_type, converters["length"].out_type) == ("str", "sint")
     assert (converters["hex"].in_type, converters["hex"].out_type) == ("bin", "str")
     rate = converters["table_http_req_rate"]

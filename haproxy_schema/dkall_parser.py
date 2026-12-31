@@ -28,6 +28,7 @@ class DkallParseResult:
     tcp_response_actions: set[str] = field(default_factory=set)
     acl_criteria: set[str] = field(default_factory=set)
     sample_fetches: set[str] = field(default_factory=set)
+    sample_checkpoint_labels: list[str] = field(default_factory=list)
     sample_converters: set[str] = field(default_factory=set)
     sample_fetches_structured: dict[str, SampleFunctionInfo] = field(default_factory=dict)
     sample_converters_structured: dict[str, SampleFunctionInfo] = field(default_factory=dict)
@@ -236,6 +237,8 @@ def _parse_acl_block(lines: list[str], start: int, end: int, result: DkallParseR
 def _parse_fetch_block(lines: list[str], start: int, end: int, result: DkallParseResult) -> None:
     for raw in lines[start:end]:
         line = raw.strip()
+        if label := re.match(r"^#.*?_\.-+\s+(.+)$", line):
+            result.sample_checkpoint_labels.append(label.group(1))
         if not line or line.startswith("#"):
             continue
         info = _parse_fetch_line(line)

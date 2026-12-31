@@ -6,6 +6,8 @@ class FetchReference(TypedDict):
     reference_kind: str
     argument_index: NotRequired[int]
     scope: NotRequired[str]
+    proxy_capability: NotRequired[Literal["frontend", "backend"]]
+    qualification: NotRequired[Literal["backend/server", "peers/table"]]
 
 
 class SelfReference(TypedDict):
@@ -45,6 +47,7 @@ class SchemaSymbols(TypedDict, total=False):
     runtime_mode_context_values: list[str]
     runtime_modes: list[str]
     sample_fetch_references: dict[str, FetchReference]
+    sample_converter_references: dict[str, FetchReference]
     scoped_symbol_kinds: list[str]
     section_definition_kinds: dict[str, str]
     self_reference_keywords: dict[str, SelfReference]
@@ -54,6 +57,7 @@ class SchemaSymbols(TypedDict, total=False):
 
 
 class SchemaSemanticGroups(TypedDict, total=False):
+    sample_checkpoints: list[str]
     acl_criterion_groups: list[str]
     acl_ref_groups: list[str]
     action_groups: list[str]

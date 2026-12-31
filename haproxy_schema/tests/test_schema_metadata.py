@@ -17,6 +17,7 @@ from haproxy_schema.source_metadata_extractors import (
     extract_log_address_skip,
     extract_mysql_check_rule,
     extract_sample_casts,
+    extract_sample_checkpoints,
     extract_sample_fetch_references,
     extract_sample_types,
 )
@@ -121,6 +122,23 @@ else if (strcmp(args[cur_arg], "addr") == 0) {
         encoding="utf-8",
     )
     return root
+
+
+def test_checkpoint_legend_must_match_source_order(tmp_path: Path) -> None:
+    root = _fixture_root(tmp_path)
+    assert extract_sample_checkpoints(root, ["A", "B"]) == []
+    header = root / "include/haproxy/sample-t.h"
+    header.parent.mkdir(parents=True)
+    header.write_text("enum {\n SMP_CKP_FIRST,\n SMP_CKP_LAST,\n SMP_CKP_ENTRIES\n};")
+    (root / "src/sample.c").write_text(
+        'static const char *fetch_ckp_names[SMP_CKP_ENTRIES] = {'
+        '[SMP_CKP_LAST] = "B", [SMP_CKP_FIRST] = "A"};'
+    )
+    assert extract_sample_checkpoints(root, ["A", "B"]) == ["FIRST", "LAST"]
+    with pytest.raises(ValueError, match="legend"):
+        extract_sample_checkpoints(root, ["B", "A"])
+    with pytest.raises(ValueError, match="legend"):
+        extract_sample_checkpoints(root, ["A"])
 
 
 def test_source_extractors_parse_c_fixtures(tmp_path: Path) -> None:

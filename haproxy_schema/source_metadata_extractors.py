@@ -44,6 +44,20 @@ def _initializer_after(text: str, marker: str) -> str:
     return ""
 
 
+def extract_sample_checkpoints(haproxy_root: Path, dump_labels: list[str]) -> list[str]:
+    """Verify the dump legend against both the bit order and the C label table."""
+    header = haproxy_root / "include/haproxy/sample-t.h"
+    if not dump_labels or not header.is_file():
+        return []
+    enum = _read(header).partition("SMP_CKP_ENTRIES")[0]
+    order = re.findall(r"^\s*SMP_CKP_(\w+)\s*,", enum, re.MULTILINE)
+    table = _initializer_after(_read(haproxy_root / "src/sample.c"), "fetch_ckp_names[SMP_CKP_ENTRIES]")
+    labels = dict(re.findall(r'\[SMP_CKP_(\w+)\]\s*=\s*"([^"]+)"', table))
+    if len(set(order)) != len(order) or [labels.get(key) for key in order] != dump_labels:
+        raise ValueError("sample checkpoint legend does not match HAProxy source")
+    return order
+
+
 def extract_sample_types(haproxy_root: Path) -> tuple[list[str], dict[str, Any]]:
     sample_c = haproxy_root / "src" / "sample.c"
     text = _read(sample_c)

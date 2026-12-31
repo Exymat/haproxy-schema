@@ -63,6 +63,15 @@ the positive minimums for existing consumers. HAProxy prints converter types in
 `output => input` order, so `length: sint => str` becomes `in_type: str` and
 `out_type: sint` in the schema.
 
+Starting in 1.1.0, `semantic_groups.sample_checkpoints` names the columns of
+`sample_fetches.*.contexts` in dump order. The generator verifies the legend
+against the checkpoint enum in `sample-t.h` and the names in `sample.c`.
+Missing metadata or an empty flag list means availability is unknown.
+`symbols.sample_fetch_references` and `symbols.sample_converter_references`
+describe literal symbol arguments separately, with zero-based argument indexes,
+scope, optional proxy capability and qualification (`backend/server` or
+`peers/table`). An omitted argument creates no explicit reference.
+
 Versions up to **2.8** use the legacy `configuration.txt` layout: rule actions are listed inline under each proxy keyword in §4.2 rather than in the separate §4.3/§4.4 reference used from 2.9 onward. The parser detects this automatically (`doc_layout.py`, `legacy_action_parser.py`).
 
 ## Repository layout
