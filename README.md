@@ -55,6 +55,14 @@ Outputs (written by **haproxy-vscode** `npm run generate:schema:<version>` or di
 | `haproxy-X.Y.tmLanguage.json` | Fully generated TextMate grammar for syntax highlighting                                                                                                                                                                                                                                  |
 | `coverage-X.Y.json`           | Doc vs dkall gap report (keywords missing from either side)                                                                                                                                                                                                                               |
 
+Sample fetches and converters expose `min_args` and `max_args`. The generator reads
+the optional suffix in `-dKall` and accounts for implicit arguments such as the
+current backend in `nbsrv`. For Enterprise-only functions it uses the manual's
+signature. The `fetch_min_args` and `converter_min_args` validation maps contain
+the positive minimums for existing consumers. HAProxy prints converter types in
+`output => input` order, so `length: sint => str` becomes `in_type: str` and
+`out_type: sint` in the schema.
+
 Versions up to **2.8** use the legacy `configuration.txt` layout: rule actions are listed inline under each proxy keyword in §4.2 rather than in the separate §4.3/§4.4 reference used from 2.9 onward. The parser detects this automatically (`doc_layout.py`, `legacy_action_parser.py`).
 
 ## Repository layout

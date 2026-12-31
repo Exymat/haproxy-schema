@@ -4,7 +4,7 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any, Literal, cast
 
-from .dkall_parser import DkallParseResult
+from .dkall_parser import DkallParseResult, SampleFunctionInfo, parse_sample_args
 from .dkall_supplement import supplement_missing_tls_options
 from .usesrc_supplement import supplement_usesrc_metadata
 from .doc_parser import DocParseResult
@@ -454,7 +454,8 @@ def merge_schema(
             args=info.args,
             out_type=info.out_type,
             contexts=info.contexts,
-            max_args=len(info.args) if info.args else 0,
+            min_args=_explicit_min_args(info),
+            max_args=len(info.args),
             signature=doc.sample_reference.fetches[name].signature if name in doc.sample_reference.fetches else "",
             description=doc.sample_reference.fetches[name].description if name in doc.sample_reference.fetches else "",
             chapter=doc.sample_reference.fetches[name].chapter if name in doc.sample_reference.fetches else "",
@@ -468,7 +469,8 @@ def merge_schema(
             args=info.args,
             in_type=info.in_type,
             out_type=info.out_type,
-            max_args=len(info.args) if info.args else None,
+            min_args=_explicit_min_args(info),
+            max_args=len(info.args),
             signature=doc.sample_reference.converters[name].signature if name in doc.sample_reference.converters else "",
             description=doc.sample_reference.converters[name].description if name in doc.sample_reference.converters else "",
             chapter=doc.sample_reference.converters[name].chapter if name in doc.sample_reference.converters else "",
@@ -515,17 +517,28 @@ def merge_schema(
     return schema
 
 
-def _args_from_sample_signature(signature: str) -> list[str]:
+def _explicit_min_args(info: SampleFunctionInfo) -> int:
+    # make_arg_list() supplies an empty first argument when the argument
+    # mask requires one. HAProxy resolves FE/BE/TAB to the current proxy or
+    # table. A later table argument cannot be supplied this way.
+    if info.min_args == 1:
+        if info.args[0] in {"frontend", "backend", "table"}:
+            return 0
+        # str() is an empty literal. These converters accept an empty
+        # string for their optional separator, prefix or encoding.
+        if info.args[0] == "string" and info.name in {"str", "be2hex", "concat", "json", "url_enc"}:
+            return 0
+    return info.min_args
+
+
+def _args_from_sample_signature(signature: str) -> tuple[list[str], int]:
+    # Older manuals append "(deprecated)" after the argument list.
+    signature = signature.removesuffix(" (deprecated)")
     start = signature.find("(")
     end = signature.rfind(")")
     if start < 0 or end <= start:
-        return []
-    args: list[str] = []
-    for part in signature[start + 1 : end].split(","):
-        cleaned = part.strip().strip("[]")
-        if cleaned:
-            args.append(cleaned)
-    return args
+        return [], 0
+    return parse_sample_args(signature[start + 1 : end])
 
 
 def _add_group_name(schema: HaproxySchema, group: str, name: str) -> None:
@@ -545,13 +558,14 @@ def _add_doc_only_sample_functions(schema: HaproxySchema, doc: DocParseResult) -
             continue
         if name in schema.sample_converters:
             continue
-        args = _args_from_sample_signature(item.signature)
+        args, minimum = _args_from_sample_signature(item.signature)
         schema.sample_converters[name] = SampleFunction(
             name=name,
             args=args,
             in_type=item.input_type,
             out_type=item.output_type,
-            max_args=len(args) if args else None,
+            min_args=minimum,
+            max_args=len(args),
             signature=item.signature or name,
             description=item.description,
             chapter=item.chapter or "7.3.1",
@@ -563,12 +577,13 @@ def _add_doc_only_sample_functions(schema: HaproxySchema, doc: DocParseResult) -
             continue
         if name in schema.sample_fetches:
             continue
-        args = _args_from_sample_signature(item.signature)
+        args, minimum = _args_from_sample_signature(item.signature)
         schema.sample_fetches[name] = SampleFunction(
             name=name,
             args=args,
             out_type=item.output_type,
-            max_args=len(args) if args else 0,
+            min_args=minimum,
+            max_args=len(args),
             signature=item.signature or name,
             description=item.description,
             chapter=item.chapter,

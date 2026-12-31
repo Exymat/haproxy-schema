@@ -180,36 +180,6 @@ def extract_http_send_name_header_rule(haproxy_root: Path, version: str) -> tupl
     }
 
 
-def extract_sample_min_args(haproxy_root: Path) -> tuple[dict[str, int], dict[str, int], dict[str, Any]]:
-    fetch_names = {"payload_lv", "req.payload_lv", "res.payload_lv"}
-    converter_prefixes = ("map",)
-    converter_names = {"ipmask"}
-    fetches: dict[str, int] = {}
-    converters: dict[str, int] = {}
-    provenance: dict[str, Any] = {}
-    for relative in ("src/payload.c", "src/sample.c", "src/map.c"):
-        source = haproxy_root / relative
-        text = _read(source)
-        for match in re.finditer(r'\{\s*"([^"]+)"\s*,[^\n{]*?\bARG\d+\((\d+),', text):
-            name = match.group(1)
-            min_args = int(match.group(2))
-            if name in fetch_names:
-                fetches[name] = min_args
-                provenance[f"fetch_min_args.{name}"] = {
-                    "origin": "extracted",
-                    "source": str(source),
-                    "symbol": name,
-                }
-            if name in converter_names or any(name.startswith(prefix) for prefix in converter_prefixes):
-                converters[name] = min_args
-                provenance[f"converter_min_args.{name}"] = {
-                    "origin": "extracted",
-                    "source": str(source),
-                    "symbol": name,
-                }
-    return fetches, converters, provenance
-
-
 def extract_log_address_skip(haproxy_root: Path) -> tuple[list[str], dict[str, Any]]:
     source = haproxy_root / "src" / "log.c"
     text = _read(source)

@@ -43,6 +43,16 @@ def test_checked_in_hapee_schema_includes_module_keywords(oss_base: str) -> None
     for group in ("sample_fetches", "sample_converters"):
         assert set(oss[group]) <= set(schema[group])
         assert all(name == name.strip() and not any(char.isspace() for char in name) for name in schema[group])
+        for name, sample in oss[group].items():
+            for key in ("in_type", "out_type", "min_args", "max_args"):
+                assert schema[group][name][key] == sample[key], (name, key)
+    assert schema["sample_fetches"]["51d.all"]["min_args"] == 1
+    assert schema["validation_rules"]["converter_min_args"]["51d.single"] == 1
+    # 2.4 still registers set-cookie in the dump. Later versions get the
+    # placeholder from the manual, sometimes followed by "(deprecated)".
+    cookie = schema["sample_fetches"]["set-cookie"]
+    assert cookie["min_args"] == 0
+    assert cookie["args"] == (["string"] if "set-cookie" in oss["sample_fetches"] else ["<name>"])
 
 
 def test_hapee_3_2r1_preserves_oss_has_ctl_converter() -> None:

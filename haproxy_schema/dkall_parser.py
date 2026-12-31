@@ -12,6 +12,7 @@ class SampleFunctionInfo:
     out_type: str = ""
     in_type: str = ""
     contexts: list[bool] = field(default_factory=list)
+    min_args: int = 0
 
 
 @dataclass
@@ -87,15 +88,12 @@ def _is_significant_nested_token(tok: str) -> bool:
     return True
 
 
-def _parse_arg_types(arg_blob: str) -> list[str]:
-    if not arg_blob.strip():
-        return []
-    out: list[str] = []
-    for part in arg_blob.split(","):
-        cleaned = part.strip().strip("[]")
-        if cleaned:
-            out.append(cleaned)
-    return out
+def parse_sample_args(arg_blob: str) -> tuple[list[str], int]:
+    """Split a required prefix and optional tail, e.g. integer[,table]."""
+    required = arg_blob.partition("[")[0]
+    minimum = sum(bool(part.strip()) for part in required.split(","))
+    args = arg_blob.replace("[", "").replace("]", "")
+    return [part.strip() for part in args.split(",") if part.strip()], minimum
 
 
 def _parse_context_flags(flags: str) -> list[bool]:
@@ -113,9 +111,11 @@ def _parse_fetch_line(line: str) -> SampleFunctionInfo | None:
     m = _FETCH_RE.match(body)
     if not m:
         return None
+    args, minimum = parse_sample_args(m.group(2) or "")
     return SampleFunctionInfo(
         name=m.group(1),
-        args=_parse_arg_types(m.group(2) or ""),
+        args=args,
+        min_args=minimum,
         out_type=m.group(3),
         contexts=contexts,
     )
@@ -128,11 +128,14 @@ def _parse_converter_line(line: str) -> SampleFunctionInfo | None:
     m = _CONV_RE.match(line)
     if not m:
         return None
+    args, minimum = parse_sample_args(m.group(2) or "")
+    # smp_dump_conv_kw() in src/sample.c prints output => input.
     return SampleFunctionInfo(
         name=m.group(1),
-        args=_parse_arg_types(m.group(2) or ""),
-        in_type=m.group(3),
-        out_type=m.group(4),
+        args=args,
+        min_args=minimum,
+        out_type=m.group(3),
+        in_type=m.group(4),
     )
 
 

@@ -144,6 +144,30 @@ def test_built_schema_has_core_invariants(version: str) -> None:
     assert by_keyword["server"].minimum_token_index == 3
     assert len(schema.sample_fetches) > 20
     assert len(schema.sample_converters) > 10
+    fetches, converters = schema.sample_fetches, schema.sample_converters
+    assert (converters["length"].in_type, converters["length"].out_type) == ("str", "sint")
+    assert (converters["hex"].in_type, converters["hex"].out_type) == ("bin", "str")
+    rate = converters["table_http_req_rate"]
+    assert (rate.in_type, rate.out_type) == ("any", "sint")
+    for name in ("nbsrv", "fe_conn", "src_http_req_rate", "str", "req.hdr"):
+        assert fetches[name].min_args == 0, name
+    for name in ("json", "url_enc", "concat", "table_http_req_rate"):
+        assert converters[name].min_args == 0, name
+    for name in ("http_auth", "srv_is_up", "sc_http_req_rate"):
+        assert fetches[name].min_args == 1, name
+    assert fetches["req.payload"].min_args == fetches["payload_lv"].min_args == 2
+    assert converters["ipmask"].min_args == converters["map_str"].min_args == 1
+    assert converters["regsub"].min_args == 2
+    assert converters["regsub"].max_args == 3
+    if "table_gpc" in converters:
+        assert converters["table_gpc"].min_args == 2
+        assert fetches["sc_get_gpc"].min_args == 2
+    for samples, key in ((fetches, "fetch_min_args"), (converters, "converter_min_args")):
+        for name, sample in samples.items():
+            assert 0 <= sample.min_args <= sample.max_args == len(sample.args), name
+        assert schema.validation_rules[key] == {
+            name: sample.min_args for name, sample in samples.items() if sample.min_args
+        }
     assert any(pattern.reference_kind == "resolvers" for pattern in schema.reference_patterns)
 
     layout = schema.line_layout
@@ -195,3 +219,5 @@ def test_schema_roundtrip(version: str) -> None:
     restored = HaproxySchema.from_json_dict(json.loads(schema.to_json()))
     assert restored.version == version
     assert restored.keywords.keys() == schema.keywords.keys()
+    assert restored.sample_fetches == schema.sample_fetches
+    assert restored.sample_converters == schema.sample_converters

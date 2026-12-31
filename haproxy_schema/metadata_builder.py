@@ -15,7 +15,6 @@ from .source_metadata_extractors import (
     extract_mysql_check_rule,
     extract_sample_casts,
     extract_sample_fetch_references,
-    extract_sample_min_args,
     extract_sample_types,
 )
 
@@ -386,6 +385,14 @@ def _derive_validation_rules(schema: HaproxySchema) -> tuple[dict[str, Any], dic
         if rule.keyword in {"mode", "balance", "bind", "server"}
     )
     rules = {
+        # Keep the existing VS Code lookup maps in sync with the per-function
+        # bounds. Consumers default to zero when a function is absent.
+        "fetch_min_args": {
+            name: sample.min_args for name, sample in schema.sample_fetches.items() if sample.min_args
+        },
+        "converter_min_args": {
+            name: sample.min_args for name, sample in schema.sample_converters.items() if sample.min_args
+        },
         "argument_model_skip_keywords": sorted(
             skip_candidates
         ),
@@ -445,6 +452,8 @@ def _derive_validation_rules(schema: HaproxySchema) -> tuple[dict[str, Any], dic
     provenance: dict[str, Any] = {
         "origin": "derived",
         "rule": "statement_rules and address policy names",
+        "validation_rules.fetch_min_args": {"origin": "derived", "rule": "sample_fetches.min_args"},
+        "validation_rules.converter_min_args": {"origin": "derived", "rule": "sample_converters.min_args"},
     }
     balance_variants = _derive_balance_variant_algorithms(schema)
     if balance_variants:
@@ -495,10 +504,6 @@ def _extract_runtime_metadata(version: str, haproxy_root: Path | None) -> tuple[
     validation_rules["special_argument_rules"]["http-send-name-header"] = header_rule
     provenance["validation_rules.special_argument_rules.http-send-name-header"] = header_provenance
 
-    fetch_min, converter_min, min_provenance = extract_sample_min_args(haproxy_root)
-    validation_rules["fetch_min_args"] = fetch_min
-    validation_rules["converter_min_args"] = converter_min
-    provenance.update(min_provenance)
     return metadata, provenance
 
 

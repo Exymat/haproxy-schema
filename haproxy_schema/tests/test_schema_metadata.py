@@ -18,7 +18,6 @@ from haproxy_schema.source_metadata_extractors import (
     extract_mysql_check_rule,
     extract_sample_casts,
     extract_sample_fetch_references,
-    extract_sample_min_args,
     extract_sample_types,
 )
 
@@ -38,7 +37,6 @@ sample_cast_fct sample_casts[SMP_TYPES][SMP_TYPES] = {
 /* from: ANY */ { c_none, c_pseudo },
 /*        STR */ { NULL,   c_none   }
 };
-{ "ipmask", sample_conv_ipmask, ARG2(1,MSK4,MSK6), NULL, SMP_T_ADDR, SMP_T_ADDR },
 """,
         encoding="utf-8",
     )
@@ -112,16 +110,7 @@ else if (strcmp(args[cur_arg], "addr") == 0) {
   sk = str2sa_range(args[cur_arg+1], NULL, &port1, &port2, NULL, NULL, NULL,
                     errmsg, NULL, NULL, NULL, PA_O_PORT_OK);
 }
-{ "payload_lv", smp_fetch_payload_lv, ARG3(2,SINT,SINT,STR), NULL, SMP_T_BIN },
 """,
-        encoding="utf-8",
-    )
-    (root / "src" / "payload.c").write_text(
-        '{ "payload_lv", smp_fetch_payload_lv, ARG3(2,SINT,SINT,STR), NULL, SMP_T_BIN },',
-        encoding="utf-8",
-    )
-    (root / "src" / "map.c").write_text(
-        '{ "map_str", sample_conv_map, ARG2(1,STR,STR), sample_load_map, SMP_T_STR, SMP_T_STR },',
         encoding="utf-8",
     )
     (root / "src" / "http_fetch.c").write_text(
@@ -160,10 +149,6 @@ def test_source_extractors_parse_c_fixtures(tmp_path: Path) -> None:
         "http_auth": {"reference_kind": "userlist", "argument_index": 0, "scope": "global"},
         "http_auth_group": {"reference_kind": "userlist", "argument_index": 0, "scope": "global"},
     }
-    fetch_min, converter_min, _ = extract_sample_min_args(root)
-    assert fetch_min["payload_lv"] == 2
-    assert converter_min["ipmask"] == 1
-    assert converter_min["map_str"] == 1
 
 
 @pytest.mark.parametrize("version", SUPPORTED_VERSIONS)
