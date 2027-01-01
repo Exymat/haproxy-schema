@@ -239,3 +239,25 @@ def extract_sample_fetch_references(haproxy_root: Path) -> tuple[dict[str, dict[
                 "argument_type": "USR",
             }
     return dict(sorted(references.items())), provenance
+
+
+def extract_integer_bounds(root: Path | None) -> dict[str, dict[str, int]]:
+    """Read the actual comparisons, including backports absent in later branches."""
+    bounds: dict[str, dict[str, int]] = {}
+    if root is None:
+        return bounds
+    global_cfg = root / "src/cfgparse-global.c"
+    if global_cfg.is_file():
+        source = _read(global_cfg)
+        block = _initializer_after(source, 'strcmp(args[0], "tune.maxpollevents")')
+        if match := re.search(r"if\s*\(\s*max\s*>\s*(\d+)\s*\)", block):
+            bounds["tune.maxpollevents"] = {"maximum": int(match[1])}
+    stick = root / "src/stick_table.c"
+    if stick.is_file():
+        block = _initializer_after(_read(stick), "int stk_parse_stick_counters(")
+        if match := re.search(r"counters\s*<\s*(\d+)(?:\s*\|\|\s*counters\s*>\s*(\d+))?", block):
+            limits = {"minimum": int(match[1])}
+            if match[2]:
+                limits["maximum"] = int(match[2])
+            bounds["tune.stick-counters"] = limits
+    return bounds

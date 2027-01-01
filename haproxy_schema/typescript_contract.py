@@ -17,6 +17,8 @@ def typescript_type(annotation: object) -> str:
         return primitives[annotation]
     origin = get_origin(annotation)
     args = get_args(annotation)
+    if annotation == metadata_contract.ArgumentValueKind:
+        return "(typeof ARGUMENT_VALUE_KINDS)[number]"
     if origin is Literal:
         return " | ".join(json.dumps(value) for value in args)
     if origin is NotRequired:
@@ -41,8 +43,10 @@ def render() -> str:
             lines.append(f"  {name}{optional}: {typescript_type(annotation)};")
         lines.append("}")
         lines.append("")
-    kinds = ", ".join(json.dumps(value) for value in get_args(metadata_contract.ArgumentValueKind))
-    lines.extend([f"export const ARGUMENT_VALUE_KINDS = [{kinds}] as const;", ""])
+    lines.append("export const ARGUMENT_VALUE_KINDS = [")
+    for value in get_args(metadata_contract.ArgumentValueKind):
+        lines.append(f"  {json.dumps(value)},")
+    lines.extend(["] as const;", ""])
     lines.extend([
         "export type KeysOfType<T, V> = {",
         "  [K in keyof T]-?: NonNullable<T[K]> extends V ? K : never;",

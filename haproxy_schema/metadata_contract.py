@@ -72,6 +72,7 @@ class SchemaSemanticGroups(TypedDict, total=False):
 
 
 class SchemaValidationRules(TypedDict, total=False):
+    action_arguments: dict[str, "ActionArguments"]
     address_directives: dict[str, str]
     argument_model_skip_keywords: list[str]
     converter_min_args: dict[str, int]
@@ -88,7 +89,11 @@ class SchemaValidationRules(TypedDict, total=False):
     unused_symbol_messages: dict[str, str]
 
 
-ArgumentValueKind = Literal["generic", "enum", "name", "address", "path"]
+ArgumentValueKind = Literal[
+    "generic", "enum", "name", "address", "path",
+    "duration", "size", "integer", "percentage", "port", "port-range", "network",
+    "sample-expression", "log-format", "regex", "header-name", "variable-name", "symbol-reference",
+]
 
 ArgumentSlot = TypedDict(
     "ArgumentSlot",
@@ -97,6 +102,19 @@ ArgumentSlot = TypedDict(
         "variadic": bool,
         "enum": list[str],
         "value_kind": ArgumentValueKind,
+        "minimum": int,
+        "maximum": int,
+        "label": str,
+        "requires_value": bool,
     },
     total=False,
 )
+
+
+class ActionArguments(TypedDict):
+    signature: str
+    supports_condition: bool
+    min_args: int
+    max_args: int
+    slots: list[ArgumentSlot]
+    parenthesized: NotRequired[ArgumentSlot]

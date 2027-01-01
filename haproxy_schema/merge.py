@@ -31,6 +31,8 @@ from .schema import (
     Section,
     StatementRule,
 )
+from .action_arguments import build_action_arguments
+from .source_metadata_extractors import extract_integer_bounds
 from .signature_model import attach_argument_models
 from .slot_model import enrich_statement_rules
 from .statement_rules import (
@@ -433,6 +435,21 @@ def merge_schema(
 
     attach_argument_models(cast(dict[str, Any], schema.keywords))
 
+    bounds = extract_integer_bounds(haproxy_root)
+    for name in {*bounds, "spread-checks", "maxcompcpuusage", "retries"}:
+        kw = schema.keywords.get(name)
+        if not kw:
+            continue
+        for target in [kw, *kw.variants]:
+            model = target.argument_model
+            if model and len(model.slots) == 1:
+                slot = model.slots[0]
+                slot["value_kind"] = "integer"
+                if name in {"spread-checks", "maxcompcpuusage"}:
+                    slot.update(value_kind="percentage", minimum=0, maximum=50 if name == "spread-checks" else 100)
+                elif name in bounds:
+                    slot.update(bounds[name])
+
     enriched_rules = enrich_statement_rules(
         statement_rules_to_dict(list(BASE_STATEMENT_RULES)),
         schema.keywords,
@@ -564,6 +581,7 @@ def merge_schema(
         haproxy_root,
         schema,
         checkpoint_labels=dkall.sample_checkpoint_labels,
+        action_arguments=build_action_arguments(doc.action_reference, action_groups),
     )
     apply_built_schema_metadata(schema, metadata_build)
 

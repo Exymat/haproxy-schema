@@ -72,6 +72,20 @@ describe literal symbol arguments separately, with zero-based argument indexes,
 scope, optional proxy capability and qualification (`backend/server` or
 `peers/table`). An omitted argument creates no explicit reference.
 
+Starting in 1.2.0, `validation_rules.action_arguments` describes actions with
+unambiguous signatures. Each entry gives the signature, ordered slots,
+`min_args`, `max_args` and `supports_condition`. Counts exclude the action
+itself, its `parenthesized` argument (as in `set-var(txn.id)`) and a trailing
+condition. Consume required slots before looking for `if` or `unless`.
+For example, `set-header X-Flag if` uses `if` as the header value.
+An optional keyword with `requires_value` takes the following slot with it.
+Actions with branching or free-form syntax can have documentation without a
+structured model.
+
+Directive and action slots use `value_kind` to distinguish values such as
+durations, sizes, header names, sample expressions and log formats. Numeric
+`minimum` and `maximum` bounds are inclusive and can differ by release.
+
 Versions up to **2.8** use the legacy `configuration.txt` layout: rule actions are listed inline under each proxy keyword in §4.2 rather than in the separate §4.3/§4.4 reference used from 2.9 onward. The parser detects this automatically (`doc_layout.py`, `legacy_action_parser.py`).
 
 ## Repository layout

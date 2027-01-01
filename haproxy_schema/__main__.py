@@ -67,7 +67,7 @@ def _doc_parse_audit_cmd(args: argparse.Namespace) -> int:
 def _schema_fidelity_audit_cmd(args: argparse.Namespace) -> int:
     report = build_schema_fidelity_report(args.version, Path(args.doc), Path(args.dkall))
     if args.out:
-        write_text_lf(Path(args.out), json.dumps(report.to_dict(), indent=2) + "\n")
+        write_text_lf(Path(args.out), json.dumps(report.to_dict(), indent=2, sort_keys=True) + "\n")
     print(
         f"Schema fidelity: {report.keywords_with_argument_model_count}/"
         f"{report.keywords_with_signatures_count} keywords with argument_model, "

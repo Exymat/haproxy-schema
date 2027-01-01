@@ -167,6 +167,20 @@ def _parse_enum_values(part: str) -> list[str]:
     return values
 
 
+_VALUE_TYPES: dict[str, ArgumentValueKind] = {
+    **dict.fromkeys(("<timeout>", "<delay>", "<time>", "<delay in milliseconds>"), "duration"),
+    **dict.fromkeys(("<number>", "<integer>", "<int>", "<count>", "<conns>"), "integer"),
+    "<size>": "size", "<bytes>": "size", "<port>": "port",
+    "<port_range>": "port-range", "<port-range>": "port-range",
+    "<network>": "network", "<net>": "network", "<percentage>": "percentage",
+    "<expr>": "sample-expression", "<sample>": "sample-expression",
+    "<fmt>": "log-format", "<log-format>": "log-format", "<regex>": "regex",
+    "<header-name>": "header-name", "<var-name>": "variable-name",
+    "<backend>": "symbol-reference", "<frontend>": "symbol-reference",
+    "<table>": "symbol-reference", "<userlist>": "symbol-reference",
+}
+
+
 def _value_kind_from_part(part: str) -> ArgumentValueKind:
     lower = part.lower()
     if part.startswith("{"):
@@ -179,9 +193,7 @@ def _value_kind_from_part(part: str) -> ArgumentValueKind:
         return "address"
     if "path" in lower or "file" in lower:
         return "path"
-    if "port" in lower:
-        return "generic"
-    return "generic"
+    return _VALUE_TYPES.get(lower, "generic")
 
 
 def _literal_slot(part: str, *, optional: bool = False, variadic: bool = False) -> ArgSlot | None:

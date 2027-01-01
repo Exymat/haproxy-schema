@@ -11893,7 +11893,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -11923,7 +11923,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "port",
           "variadic": false
         }
       ],
@@ -12140,7 +12140,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -12391,7 +12391,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -13320,7 +13320,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -13356,7 +13356,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -13392,7 +13392,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -13452,7 +13452,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -13693,7 +13693,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -13729,7 +13729,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -14729,7 +14729,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "symbol-reference",
           "variadic": false
         }
       ],
@@ -15135,7 +15135,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -15169,7 +15169,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -15270,7 +15270,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -15721,7 +15721,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -15751,7 +15751,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": false
         }
       ],
@@ -16218,7 +16218,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -16248,7 +16248,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -16311,7 +16311,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -16401,7 +16401,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         },
         {
@@ -16496,7 +16496,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         },
         {
@@ -16961,7 +16961,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -17188,7 +17188,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -17283,7 +17283,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -17317,7 +17317,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -17607,7 +17607,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -18061,7 +18061,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "sample-expression",
           "variadic": false
         },
         {
@@ -18236,7 +18236,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         },
         {
@@ -18306,7 +18306,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": false
         },
         {
@@ -18320,7 +18320,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": false
         },
         {
@@ -18334,7 +18334,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "sample-expression",
           "variadic": false
         },
         {
@@ -18455,7 +18455,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": true
         },
         {
@@ -18549,7 +18549,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "variable-name",
           "variadic": false
         },
         {
@@ -18561,7 +18561,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "sample-expression",
           "variadic": false
         }
       ],
@@ -18597,7 +18597,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "variable-name",
           "variadic": false
         },
         {
@@ -18609,7 +18609,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": false
         }
       ],
@@ -18693,7 +18693,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "variable-name",
           "variadic": false
         }
       ],
@@ -18849,7 +18849,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": true
         }
       ],
@@ -19237,7 +19237,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -19342,7 +19342,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -19412,7 +19412,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -19646,7 +19646,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -20523,7 +20523,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": false
         }
       ],
@@ -20558,7 +20558,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": false
         }
       ],
@@ -21293,7 +21293,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -21326,7 +21326,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -21356,7 +21356,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -21424,7 +21424,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -21457,7 +21457,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -21490,8 +21490,10 @@
       "argument_model_slots": [
         {
           "enum": [],
+          "maximum": 100,
+          "minimum": 0,
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "percentage",
           "variadic": false
         }
       ],
@@ -21524,7 +21526,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -21557,7 +21559,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -21596,7 +21598,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -21662,7 +21664,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -21725,7 +21727,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -21758,7 +21760,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -21792,7 +21794,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -21825,7 +21827,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -22038,7 +22040,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -22250,7 +22252,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -24714,7 +24716,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -24748,7 +24750,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -24819,7 +24821,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -24875,7 +24877,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": false
         },
         {
@@ -25650,7 +25652,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "network",
           "variadic": false
         },
         {
@@ -26618,7 +26620,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "network",
           "variadic": false
         },
         {
@@ -27341,7 +27343,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "regex",
           "variadic": false
         }
       ],
@@ -27531,7 +27533,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "sample-expression",
           "variadic": false
         }
       ],
@@ -27621,7 +27623,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -27651,7 +27653,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "port",
           "variadic": false
         }
       ],
@@ -28570,7 +28572,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "network",
           "variadic": false
         },
         {
@@ -28743,7 +28745,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -28886,7 +28888,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -29226,7 +29228,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "port",
           "variadic": false
         },
         {
@@ -29328,7 +29330,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": false
         }
       ],
@@ -29367,7 +29369,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": false
         }
       ],
@@ -29397,13 +29399,13 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "variable-name",
           "variadic": false
         },
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "sample-expression",
           "variadic": false
         }
       ],
@@ -29437,13 +29439,13 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "variable-name",
           "variadic": false
         },
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": false
         }
       ],
@@ -29685,7 +29687,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -29751,7 +29753,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -29903,7 +29905,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "port",
           "variadic": false
         },
         {
@@ -29959,8 +29961,10 @@
       "argument_model_slots": [
         {
           "enum": [],
+          "maximum": 50,
+          "minimum": 0,
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "percentage",
           "variadic": false
         }
       ],
@@ -29993,7 +29997,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -30029,7 +30033,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -30065,7 +30069,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -31010,7 +31014,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -31418,7 +31422,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -31843,7 +31847,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "symbol-reference",
           "variadic": false
         }
       ],
@@ -31891,7 +31895,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "symbol-reference",
           "variadic": false
         }
       ],
@@ -31939,7 +31943,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "symbol-reference",
           "variadic": false
         }
       ],
@@ -31987,7 +31991,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "symbol-reference",
           "variadic": false
         }
       ],
@@ -32042,7 +32046,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         },
         {
@@ -32241,7 +32245,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         },
         {
@@ -32408,7 +32412,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "sample-expression",
           "variadic": false
         },
         {
@@ -32554,7 +32558,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         },
         {
@@ -32624,7 +32628,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": false
         },
         {
@@ -32638,7 +32642,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": false
         },
         {
@@ -32652,7 +32656,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "sample-expression",
           "variadic": false
         },
         {
@@ -32858,7 +32862,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": false
         },
         {
@@ -32908,7 +32912,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "variable-name",
           "variadic": false
         },
         {
@@ -32920,7 +32924,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "sample-expression",
           "variadic": false
         }
       ],
@@ -32956,7 +32960,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "variable-name",
           "variadic": false
         },
         {
@@ -32968,7 +32972,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": false
         }
       ],
@@ -33052,7 +33056,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "variable-name",
           "variadic": false
         }
       ],
@@ -33219,7 +33223,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -33349,7 +33353,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -33414,7 +33418,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -33549,7 +33553,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -33583,7 +33587,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -33623,7 +33627,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -33657,7 +33661,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -33692,7 +33696,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -33728,7 +33732,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -33763,7 +33767,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -33798,7 +33802,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -33834,7 +33838,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -33870,7 +33874,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -33906,7 +33910,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -33939,7 +33943,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -33974,7 +33978,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -34010,7 +34014,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -34045,7 +34049,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -34081,7 +34085,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -34268,7 +34272,7 @@
         {
           "enum": [],
           "optional": true,
-          "value_kind": "generic",
+          "value_kind": "symbol-reference",
           "variadic": false
         },
         {
@@ -34371,7 +34375,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -34405,7 +34409,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -34439,7 +34443,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -34473,7 +34477,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -34507,7 +34511,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -34565,7 +34569,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -34599,7 +34603,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -34748,7 +34752,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -34854,7 +34858,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -34888,7 +34892,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -34922,7 +34926,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35030,7 +35034,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35064,7 +35068,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35098,7 +35102,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35132,7 +35136,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35166,7 +35170,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -35237,7 +35241,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35271,7 +35275,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35305,7 +35309,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         },
         {
@@ -35345,7 +35349,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35379,7 +35383,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35413,7 +35417,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35447,7 +35451,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -35481,7 +35485,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35515,7 +35519,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35587,7 +35591,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35621,7 +35625,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35692,7 +35696,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35726,7 +35730,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35760,7 +35764,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -35832,7 +35836,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -35979,7 +35983,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -36013,7 +36017,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -36122,7 +36126,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -36228,7 +36232,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -36262,7 +36266,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -36296,7 +36300,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -36330,7 +36334,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -36364,7 +36368,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -36398,7 +36402,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -36431,8 +36435,9 @@
       "argument_model_slots": [
         {
           "enum": [],
+          "maximum": 1000000,
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -36466,7 +36471,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -36500,7 +36505,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -36534,7 +36539,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -36568,7 +36573,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -36602,7 +36607,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -36636,7 +36641,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -36670,7 +36675,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -36704,7 +36709,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -36738,7 +36743,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -36809,7 +36814,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -36880,7 +36885,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -36914,7 +36919,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -36982,7 +36987,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -37016,7 +37021,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -37084,7 +37089,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -37118,7 +37123,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -37263,7 +37268,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -37351,7 +37356,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -37422,7 +37427,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -37456,7 +37461,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -37524,7 +37529,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -37558,7 +37563,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -37592,7 +37597,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -37697,7 +37702,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -37731,7 +37736,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -37765,7 +37770,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -37873,7 +37878,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -37907,7 +37912,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -37941,7 +37946,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -37975,7 +37980,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -38009,7 +38014,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -38043,7 +38048,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -38148,7 +38153,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -38182,7 +38187,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -38250,7 +38255,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -38358,7 +38363,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -38392,7 +38397,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -38426,7 +38431,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -38460,7 +38465,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -38494,7 +38499,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -38528,7 +38533,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -38562,7 +38567,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -38596,7 +38601,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -38630,7 +38635,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -38701,7 +38706,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -38735,7 +38740,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -38769,7 +38774,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -38803,7 +38808,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -38837,7 +38842,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -38871,7 +38876,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -38905,7 +38910,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -38976,7 +38981,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -39037,7 +39042,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -39169,7 +39174,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -39203,7 +39208,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -39237,7 +39242,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -39271,7 +39276,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -39305,7 +39310,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -39338,8 +39343,10 @@
       "argument_model_slots": [
         {
           "enum": [],
+          "maximum": 100,
+          "minimum": 0,
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -39373,7 +39380,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -39465,7 +39472,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -39499,7 +39506,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -39533,7 +39540,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -39567,7 +39574,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -39601,7 +39608,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "size",
           "variadic": false
         }
       ],
@@ -39635,7 +39642,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -39669,7 +39676,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -39736,7 +39743,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -39770,7 +39777,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "integer",
           "variadic": false
         }
       ],
@@ -39803,7 +39810,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "log-format",
           "variadic": false
         }
       ],
@@ -40141,7 +40148,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "symbol-reference",
           "variadic": false
         }
       ],
@@ -40399,7 +40406,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],

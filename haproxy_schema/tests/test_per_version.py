@@ -144,6 +144,27 @@ def test_built_schema_has_core_invariants(version: str) -> None:
     assert by_keyword["server"].minimum_token_index == 3
     assert len(schema.sample_fetches) > 20
     assert len(schema.sample_converters) > 10
+    models = schema.validation_rules["action_arguments"]
+    header = models["set-header"]
+    assert header["min_args"] == header["max_args"] == 2
+    assert [s["value_kind"] for s in header["slots"]] == ["header-name", "log-format"]
+    assert models["set-var"]["parenthesized"]["value_kind"] == "variable-name"
+    assert models["set-var"]["slots"][0]["value_kind"] == "sample-expression"
+    for action, model in models.items():
+        assert model["signature"].startswith(action)
+        assert model["min_args"] == sum(not s.get("optional") for s in model["slots"])
+        assert model["max_args"] == len(model["slots"])
+    assert schema.keywords["timeout client"].argument_model.slots[0]["value_kind"] == "duration"
+    # 3.1 switched from atol to parse_size_err and started documenting <size>.
+    expected = "size" if version_tuple(version) >= (3, 1) else "integer"
+    assert schema.keywords["tune.bufsize"].argument_model.slots[0]["value_kind"] == expected
+    poll = schema.keywords["tune.maxpollevents"].argument_model.slots[0]
+    release = version_tuple(version)
+    assert poll.get("maximum") == (1000000 if release == (2, 8) or release >= (3, 0) else None)
+    if release >= (2, 8):
+        counters = schema.keywords["tune.stick-counters"].argument_model.slots[0]
+        assert counters["minimum"] == 0
+        assert counters.get("maximum") == (100 if release >= (3, 3) else None)
     fetches, converters = schema.sample_fetches, schema.sample_converters
     columns = schema.semantic_groups["sample_checkpoints"]
     assert len(columns) == len(dkall.sample_checkpoint_labels)
