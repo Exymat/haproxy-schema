@@ -1,6 +1,10 @@
 """Authoritative metadata shapes shared with the editor's generated TypeScript contract."""
 from typing import Literal, NotRequired, TypedDict
 
+ARTIFACT_FORMAT = 3
+SCHEMA_VARIANT_FIELDS = ("sections", "signatures", "contexts", "argument_model", "arguments")
+LANGUAGE_VARIANT_FIELDS = ("sections", "signatures", "description", "docsUrl", "arguments", "examples")
+
 
 class FetchReference(TypedDict):
     reference_kind: str

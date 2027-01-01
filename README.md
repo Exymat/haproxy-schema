@@ -86,6 +86,27 @@ Directive and action slots use `value_kind` to distinguish values such as
 durations, sizes, header names, sample expressions and log formats. Numeric
 `minimum` and `maximum` bounds are inclusive and can differ by release.
 
+### Compact extension artifacts in 1.2.1
+
+`build`, `build-hapee` and `emit-grammar` accept `--compact`. Without it,
+JSON remains readable and complete. A standalone compact schema keeps every
+field. A compact build with `--language-data-out` produces a matched pair
+with `artifact_format` set to `3` in both files. Use version pack API 3 for
+these pairs. The TextMate grammar changes only in whitespace and UTF-8 escaping.
+
+In each keyword variant, a missing field from `SCHEMA_VARIANT_FIELDS` or
+`LANGUAGE_VARIANT_FIELDS` in `metadata_contract.py` inherits the keyword's
+value. Explicit nulls, empty arrays and empty strings override the parent.
+The Python schema reader and the editor expand variants on load. When a
+sample fetch or converter has no schema description, read it from the
+matching language group by name. Keep the two files from the same build.
+
+The extension build scripts select compact output. Run
+`uv run python -m haproxy_schema.artifact_sizes --check` from this checkout
+after building all profiles. CI checks installed bytes and an estimate of
+per-file ZIP compression against each extension's budget. Update the budgets
+when changing the set of supported releases.
+
 Versions up to **2.8** use the legacy `configuration.txt` layout: rule actions are listed inline under each proxy keyword in §4.2 rather than in the separate §4.3/§4.4 reference used from 2.9 onward. The parser detects this automatically (`doc_layout.py`, `legacy_action_parser.py`).
 
 ## Repository layout
@@ -205,7 +226,7 @@ HAPEE LTS **2.6r1–3.4r1** is built as a complete OSS-base overlay: community k
 | 3.4r1 | 3.4      | `haproxy-3.4r1.schema.json`, `haproxy-3.4r1.language.json`, `haproxy-3.4r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/3-4r1/` |
 
 ```bash
-uv run haproxy-schema build-hapee \
+uv run haproxy-schema build-hapee --compact \
   --hapee-version 3.2r1 \
   --fetch \
   --dkall haproxy_schema/dkall-3.2.txt \

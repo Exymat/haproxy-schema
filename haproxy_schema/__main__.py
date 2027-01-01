@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from .action_parser import parse_actions
+from .artifacts import write_artifacts
 from .coverage import build_coverage_report
 from .dkall_parser import parse_dkall
 from .doc_parse_audit import build_doc_parse_audit_report
@@ -121,7 +122,7 @@ def _emit_grammar_cmd(args: argparse.Namespace) -> int:
     schema_path = Path(args.schema)
     schema = HaproxySchema.from_json_dict(json.loads(schema_path.read_text(encoding="utf-8")))
     grammar_path = Path(args.out)
-    write_tm_language(schema, grammar_path)
+    write_tm_language(schema, grammar_path, compact=args.compact)
     return 0
 
 
@@ -212,8 +213,6 @@ def _build_hapee_cmd(args: argparse.Namespace) -> int:
         edition="hapee",
     )
     schema.version = release.version
-    schema.write(schema_out)
-    print(f"HAPEE schema: {len(schema.keywords)} keywords -> {schema_out}")
 
     actions = doc.action_reference or parse_actions(oss_doc)
     language = build_language_data(
@@ -225,12 +224,13 @@ def _build_hapee_cmd(args: argparse.Namespace) -> int:
         include_doc_only_samples=True,
         edition="hapee",
     )
+    write_artifacts(schema, schema_out, language, language_out, compact=args.compact)
+    print(f"HAPEE schema: {len(schema.keywords)} keywords -> {schema_out}")
     if language_out is not None:
-        language.write(language_out)
         print(f"HAPEE language data: {len(language.keywords)} keywords -> {language_out}")
 
     if grammar_out is not None:
-        write_tm_language(schema, grammar_out)
+        write_tm_language(schema, grammar_out, compact=args.compact)
         print(f"HAPEE grammar -> {grammar_out}")
 
     if args.coverage_out:
@@ -259,7 +259,6 @@ def _build_cmd(args: argparse.Namespace) -> int:
         dkall_package_dir=dkall_dir,
         haproxy_root=doc_path.parent.parent if doc_path.name == "configuration.txt" else None,
     )
-    schema.write(Path(args.out))
     if args.metadata_provenance_out:
         report = getattr(schema, "_metadata_provenance_report", None)
         if report is not None:
@@ -268,14 +267,16 @@ def _build_cmd(args: argparse.Namespace) -> int:
                 json.dumps(report, indent=2, sort_keys=True) + "\n",
             )
 
-    if args.language_data_out:
+    language = None
+    language_out = Path(args.language_data_out) if args.language_data_out else None
+    if language_out is not None:
         actions = doc.action_reference or parse_actions(doc_path)
         language = build_language_data(args.version, doc, dkall, actions)
-        language.write(Path(args.language_data_out))
+    write_artifacts(schema, Path(args.out), language, language_out, compact=args.compact)
 
     if args.grammar_out:
         grammar_path = Path(args.grammar_out)
-        write_tm_language(schema, grammar_path)
+        write_tm_language(schema, grammar_path, compact=args.compact)
 
     if args.coverage_out:
         report = build_coverage_report(args.version, doc, dkall, schema)
@@ -374,6 +375,12 @@ def make_parser() -> argparse.ArgumentParser:
         help="Deprecated and ignored; grammar emission is fully generated from schema data",
     )
     emit.set_defaults(func=_emit_grammar_cmd)
+
+    for command in (build, build_hapee, emit):
+        command.add_argument(
+            "--compact", action="store_true",
+            help="Write compact UTF-8 JSON. Paired outputs use pack API 3 variant inheritance.",
+        )
 
     check = sub.add_parser("check-grammar", help="Verify emitted TextMate grammar matches schema directives")
     check.add_argument("--schema", required=True, help="Path to haproxy-X.Y.schema.json")

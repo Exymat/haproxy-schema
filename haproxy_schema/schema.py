@@ -6,6 +6,8 @@ from pathlib import Path
 from typing import Any
 
 from .metadata_contract import (
+    ARTIFACT_FORMAT,
+    SCHEMA_VARIANT_FIELDS,
     ArgumentSlot,
     SchemaSemanticGroups,
     SchemaSymbols,
@@ -179,6 +181,9 @@ class HaproxySchema:
 
     @classmethod
     def from_json_dict(cls, data: dict[str, Any]) -> "HaproxySchema":
+        compact = "artifact_format" in data
+        if compact and data["artifact_format"] != ARTIFACT_FORMAT:
+            raise ValueError(f"Unsupported artifact format {data['artifact_format']!r}")
         sections = {
             name: Section(name=sec.get("name", name), keywords=sec.get("keywords", []))
             for name, sec in data.get("sections", {}).items()
@@ -208,6 +213,8 @@ class HaproxySchema:
             variants_raw = kw.get("variants", [])
             variants = []
             for variant in variants_raw:
+                if compact:
+                    variant = {**{k: kw[k] for k in SCHEMA_VARIANT_FIELDS}, **variant}
                 variant_arg_raw = variant.get("argument_model")
                 variant_argument_model = None
                 if variant_arg_raw:

@@ -41,7 +41,8 @@ def test_main_build_minimal(tmp_path: Path) -> None:
     assert data["version"] == "3.2"
 
 
-def test_main_build_with_all_outputs(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+@pytest.mark.parametrize("compact", [False, True])
+def test_main_build_with_all_outputs(tmp_path: Path, capsys: pytest.CaptureFixture[str], compact: bool) -> None:
     doc_path = haproxy_configuration_txt("3.2")
     dkall_path = dkall_dump("3.2")
     if not doc_path.is_file() or not dkall_path.is_file():
@@ -55,6 +56,7 @@ def test_main_build_with_all_outputs(tmp_path: Path, capsys: pytest.CaptureFixtu
     code = main(
         [
             "build",
+            *(["--compact"] if compact else []),
             "--doc",
             str(doc_path),
             "--dkall",
@@ -76,6 +78,11 @@ def test_main_build_with_all_outputs(tmp_path: Path, capsys: pytest.CaptureFixtu
     assert lang_out.is_file()
     assert grammar_out.is_file()
     assert coverage_out.is_file()
+    for path in (schema_out, lang_out):
+        data = json.loads(path.read_bytes())
+        assert data.get("artifact_format") == (3 if compact else None)
+    for path in (schema_out, lang_out, grammar_out):
+        assert (path.read_bytes().count(b"\n") == 1) == compact
     assert "Coverage:" in capsys.readouterr().out
 
 

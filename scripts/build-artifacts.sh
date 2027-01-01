@@ -26,7 +26,7 @@ for version in "$@"; do
   mkdir -p "${extension}/schemas" "${extension}/syntaxes"
   releases=("${version}")
 
-  uv run haproxy-schema build \
+  uv run haproxy-schema build --compact \
     --doc "${src}/doc/configuration.txt" \
     --dkall "haproxy_schema/dkall-${version}.txt" \
     --out "${extension}/schemas/haproxy-${version}.schema.json" \
@@ -38,7 +38,7 @@ for version in "$@"; do
   if [[ "$(query "'${version}' in CORE_HAPEE_BASES + EXTRA_HAPEE_BASES")" == "True" ]]; then
     release="${version}r1"
     releases+=("${release}")
-    uv run haproxy-schema build-hapee \
+    uv run haproxy-schema build-hapee --compact \
       --hapee-version "${release}" \
       --fetch \
       --dkall "haproxy_schema/dkall-${version}.txt" \
