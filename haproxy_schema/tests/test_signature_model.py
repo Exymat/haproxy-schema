@@ -256,8 +256,30 @@ def test_redirect_argument_model_allows_variadic_options() -> None:
     )
     assert model is not None
     _patch_argument_model("redirect prefix", model)
+    assert model.min_args == 1
     assert model.max_args is None
     assert model.slots[-1].variadic is True
+
+
+def test_mixed_placeholder_and_literal_union_is_not_a_closed_enum() -> None:
+    model = build_argument_model("chroot", ["chroot { <jail dir> | auto }"])
+    assert model is not None
+    assert model.min_args == 1
+    assert model.slots[0].value_kind != "enum"
+    assert "auto" in model.slots[0].enum
+
+
+def test_union_alternative_with_extra_argument_keeps_trailing_slot_optional() -> None:
+    model = build_argument_model(
+        "default-path",
+        ["default-path { current | config | parent | origin <path> }"],
+    )
+    assert model is not None
+    assert model.min_args == 1
+    assert model.max_args == 2
+    assert set(model.slots[0].enum) == {"config", "current", "origin", "parent"}
+    assert model.slots[1].optional is True
+    assert model.slots[1].value_kind == "path"
 
 
 def test_keyword_suffix_parenthesized_argument_is_parsed() -> None:

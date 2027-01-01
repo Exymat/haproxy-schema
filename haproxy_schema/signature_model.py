@@ -167,6 +167,20 @@ def _parse_enum_values(part: str) -> list[str]:
     return values
 
 
+def _brace_group_is_closed_enum(part: str) -> bool:
+    """True when every alternative is a literal keyword, not a placeholder."""
+    match = _ENUM_RE.match(part.strip())
+    if not match:
+        return False
+    pieces = [piece.strip() for piece in _split_top_level(match.group(1), "|") if piece.strip()]
+    if not pieces:
+        return False
+    return all(
+        not piece.startswith("<") and not any(ch in piece for ch in "<>[]{}()")
+        for piece in pieces
+    )
+
+
 _VALUE_TYPES: dict[str, ArgumentValueKind] = {
     **dict.fromkeys(("<timeout>", "<delay>", "<time>", "<delay in milliseconds>"), "duration"),
     **dict.fromkeys(("<number>", "<integer>", "<int>", "<count>", "<conns>"), "integer"),
@@ -258,7 +272,7 @@ def _parse_slot(part: str) -> list[ArgSlot]:
 
     if part.startswith("{"):
         enum = _parse_enum_values(part)
-        if enum:
+        if enum and _brace_group_is_closed_enum(part):
             return [ArgSlot(enum=enum, value_kind="enum")]
         models: list[ArgumentModel] = []
         for alternative in _split_top_level(part[1:-1].strip(), "|"):
@@ -290,7 +304,7 @@ def _parse_slot(part: str) -> list[ArgSlot]:
             return []
         if inner.startswith("{"):
             enum = _parse_enum_values(inner)
-            if enum:
+            if enum and _brace_group_is_closed_enum(inner):
                 return [ArgSlot(optional=True, variadic=variadic, enum=enum, value_kind="enum")]
             models: list[ArgumentModel] = []
             for alternative in _split_top_level(inner[1:-1].strip(), "|"):
@@ -417,8 +431,10 @@ def merge_argument_models(models: list[ArgumentModel]) -> ArgumentModel | None:
         enums: set[str] = set()
         kinds: set[str] = set()
         seen = False
+        missing = False
         for model in models:
             if idx >= len(model.slots):
+                missing = True
                 continue
             seen = True
             slot = model.slots[idx]
@@ -429,16 +445,19 @@ def merge_argument_models(models: list[ArgumentModel]) -> ArgumentModel | None:
                 kinds.add(slot.value_kind)
         if not seen:
             continue
+        if missing:
+            optional = True
         value_kind = "generic"
-        if enums:
+        open_kinds = {kind for kind in kinds if kind != "enum"}
+        if enums and not open_kinds:
             value_kind = "enum"
-        elif len(kinds) == 1:
-            value_kind = next(iter(kinds))
-        elif "address" in kinds:
+        elif len(open_kinds) == 1:
+            value_kind = next(iter(open_kinds))
+        elif "address" in open_kinds:
             value_kind = "address"
-        elif "name" in kinds:
+        elif "name" in open_kinds:
             value_kind = "name"
-        elif "path" in kinds:
+        elif "path" in open_kinds:
             value_kind = "path"
         merged_slots.append(
             ArgSlot(
@@ -594,7 +613,7 @@ def _patch_redirect_argument_model(model: ArgumentModel) -> None:
         ArgSlot(optional=True, value_kind="generic"),
         ArgSlot(optional=True, variadic=True, value_kind="generic"),
     ]
-    model.min_args = 2
+    model.min_args = 1
     model.max_args = None
 
 

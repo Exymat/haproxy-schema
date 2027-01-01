@@ -10631,19 +10631,26 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": 1,
+      "argument_model_max_args": 2,
       "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 1,
+      "argument_model_slot_count": 2,
       "argument_model_slots": [
         {
           "enum": [
-            "current",
             "config",
+            "current",
+            "origin",
             "parent"
           ],
           "optional": false,
           "value_kind": "enum",
+          "variadic": false
+        },
+        {
+          "enum": [],
+          "optional": true,
+          "value_kind": "path",
           "variadic": false
         }
       ],
@@ -13600,7 +13607,7 @@
       "argument_model_max_args": null,
       "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 7,
+      "argument_model_slot_count": 8,
       "argument_model_slots": [
         {
           "enum": [],
@@ -13624,10 +13631,22 @@
         },
         {
           "enum": [
-            "default-errorfiles"
+            "default-errorfiles",
+            "errorfile",
+            "errorfiles",
+            "file",
+            "lf-file",
+            "lf-string",
+            "string"
           ],
           "optional": true,
           "value_kind": "enum",
+          "variadic": false
+        },
+        {
+          "enum": [],
+          "optional": true,
+          "value_kind": "name",
           "variadic": false
         },
         {
@@ -13995,7 +14014,7 @@
             "none"
           ],
           "optional": false,
-          "value_kind": "enum",
+          "value_kind": "generic",
           "variadic": false
         },
         {
@@ -18768,19 +18787,19 @@
       "argument_model_slots": [
         {
           "enum": [],
-          "optional": false,
+          "optional": true,
           "value_kind": "generic",
           "variadic": false
         },
         {
           "enum": [],
-          "optional": false,
+          "optional": true,
           "value_kind": "generic",
           "variadic": false
         },
         {
           "enum": [],
-          "optional": false,
+          "optional": true,
           "value_kind": "generic",
           "variadic": false
         }
@@ -19424,7 +19443,7 @@
       "argument_model_slots": [
         {
           "enum": [],
-          "optional": false,
+          "optional": true,
           "value_kind": "generic",
           "variadic": false
         }
@@ -19460,13 +19479,13 @@
       "argument_model_slots": [
         {
           "enum": [],
-          "optional": false,
+          "optional": true,
           "value_kind": "generic",
           "variadic": false
         },
         {
           "enum": [],
-          "optional": false,
+          "optional": true,
           "value_kind": "generic",
           "variadic": false
         }
@@ -20067,7 +20086,7 @@
       "argument_model_slots": [
         {
           "enum": [],
-          "optional": false,
+          "optional": true,
           "value_kind": "name",
           "variadic": false
         }
@@ -20696,7 +20715,7 @@
     },
     {
       "argument_model_max_args": null,
-      "argument_model_min_args": 2,
+      "argument_model_min_args": 1,
       "argument_model_present": true,
       "argument_model_slot_count": 4,
       "argument_model_slots": [
@@ -20751,7 +20770,7 @@
     },
     {
       "argument_model_max_args": null,
-      "argument_model_min_args": 2,
+      "argument_model_min_args": 1,
       "argument_model_present": true,
       "argument_model_slot_count": 4,
       "argument_model_slots": [
@@ -20806,7 +20825,7 @@
     },
     {
       "argument_model_max_args": null,
-      "argument_model_min_args": 2,
+      "argument_model_min_args": 1,
       "argument_model_present": true,
       "argument_model_slot_count": 4,
       "argument_model_slots": [
@@ -21432,7 +21451,7 @@
             "use-backend-name"
           ],
           "optional": true,
-          "value_kind": "enum",
+          "value_kind": "path",
           "variadic": false
         }
       ],
@@ -23013,18 +23032,33 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": 1,
+      "argument_model_max_args": 3,
       "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 1,
+      "argument_model_slot_count": 3,
       "argument_model_slots": [
         {
           "enum": [
             "allow",
+            "auth",
             "deny"
           ],
           "optional": false,
           "value_kind": "enum",
+          "variadic": false
+        },
+        {
+          "enum": [
+            "realm"
+          ],
+          "optional": true,
+          "value_kind": "enum",
+          "variadic": false
+        },
+        {
+          "enum": [],
+          "optional": true,
+          "value_kind": "generic",
           "variadic": false
         }
       ],
@@ -23166,7 +23200,7 @@
             "\".\""
           ],
           "optional": false,
-          "value_kind": "enum",
+          "value_kind": "name",
           "variadic": false
         }
       ],
@@ -23664,15 +23698,31 @@
       "argument_model_max_args": null,
       "argument_model_min_args": 3,
       "argument_model_present": true,
-      "argument_model_slot_count": 12,
+      "argument_model_slot_count": 14,
       "argument_model_slots": [
         {
           "enum": [
+            "binary",
             "integer",
-            "ip"
+            "ip",
+            "string"
           ],
           "optional": false,
           "value_kind": "enum",
+          "variadic": false
+        },
+        {
+          "enum": [
+            "len"
+          ],
+          "optional": true,
+          "value_kind": "enum",
+          "variadic": false
+        },
+        {
+          "enum": [],
+          "optional": true,
+          "value_kind": "generic",
           "variadic": false
         },
         {
@@ -23829,7 +23879,7 @@
       "argument_model_max_args": null,
       "argument_model_min_args": 5,
       "argument_model_present": true,
-      "argument_model_slot_count": 10,
+      "argument_model_slot_count": 12,
       "argument_model_slots": [
         {
           "enum": [],
@@ -23847,11 +23897,27 @@
         },
         {
           "enum": [
+            "binary",
+            "integer",
             "ip",
-            "integer"
+            "string"
           ],
           "optional": false,
           "value_kind": "enum",
+          "variadic": false
+        },
+        {
+          "enum": [
+            "len"
+          ],
+          "optional": true,
+          "value_kind": "enum",
+          "variadic": false
+        },
+        {
+          "enum": [],
+          "optional": true,
+          "value_kind": "generic",
           "variadic": false
         },
         {
@@ -27950,12 +28016,12 @@
             "hdr_ip"
           ],
           "optional": false,
-          "value_kind": "enum",
+          "value_kind": "address",
           "variadic": false
         },
         {
           "enum": [],
-          "optional": false,
+          "optional": true,
           "value_kind": "generic",
           "variadic": false
         }
