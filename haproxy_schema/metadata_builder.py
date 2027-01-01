@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from .schema import HaproxySchema, SampleFunction
-from .metadata_contract import ActionArguments, FetchReference
+from .metadata_contract import ActionArguments, FetchReference, Lifecycle
 from .schema_metadata import apply_schema_metadata, iter_curated_entries, load_curated_metadata
 from .source_metadata_extractors import (
     extract_address_policies,
@@ -543,6 +543,7 @@ def build_schema_metadata(
     schema: HaproxySchema,
     checkpoint_labels: list[str] | None = None,
     action_arguments: dict[str, ActionArguments] | None = None,
+    lifecycle: dict[str, dict[str, Lifecycle]] | None = None,
 ) -> MetadataBuild:
     extracted, extracted_provenance = _extract_runtime_metadata(version, haproxy_root)
     symbols, symbols_provenance = _derive_symbols(schema)
@@ -558,6 +559,12 @@ def build_schema_metadata(
                 "origin": "extracted", "source": "sample-t.h, sample.c and -dKall legend",
             }
     validation_rules, validation_provenance = _derive_validation_rules(schema)
+    if lifecycle:
+        validation_rules["lifecycle"] = lifecycle
+        validation_provenance["lifecycle"] = {
+            "origin": "derived",
+            "source": "manual signatures, CHANGELOG, cfgparse-listen.c removed_kw_list and release catalog",
+        }
     if action_arguments:
         validation_rules["action_arguments"] = action_arguments
         validation_provenance["action_arguments"] = {"origin": "derived", "source": "action signatures"}

@@ -1,6 +1,6 @@
 [project]
 name = "haproxy-schema"
-version = "1.2.1"
+version = "1.3.0"
 description = "Build HAProxy schemas, language data, and TextMate grammars from configuration.txt and dkall dumps"
 readme = "README.md"
 license = "Apache-2.0"
@@ -24,7 +24,7 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["haproxy_schema"]
-artifacts = ["haproxy_schema/curated_metadata/*.json"]
+artifacts = ["haproxy_schema/curated_metadata/*.json", "haproxy_schema/lifecycle_catalog.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["haproxy_schema/tests"]

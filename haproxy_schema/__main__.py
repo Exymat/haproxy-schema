@@ -24,6 +24,7 @@ from .io_util import write_text_lf
 from .language_data import build_language_data
 from .doc_audit import build_doc_audit_report
 from .merge import merge_schema
+from .release_diff import add_diff_command
 from .schema_fidelity_audit import build_schema_fidelity_report
 from .schema import HaproxySchema
 from .undocumented_options import supplement_undocumented_options
@@ -293,6 +294,7 @@ def make_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Build HAProxy schema and IDE language data")
     sub = parser.add_subparsers(dest="command", required=True)
 
+    add_diff_command(sub)
     build = sub.add_parser("build", help="Build schema and optional language-data JSON")
     build.add_argument("--doc", required=True, help="Path to configuration.txt")
     build.add_argument("--dkall", required=True, help="Path to dkall.output")

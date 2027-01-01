@@ -75,7 +75,28 @@ class SchemaSemanticGroups(TypedDict, total=False):
     use_service: UseService
 
 
+class Replacement(TypedDict):
+    keyword: str
+    preserve_arguments: bool
+
+
+class Lifecycle(TypedDict, total=False):
+    introduced_since: str
+    first_seen: str
+    deprecated: bool
+    deprecated_since: str
+    removed_since: str
+    experimental_since: str
+    stable_since: str
+    required_flags: list[str]
+    enterprise_only: bool
+    sections: list[str]
+    message: str
+    replacement: Replacement
+
+
 class SchemaValidationRules(TypedDict, total=False):
+    lifecycle: dict[str, dict[str, Lifecycle]]
     action_arguments: dict[str, "ActionArguments"]
     address_directives: dict[str, str]
     argument_model_skip_keywords: list[str]

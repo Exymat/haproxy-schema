@@ -1,0 +1,2025 @@
+{
+  "enterprise": {
+    "filters": {
+      "botmgmt": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "htmldom": [
+        "2.6",
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.4",
+        "2.5",
+        "2.7",
+        "2.9",
+        "3.1",
+        "3.3"
+      ],
+      "opentelemetry": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "waf": [
+        "2.6",
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.4",
+        "2.5",
+        "2.7",
+        "2.9",
+        "3.1",
+        "3.3"
+      ]
+    },
+    "http_after_response_actions": {
+      "saml-sso": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "sc-add-gpc": [
+        "2.7"
+      ],
+      "sc-set-gptstr": [
+        "2.6",
+        "2.8",
+        "2.7",
+        "2.9"
+      ],
+      "set-var-fmt": [
+        "2.4"
+      ]
+    },
+    "http_request_actions": {
+      "51d-set-property-vars": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "botmgmt-evaluate": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "oidc-sso": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "saml-sso": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "sc-add-gpc": [
+        "2.6",
+        "2.7"
+      ],
+      "sc-set-gptstr": [
+        "2.6",
+        "2.8",
+        "2.7",
+        "2.9"
+      ],
+      "set-bandwidth-limit": [
+        "2.6"
+      ],
+      "set-bc-mark": [
+        "2.9"
+      ],
+      "set-bc-tos": [
+        "2.9"
+      ],
+      "set-fc-mark": [
+        "2.9"
+      ],
+      "set-fc-tos": [
+        "2.9"
+      ],
+      "set-retries": [
+        "3.0"
+      ],
+      "set-var-fmt": [
+        "2.4"
+      ],
+      "waf-evaluate": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ]
+    },
+    "http_response_actions": {
+      "captcha": [
+        "3.4"
+      ],
+      "oidc-sso": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "saml-sso": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "sc-add-gpc": [
+        "2.7"
+      ],
+      "sc-set-gptstr": [
+        "2.6",
+        "2.8",
+        "2.7",
+        "2.9"
+      ],
+      "set-bandwidth-limit": [
+        "2.6"
+      ],
+      "set-fc-mark": [
+        "2.9"
+      ],
+      "set-fc-tos": [
+        "2.9"
+      ],
+      "set-var-fmt": [
+        "2.4"
+      ]
+    },
+    "keywords": {
+      "51degrees-update": [
+        "2.6",
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.4",
+        "2.5",
+        "2.7",
+        "2.9",
+        "3.1",
+        "3.3"
+      ],
+      "accepted-payload-size": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "altcha-challenge-url": [
+        "3.4"
+      ],
+      "altcha-js-url": [
+        "3.4"
+      ],
+      "altcha-verify-url": [
+        "3.4"
+      ],
+      "analyze": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "analyze-acl": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "analyzer-cache": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "api-key": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "auth-ep-uri": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "body-limit": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "botmgmt-data-file": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "callback-token": [
+        "3.4"
+      ],
+      "callback-token-lf": [
+        "3.4"
+      ],
+      "callback-valid-time": [
+        "3.4"
+      ],
+      "cap-challenge-url": [
+        "3.4"
+      ],
+      "cap-js-url": [
+        "3.4"
+      ],
+      "cap-verify-url": [
+        "3.4"
+      ],
+      "client-id": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "close-spread-time": [
+        "2.4"
+      ],
+      "cookie-domain": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "cookie-expires": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "cookie-max-age": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "cookie-name": [
+        "3.4"
+      ],
+      "cookie-path": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "cookie-samesite": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "cookie-sec-1": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "cookie-sec-2": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "cookie-secure": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "crs args-limit": [
+        "3.4"
+      ],
+      "crs audit-to-syslog": [
+        "3.4"
+      ],
+      "crs audit-update-status": [
+        "3.4"
+      ],
+      "crs json-args-limit": [
+        "3.4"
+      ],
+      "crs max-cpu-action": [
+        "3.4"
+      ],
+      "crs max-cpu-backoff-delay": [
+        "3.4"
+      ],
+      "crs max-cpu-backoff-retries": [
+        "3.4"
+      ],
+      "crs max-cpu-period": [
+        "3.4"
+      ],
+      "crs max-cpu-usage": [
+        "3.4"
+      ],
+      "crs rule-profile": [
+        "3.4"
+      ],
+      "crs rules-file": [
+        "3.4"
+      ],
+      "crs timeout": [
+        "3.4"
+      ],
+      "crs timeout-disruptive": [
+        "3.4"
+      ],
+      "crs timeout-rule": [
+        "3.4"
+      ],
+      "crs use-unique-id-format": [
+        "3.4"
+      ],
+      "crs use-vars": [
+        "3.4"
+      ],
+      "crs wait-for-headers": [
+        "3.4"
+      ],
+      "cur-cookie-sec": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "cust-html-file": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "cust-html-file-lf": [
+        "3.4"
+      ],
+      "discovery": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "discovery-uri": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "dns-accept-family": [
+        "3.0"
+      ],
+      "end-sess-ep-uri": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "filter bwlim-in": [
+        "2.6"
+      ],
+      "filter bwlim-out": [
+        "2.6"
+      ],
+      "filter decomp-req": [
+        "3.4"
+      ],
+      "filter decomp-res": [
+        "3.4"
+      ],
+      "h1-do-not-close-on-insecure-transfer-encoding": [
+        "2.6",
+        "2.8",
+        "2.9"
+      ],
+      "hold-time": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "html-file": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "htmldom": [
+        "2.6",
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.4",
+        "2.5",
+        "2.7",
+        "2.9",
+        "3.1",
+        "3.3"
+      ],
+      "http-check set-var-fmt": [
+        "2.4"
+      ],
+      "httpclient.resolvers.id": [
+        "2.4"
+      ],
+      "httpclient.resolvers.prefer": [
+        "2.4"
+      ],
+      "httpclient.ssl.ca-file": [
+        "2.4"
+      ],
+      "httpclient.ssl.verify": [
+        "2.4"
+      ],
+      "iwe args-limit": [
+        "3.4"
+      ],
+      "iwe body-limit": [
+        "3.4"
+      ],
+      "iwe content-limit": [
+        "3.4"
+      ],
+      "iwe json-args-limit": [
+        "3.4"
+      ],
+      "iwe json-levels": [
+        "3.4"
+      ],
+      "iwe log": [
+        "3.4"
+      ],
+      "iwe max-matches-captured": [
+        "3.4"
+      ],
+      "iwe max-matches-logged": [
+        "3.4"
+      ],
+      "iwe max-matches-processed": [
+        "3.4"
+      ],
+      "iwe mime-check": [
+        "3.4"
+      ],
+      "iwe name-limit": [
+        "3.4"
+      ],
+      "iwe rules-file": [
+        "3.4"
+      ],
+      "iwe xml": [
+        "3.4"
+      ],
+      "iwe xml-levels": [
+        "3.4"
+      ],
+      "json-levels": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "jwks-uri": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "jwt-alg": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "learning": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "learning-mode": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "local-as": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "local-id": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "log-host-header-len": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "log-level": [
+        "3.4"
+      ],
+      "logout-uri": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "mac-secret": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "module-load": [
+        "2.6",
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.4",
+        "2.5",
+        "2.7",
+        "2.9",
+        "3.1",
+        "3.3"
+      ],
+      "module-path": [
+        "2.6",
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.4",
+        "2.5",
+        "2.7",
+        "2.9",
+        "3.1",
+        "3.3"
+      ],
+      "neighbor": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "next-hop-ipv4": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "next-hop-ipv6": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "no-referer-check": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "oidc-sso-dir": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "on-error": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "opentelemetry": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "option host": [
+        "3.0",
+        "3.1"
+      ],
+      "option udp-check": [
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.9",
+        "3.1",
+        "3.3"
+      ],
+      "post-logout-redirect-uri": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "prealloc-fd": [
+        "2.6",
+        "2.7"
+      ],
+      "provider": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "proxy-requests": [
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.9",
+        "3.1",
+        "3.3"
+      ],
+      "proxy-responses": [
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.9",
+        "3.1",
+        "3.3"
+      ],
+      "public-jwks-keys": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "public-key": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "redirect-uri": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "rhi-announce": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "rhi-config": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "rhi-legacy-config": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "rules-file": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "rules-path": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "saml-sso-load": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "score-version": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "secret-key": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "set-var-fmt": [
+        "2.4"
+      ],
+      "site-key": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "ssl-default-bind-client-sigalgs": [
+        "2.6",
+        "2.7"
+      ],
+      "ssl-default-bind-sigalgs": [
+        "2.6",
+        "2.7"
+      ],
+      "ssl-default-server-client-sigalgs": [
+        "2.6",
+        "2.8",
+        "2.7"
+      ],
+      "ssl-default-server-curves": [
+        "2.6",
+        "2.8",
+        "2.7"
+      ],
+      "ssl-default-server-sigalgs": [
+        "2.6",
+        "2.8",
+        "2.7"
+      ],
+      "tcp-check set-var-fmt": [
+        "2.4"
+      ],
+      "timeout graceful-restart": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "timeout keepalive": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "timeout min-update-interval": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "timeout open": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "timeout reconnect": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "track": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "track-defaults": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "track-peers": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "tune.epoll.mask-events": [
+        "2.9"
+      ],
+      "tune.glitches.kill.cpu-usage": [
+        "3.0",
+        "3.1"
+      ],
+      "tune.h1.be.glitches-threshold": [
+        "3.2",
+        "3.3"
+      ],
+      "tune.h1.fe.glitches-threshold": [
+        "3.2",
+        "3.3"
+      ],
+      "tune.ssl.certificate-compression": [
+        "2.6",
+        "2.4"
+      ],
+      "tune.stick-counters": [
+        "2.6",
+        "2.7"
+      ],
+      "udp-check": [
+        "3.4"
+      ],
+      "udp-request": [
+        "3.4"
+      ],
+      "update": [
+        "3.4"
+      ],
+      "use-large-buffer": [
+        "3.4"
+      ],
+      "waf-body-limit": [
+        "2.6",
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.4",
+        "2.5",
+        "2.7",
+        "2.9",
+        "3.1",
+        "3.3"
+      ],
+      "waf-load": [
+        "2.6",
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.4",
+        "2.5",
+        "2.7",
+        "2.9",
+        "3.1",
+        "3.3"
+      ],
+      "warn-blocked-traffic-after": [
+        "2.8"
+      ]
+    },
+    "options": {
+      "host": [
+        "3.0",
+        "3.1"
+      ],
+      "udp-check": [
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.9",
+        "3.1",
+        "3.3"
+      ]
+    },
+    "quic_initial_actions": {
+      "sc-set-gptstr": [
+        "2.9"
+      ],
+      "set-fc-mark": [
+        "2.9"
+      ],
+      "set-fc-tos": [
+        "2.9"
+      ]
+    },
+    "sample_converters": {
+      "51d.single": [
+        "2.6",
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.4",
+        "2.5",
+        "2.7",
+        "2.9",
+        "3.1",
+        "3.3"
+      ],
+      "da-csv-conv": [
+        "2.6",
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.4",
+        "2.5",
+        "2.7",
+        "2.9",
+        "3.1",
+        "3.3"
+      ],
+      "eth.data": [
+        "3.2",
+        "3.3"
+      ],
+      "eth.dst": [
+        "3.2",
+        "3.3"
+      ],
+      "eth.hdr": [
+        "3.2",
+        "3.3"
+      ],
+      "eth.proto": [
+        "3.2",
+        "3.3"
+      ],
+      "eth.src": [
+        "3.2",
+        "3.3"
+      ],
+      "eth.vlan": [
+        "3.2",
+        "3.3"
+      ],
+      "ip.data": [
+        "3.2",
+        "3.3"
+      ],
+      "ip.df": [
+        "3.2",
+        "3.3"
+      ],
+      "ip.dst": [
+        "3.2",
+        "3.3"
+      ],
+      "ip.fp": [
+        "3.2",
+        "3.3"
+      ],
+      "ip.hdr": [
+        "3.2",
+        "3.3"
+      ],
+      "ip.proto": [
+        "3.2",
+        "3.3"
+      ],
+      "ip.src": [
+        "3.2",
+        "3.3"
+      ],
+      "ip.tos": [
+        "3.2",
+        "3.3"
+      ],
+      "ip.ttl": [
+        "3.2",
+        "3.3"
+      ],
+      "ip.ver": [
+        "3.2",
+        "3.3"
+      ],
+      "table_gptstr": [
+        "2.9"
+      ],
+      "tcp.dst": [
+        "3.2",
+        "3.3"
+      ],
+      "tcp.flags": [
+        "3.2",
+        "3.3"
+      ],
+      "tcp.options.mss": [
+        "3.2",
+        "3.3"
+      ],
+      "tcp.options.sack": [
+        "3.2",
+        "3.3"
+      ],
+      "tcp.options.tsopt": [
+        "3.2",
+        "3.3"
+      ],
+      "tcp.options.tsval": [
+        "3.2",
+        "3.3"
+      ],
+      "tcp.options.wscale": [
+        "3.2",
+        "3.3"
+      ],
+      "tcp.options.wsopt": [
+        "3.2",
+        "3.3"
+      ],
+      "tcp.options_list": [
+        "3.2",
+        "3.3"
+      ],
+      "tcp.seq": [
+        "3.2",
+        "3.3"
+      ],
+      "tcp.src": [
+        "3.2",
+        "3.3"
+      ],
+      "tcp.win": [
+        "3.2",
+        "3.3"
+      ]
+    },
+    "sample_fetches": {
+      "51d.all": [
+        "2.6",
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.4",
+        "2.5",
+        "2.7",
+        "2.9",
+        "3.1",
+        "3.3"
+      ],
+      "captcha.callback_token": [
+        "3.4"
+      ],
+      "fc_saved_syn": [
+        "3.2",
+        "3.3"
+      ],
+      "sc_get_gptstr": [
+        "2.9"
+      ],
+      "set-cookie": [
+        "2.6",
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.5",
+        "2.7",
+        "2.9",
+        "3.1",
+        "3.3"
+      ],
+      "ssl_fc_sigalgs_bin": [
+        "3.0"
+      ],
+      "ssl_fc_supported_versions_bin": [
+        "3.0"
+      ]
+    },
+    "sections": {
+      "botmgmt-profile": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "captcha": [
+        "3.0",
+        "3.2",
+        "3.4",
+        "3.1",
+        "3.3"
+      ],
+      "oidc-sso": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "rhi-bgp": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "udp-lb": [
+        "2.8",
+        "3.0",
+        "3.2",
+        "3.4",
+        "2.9",
+        "3.1",
+        "3.3"
+      ],
+      "waf-global": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ],
+      "waf-profile": [
+        "3.2",
+        "3.4",
+        "3.3"
+      ]
+    },
+    "tcp_request_actions": {
+      "sc-add-gpc": [
+        "2.7"
+      ],
+      "sc-set-gptstr": [
+        "2.6",
+        "2.8",
+        "2.7",
+        "2.9"
+      ],
+      "set-bandwidth-limit": [
+        "2.6"
+      ],
+      "set-bc-mark": [
+        "2.9"
+      ],
+      "set-bc-tos": [
+        "2.9"
+      ],
+      "set-fc-mark": [
+        "2.9"
+      ],
+      "set-fc-tos": [
+        "2.9"
+      ],
+      "set-retries": [
+        "3.0"
+      ]
+    },
+    "tcp_response_actions": {
+      "sc-add-gpc": [
+        "2.7"
+      ],
+      "sc-set-gptstr": [
+        "2.6",
+        "2.8",
+        "2.7",
+        "2.9"
+      ],
+      "set-bandwidth-limit": [
+        "2.6"
+      ],
+      "set-bc-mark": [
+        "2.9"
+      ],
+      "set-bc-tos": [
+        "2.9"
+      ],
+      "set-fc-mark": [
+        "2.9"
+      ],
+      "set-fc-tos": [
+        "2.9"
+      ],
+      "set-retries": [
+        "3.0"
+      ]
+    }
+  },
+  "first_seen": {
+    "bind_options": {
+      "cc": "3.3",
+      "client-sigalgs": "2.8",
+      "default-crt": "3.0",
+      "guid-prefix": "3.0",
+      "http-hardening": "3.5",
+      "idle-ping": "3.2",
+      "ktls": "3.3",
+      "label": "3.2",
+      "nbconn": "2.9",
+      "no-alpn": "2.8",
+      "no-strict-sni": "3.2",
+      "quic-cc-algo": "2.9",
+      "quic-force-retry": "2.9",
+      "quic-socket": "2.9",
+      "shards": "2.5",
+      "sigalgs": "2.8",
+      "tcp-md5sig": "3.3",
+      "tcp-ss": "3.4",
+      "thread": "2.5",
+      "tls-tickets": "3.2"
+    },
+    "filters": {
+      "bwlim-in": "2.7",
+      "bwlim-out": "2.7",
+      "comp-req": "3.4",
+      "comp-res": "3.4",
+      "decomp-req": "3.5",
+      "decomp-res": "3.5"
+    },
+    "http_after_response_actions": {
+      "add-headers-bin": "3.4",
+      "capture": "2.5",
+      "del-acl": "2.6",
+      "del-headers-bin": "3.4",
+      "del-map": "2.6",
+      "do-log": "3.1",
+      "sc-add-gpc": "2.8",
+      "sc-inc-gpc": "2.6",
+      "sc-inc-gpc0": "2.6",
+      "sc-inc-gpc1": "2.6",
+      "sc-set-gpt": "2.6",
+      "sc-set-gpt0": "2.6",
+      "set-headers-bin": "3.4",
+      "set-log-level": "2.6",
+      "set-map": "2.6",
+      "set-var-fmt": "2.5",
+      "set-vars-from-map": "3.5"
+    },
+    "http_request_actions": {
+      "add-headers-bin": "3.4",
+      "del-headers-bin": "3.4",
+      "do-log": "3.1",
+      "do-ocsp-request": "3.5",
+      "do-ocsp-request status-var": "3.5",
+      "normalize-uri fragment-encode": "2.9",
+      "normalize-uri fragment-strip": "2.9",
+      "normalize-uri path-merge-slashes": "2.9",
+      "normalize-uri path-strip-dot": "2.9",
+      "normalize-uri path-strip-dotdot": "2.9",
+      "normalize-uri percent-decode-unreserved": "2.9",
+      "normalize-uri percent-to-uppercase": "2.9",
+      "normalize-uri query-sort-by-name": "2.9",
+      "pause": "3.2",
+      "sc-add-gpc": "2.8",
+      "sc-inc-gpc": "2.5",
+      "sc-set-gpt": "2.5",
+      "set-bandwidth-limit": "2.7",
+      "set-bc-mark": "3.0",
+      "set-bc-tos": "3.0",
+      "set-fc-mark": "3.0",
+      "set-fc-tos": "3.0",
+      "set-headers-bin": "3.4",
+      "set-retries": "3.1",
+      "set-var-fmt": "2.5",
+      "set-vars-from-map": "3.5",
+      "wait-for-body time": "2.9"
+    },
+    "http_response_actions": {
+      "add-headers-bin": "3.4",
+      "del-headers-bin": "3.4",
+      "do-log": "3.1",
+      "pause": "3.2",
+      "sc-add-gpc": "2.8",
+      "sc-inc-gpc": "2.5",
+      "sc-set-gpt": "2.5",
+      "set-bandwidth-limit": "2.7",
+      "set-fc-mark": "3.0",
+      "set-fc-tos": "3.0",
+      "set-headers-bin": "3.4",
+      "set-timeout": "2.9",
+      "set-var-fmt": "2.5",
+      "set-vars-from-map": "3.5",
+      "wait-for-body time": "2.9"
+    },
+    "keywords": {
+      "acceptable-http-request-violations": "3.5",
+      "acceptable-http-response-violations": "3.5",
+      "account-key": "3.2",
+      "acme": "3.2",
+      "acme-vars": "3.2",
+      "acme.scheduler": "3.2",
+      "alias": "3.0",
+      "all": "3.5",
+      "all-delete": "3.5",
+      "all-reject": "3.5",
+      "allow-0rtt": "2.6",
+      "alpn": "2.6",
+      "anonkey": "2.7",
+      "backing-file": "2.6",
+      "be-unpublished": "3.4",
+      "bits": "3.2",
+      "ca-file": "2.6",
+      "ca-verify-file": "2.6",
+      "challenge": "3.2",
+      "challenge-ready": "3.4",
+      "ciphers": "2.6",
+      "ciphersuites": "2.6",
+      "client-sigalgs": "2.8",
+      "close-spread-time": "2.5",
+      "cluster-secret": "2.6",
+      "compression algo-req": "2.8",
+      "compression algo-res": "2.8",
+      "compression direction": "2.8",
+      "compression minsize-req": "3.2",
+      "compression minsize-res": "3.2",
+      "contact": "3.2",
+      "cpu-affinity": "3.4",
+      "cpu-policy": "3.2",
+      "cpu-set": "3.2",
+      "crl-file": "2.6",
+      "crt": "3.0",
+      "crt-store": "3.2",
+      "curves": "2.6",
+      "debug.counters": "3.2",
+      "decompression algo-req": "3.5",
+      "decompression algo-res": "3.5",
+      "decompression mode-req": "3.5",
+      "decompression mode-res": "3.5",
+      "delete-all-trailer-fields": "3.5",
+      "delete-underscore-in-header-name": "3.5",
+      "delete-underscore-in-trailer-name": "3.5",
+      "delete-unregistered-header-fields": "3.5",
+      "delete-unregistered-trailer-fields": "3.5",
+      "directory": "3.2",
+      "dns-accept-family": "3.2",
+      "dns-delay": "3.4",
+      "dns-timeout": "3.4",
+      "domains": "3.2",
+      "eab-key-id": "3.4",
+      "eab-mac-alg": "3.4",
+      "eab-mac-key": "3.4",
+      "early-hints": "3.5",
+      "ecdhe": "2.6",
+      "error-log-format": "2.5",
+      "expose-deprecated-directives": "3.0",
+      "fd-hard-limit": "2.6",
+      "filter bwlim-in": "2.7",
+      "filter bwlim-out": "2.7",
+      "filter comp-req": "3.4",
+      "filter comp-res": "3.4",
+      "filter decomp-req": "3.5",
+      "filter decomp-res": "3.5",
+      "filter-api": "3.5",
+      "filter-config": "3.5",
+      "filter-disable": "3.5",
+      "filter-enable": "3.5",
+      "filter-sequence": "3.5",
+      "force-be-switch": "3.4",
+      "force-cfg-parser-pause": "3.1",
+      "generate-dummy": "3.4",
+      "guid": "3.0",
+      "h1-accept-payload-with-any-method": "2.5",
+      "h1-do-not-close-on-insecure-transfer-encoding": "3.0",
+      "hash-preserve-affinity": "3.2",
+      "healthcheck": "3.4",
+      "http-check set-var-fmt": "2.5",
+      "http-check set-vars-from-map": "3.4",
+      "http-err-codes": "3.0",
+      "http-fail-codes": "3.0",
+      "http-hardening": "3.5",
+      "httpclient.resolvers.disabled": "2.8",
+      "httpclient.resolvers.id": "2.6",
+      "httpclient.resolvers.prefer": "2.6",
+      "httpclient.retries": "2.7",
+      "httpclient.ssl.ca-file": "2.6",
+      "httpclient.ssl.verify": "2.6",
+      "httpclient.timeout.connect": "2.7",
+      "ips": "3.4",
+      "issuer": "3.0",
+      "jwt": "3.3",
+      "jwt.allow_none_alg": "3.4",
+      "jwt.decrypt_alg_list": "3.4",
+      "jwt.decrypt_enc_list": "3.4",
+      "key": "3.0",
+      "key-base": "3.0",
+      "keytype": "3.2",
+      "ktls": "3.3",
+      "limited-quic": "2.8",
+      "load": "3.0",
+      "log to": "3.5",
+      "log-profile": "3.1",
+      "log-steps": "3.1",
+      "loggers": "3.5",
+      "map": "3.2",
+      "master-worker no-exit-on-failure": "3.3",
+      "max-threads-per-group": "3.4",
+      "no option accept-unsafe-violations-in-http-request": "3.1",
+      "no option accept-unsafe-violations-in-http-response": "3.1",
+      "no option forwarded": "2.8",
+      "no option http-drop-request-trailers": "3.2",
+      "no option http-drop-response-trailers": "3.2",
+      "no-alpn": "2.8",
+      "no-ca-names": "2.6",
+      "noktls": "3.3",
+      "npn": "2.6",
+      "ocsp": "3.0",
+      "ocsp-update": "2.8",
+      "ocsp-update.disable": "3.0",
+      "ocsp-update.httpproxy": "3.0",
+      "ocsp-update.maxdelay": "3.0",
+      "ocsp-update.mindelay": "3.0",
+      "ocsp-update.mode": "3.0",
+      "on": "3.1",
+      "on-unreliable-rules": "3.5",
+      "option accept-unsafe-violations-in-http-request": "3.1",
+      "option accept-unsafe-violations-in-http-response": "3.1",
+      "option assume-rfc6587-ntf": "3.2",
+      "option dont-parse-log": "3.2",
+      "option forwarded": "2.8",
+      "option host": "3.2",
+      "option http-drop-request-trailers": "3.2",
+      "option http-drop-response-trailers": "3.2",
+      "option httpslog": "2.5",
+      "option use-small-buffers": "3.4",
+      "prealloc-fd": "2.8",
+      "profile": "3.4",
+      "provider-name": "3.2",
+      "quic-initial": "3.1",
+      "quick-exit": "2.7",
+      "reject-advanced-methods": "3.5",
+      "reject-content-length-leading-zero": "3.5",
+      "reject-content-length-with-te": "3.5",
+      "reject-ctl-in-header-trailer": "3.5",
+      "reject-duplicate-content-length": "3.5",
+      "reject-duplicate-host-header": "3.5",
+      "reject-forbidden-payload": "3.5",
+      "reject-header-trailer-folding": "3.5",
+      "reject-lowercase-method": "3.5",
+      "reject-out-of-range-status": "3.5",
+      "reject-underscore-in-header-name": "3.5",
+      "reject-underscore-in-trailer-name": "3.5",
+      "reject-unexpected-request-payload": "3.5",
+      "reject-unexpected-request-upgrade": "3.5",
+      "reuse-key": "3.2",
+      "sctl": "3.0",
+      "set-var-fmt": "2.5",
+      "setcap": "2.8",
+      "shards": "2.7",
+      "shm-stats-file": "3.3",
+      "shm-stats-file-max-objects": "3.3",
+      "sigalgs": "2.8",
+      "ssl-default-bind-client-sigalgs": "2.8",
+      "ssl-default-bind-sigalgs": "2.8",
+      "ssl-default-server-client-sigalgs": "2.9",
+      "ssl-default-server-curves": "2.9",
+      "ssl-default-server-sigalgs": "2.9",
+      "ssl-f-use": "3.2",
+      "ssl-max-ver": "2.6",
+      "ssl-min-ver": "2.6",
+      "ssl-passphrase-cmd": "3.3",
+      "ssl-propquery": "2.6",
+      "ssl-provider": "2.6",
+      "ssl-provider-path": "2.6",
+      "ssl-security-level": "3.0",
+      "ssl-workaround-bogus-keylogfile": "3.5",
+      "stats calculate-max-counters": "3.4",
+      "stats show-version": "3.4",
+      "stats-file": "3.0",
+      "stress-level": "3.2",
+      "tcp-check set-var-fmt": "2.5",
+      "tcp-check set-vars-from-map": "3.4",
+      "thread-group": "2.5",
+      "thread-groups": "2.5",
+      "thread-hard-limit": "3.0",
+      "timeout client-hs": "2.9",
+      "trace": "2.7",
+      "traces": "3.1",
+      "tune.applet.zero-copy-forwarding": "3.0",
+      "tune.bufsize.large": "3.4",
+      "tune.bufsize.small": "3.1",
+      "tune.cli.max-payload-size": "3.4",
+      "tune.comp.res.ring": "3.5",
+      "tune.debug-file-directory": "3.5",
+      "tune.defaults.purge": "3.4",
+      "tune.disable-elf-symbols": "3.5",
+      "tune.disable-fast-forward": "2.8",
+      "tune.disable-zero-copy-forwarding": "2.9",
+      "tune.epoll.mask-events": "3.0",
+      "tune.events.max-events-at-once": "2.9",
+      "tune.fd.tables": "3.5",
+      "tune.glitches.kill.cpu-usage": "3.2",
+      "tune.h1.be.glitches-threshold": "3.4",
+      "tune.h1.fe.glitches-threshold": "3.4",
+      "tune.h1.zero-copy-fwd-recv": "2.9",
+      "tune.h1.zero-copy-fwd-send": "2.9",
+      "tune.h2.be.glitches-threshold": "2.8",
+      "tune.h2.be.initial-window-size": "2.8",
+      "tune.h2.be.max-concurrent-streams": "2.8",
+      "tune.h2.be.max-frames-at-once": "3.2",
+      "tune.h2.be.rxbuf": "3.1",
+      "tune.h2.fe.enabled": "3.2",
+      "tune.h2.fe.glitches-threshold": "2.8",
+      "tune.h2.fe.initial-window-size": "2.8",
+      "tune.h2.fe.max-concurrent-streams": "2.8",
+      "tune.h2.fe.max-frames-at-once": "3.2",
+      "tune.h2.fe.max-rst-at-once": "3.2",
+      "tune.h2.fe.max-total-streams": "2.8",
+      "tune.h2.fe.rxbuf": "3.1",
+      "tune.h2.log-errors": "3.2",
+      "tune.h2.zero-copy-fwd-send": "2.9",
+      "tune.listener.default-shards": "2.8",
+      "tune.lua.bool-sample-conversion": "3.1",
+      "tune.lua.burst-timeout": "2.8",
+      "tune.lua.log.loggers": "2.8",
+      "tune.lua.log.stderr": "2.8",
+      "tune.lua.openlibs": "3.4",
+      "tune.max-checks-per-thread": "2.9",
+      "tune.max-rules-at-once": "3.2",
+      "tune.memory.hot-size": "2.8",
+      "tune.notsent-lowat.client": "3.2",
+      "tune.notsent-lowat.server": "3.2",
+      "tune.peers.max-updates-at-once": "2.6",
+      "tune.pt.zero-copy-forwarding": "2.9",
+      "tune.quic.be.cc.cubic-min-losses": "3.3",
+      "tune.quic.be.cc.hystart": "3.3",
+      "tune.quic.be.cc.initial-rtt": "3.6-dev",
+      "tune.quic.be.cc.max-frame-loss": "3.3",
+      "tune.quic.be.cc.max-win-size": "3.3",
+      "tune.quic.be.cc.reorder-ratio": "3.3",
+      "tune.quic.be.max-idle-timeout": "3.3",
+      "tune.quic.be.sec.glitches-threshold": "3.3",
+      "tune.quic.be.stream.data-ratio": "3.3",
+      "tune.quic.be.stream.max-concurrent": "3.3",
+      "tune.quic.be.stream.rxbuf": "3.3",
+      "tune.quic.be.tx.pacing": "3.3",
+      "tune.quic.be.tx.udp-gso": "3.3",
+      "tune.quic.fe.cc.cubic-min-losses": "3.3",
+      "tune.quic.fe.cc.hystart": "3.3",
+      "tune.quic.fe.cc.initial-rtt": "3.6-dev",
+      "tune.quic.fe.cc.max-frame-loss": "3.3",
+      "tune.quic.fe.cc.max-win-size": "3.3",
+      "tune.quic.fe.cc.reorder-ratio": "3.3",
+      "tune.quic.fe.max-idle-timeout": "3.3",
+      "tune.quic.fe.sec.glitches-threshold": "3.3",
+      "tune.quic.fe.sec.retry-threshold": "3.3",
+      "tune.quic.fe.sock-per-conn": "3.3",
+      "tune.quic.fe.stream.data-ratio": "3.3",
+      "tune.quic.fe.stream.max-concurrent": "3.3",
+      "tune.quic.fe.stream.max-total": "3.4",
+      "tune.quic.fe.stream.rxbuf": "3.3",
+      "tune.quic.fe.tx.pacing": "3.3",
+      "tune.quic.fe.tx.udp-gso": "3.3",
+      "tune.quic.interop": "3.5",
+      "tune.quic.listen": "3.3",
+      "tune.quic.mem.tx-max": "3.3",
+      "tune.quic.sec.stateless-reset-rate": "3.5",
+      "tune.quic.zero-copy-fwd-send": "2.9",
+      "tune.rcvbuf.backend": "2.9",
+      "tune.rcvbuf.frontend": "2.9",
+      "tune.renice.runtime": "3.1",
+      "tune.renice.startup": "3.1",
+      "tune.ring.queues": "3.0",
+      "tune.sched.remote-work-budget": "3.5",
+      "tune.sndbuf.backend": "2.9",
+      "tune.sndbuf.frontend": "2.9",
+      "tune.ssl.capture-buffer-size": "2.5",
+      "tune.ssl.hard-maxrecord": "2.5",
+      "tune.ssl.keyupdate-rate-limit": "3.3",
+      "tune.ssl.ktls-unsafe": "3.3",
+      "tune.ssl.ocsp-update.maxdelay": "2.8",
+      "tune.ssl.ocsp-update.mindelay": "2.8",
+      "tune.stick-counters": "2.8",
+      "tune.streams-elasticity": "3.4",
+      "tune.takeover-other-tg-connections": "3.2",
+      "tune.vars.from-map.max": "3.5",
+      "type": "3.4",
+      "verify": "2.6",
+      "warn-blocked-traffic-after": "2.9",
+      "worker-id": "3.5"
+    },
+    "options": {
+      "accept-unsafe-violations-in-http-request": "3.1",
+      "accept-unsafe-violations-in-http-response": "3.1",
+      "assume-rfc6587-ntf": "3.2",
+      "dont-parse-log": "3.2",
+      "forwarded": "2.8",
+      "host": "3.2",
+      "http-drop-request-trailers": "3.2",
+      "http-drop-response-trailers": "3.2",
+      "httpslog": "2.5",
+      "use-small-buffers": "3.4"
+    },
+    "quic_initial_actions": {
+      "accept": "2.9",
+      "dgram-drop": "3.1",
+      "do-log": "3.1",
+      "reject": "2.9",
+      "send-retry": "3.1"
+    },
+    "sample_converters": {
+      "add_item": "2.6",
+      "aes_cbc_dec": "3.4",
+      "aes_cbc_enc": "3.4",
+      "aes_gcm_enc": "3.0",
+      "base2": "3.2",
+      "be2dec": "2.5",
+      "be2hex": "2.5",
+      "be_sort": "3.5",
+      "curve2name": "3.5",
+      "date": "3.1",
+      "eth.data": "3.4",
+      "eth.dst": "3.4",
+      "eth.hdr": "3.4",
+      "eth.proto": "3.4",
+      "eth.src": "3.4",
+      "eth.vlan": "3.4",
+      "fe_exists": "3.4",
+      "has_ctl": "3.2",
+      "hdng_rej_name": "3.5",
+      "host_only": "2.6",
+      "ip.data": "3.4",
+      "ip.df": "3.4",
+      "ip.dst": "3.4",
+      "ip.fp": "3.4",
+      "ip.hdr": "3.4",
+      "ip.proto": "3.4",
+      "ip.src": "3.4",
+      "ip.tos": "3.4",
+      "ip.ttl": "3.4",
+      "ip.ver": "3.4",
+      "jwt_decrypt_cert": "3.4",
+      "jwt_decrypt_jwk": "3.4",
+      "jwt_decrypt_secret": "3.4",
+      "jwt_header_query": "2.5",
+      "jwt_payload_query": "2.5",
+      "jwt_verify": "2.5",
+      "jwt_verify_cert": "3.3",
+      "jwt_verify_secret": "3.5",
+      "le2dec": "3.2",
+      "map_beg_key": "3.0",
+      "map_dir_key": "3.0",
+      "map_dom_key": "3.0",
+      "map_end_key": "3.0",
+      "map_int_key": "3.0",
+      "map_ip_key": "3.0",
+      "map_reg_key": "3.0",
+      "map_str_key": "3.0",
+      "map_sub_key": "3.0",
+      "ms_ltime": "2.9",
+      "ms_utime": "2.9",
+      "ocsp_check_err_str": "3.5",
+      "param": "2.8",
+      "port_only": "2.6",
+      "reverse": "3.4",
+      "reverse_dom": "3.4",
+      "rfc7239_field": "2.8",
+      "rfc7239_is_valid": "2.8",
+      "rfc7239_n2nn": "2.8",
+      "rfc7239_n2np": "2.8",
+      "rfc7239_nn": "3.1",
+      "rfc7239_np": "3.1",
+      "srv_is_up": "3.2",
+      "table_clr_gpc": "3.2",
+      "table_clr_gpc0": "3.2",
+      "table_clr_gpc1": "3.2",
+      "table_expire": "2.6",
+      "table_glitch_cnt": "3.0",
+      "table_glitch_rate": "3.0",
+      "table_gpc": "2.5",
+      "table_gpc_rate": "2.5",
+      "table_gpt": "2.5",
+      "table_idle": "2.6",
+      "table_inc_gpc": "3.2",
+      "table_inc_gpc0": "3.2",
+      "table_inc_gpc1": "3.2",
+      "tcp.dst": "3.4",
+      "tcp.flags": "3.4",
+      "tcp.options.mss": "3.4",
+      "tcp.options.sack": "3.4",
+      "tcp.options.tsopt": "3.4",
+      "tcp.options.tsval": "3.4",
+      "tcp.options.wscale": "3.4",
+      "tcp.options.wsopt": "3.4",
+      "tcp.options_list": "3.4",
+      "tcp.seq": "3.4",
+      "tcp.src": "3.4",
+      "tcp.win": "3.4",
+      "tr": "3.5",
+      "us_ltime": "2.9",
+      "us_utime": "2.9",
+      "when": "3.0",
+      "x509_v_err_str": "2.7"
+    },
+    "sample_fetches": {
+      "accept_date": "2.9",
+      "acl": "2.9",
+      "act_conn": "2.9",
+      "bc.timer.connect": "2.9",
+      "bc_be_queue": "3.0",
+      "bc_err": "2.5",
+      "bc_err_name": "2.9",
+      "bc_err_str": "2.5",
+      "bc_glitches": "2.8",
+      "bc_nb_streams": "3.0",
+      "bc_reused": "3.2",
+      "bc_rtt": "2.8",
+      "bc_rttvar": "2.8",
+      "bc_settings_streams_limit": "3.0",
+      "bc_srv_queue": "3.0",
+      "be_connect_timeout": "3.4",
+      "be_max_retries": "3.5",
+      "be_queue_timeout": "3.4",
+      "be_tarpit_timeout": "3.4",
+      "bs.aborted": "3.0",
+      "bs.debug_str": "3.0",
+      "bs.hdng.fixed": "3.5",
+      "bs.hdng.found": "3.5",
+      "bs.id": "2.9",
+      "bs.rst_code": "3.0",
+      "bytes_in": "2.9",
+      "bytes_out": "2.9",
+      "cpu_usage_grp": "3.4",
+      "cpu_usage_proc": "3.4",
+      "cpu_usage_thr": "3.4",
+      "cur_client_timeout": "2.9",
+      "cur_connect_timeout": "3.4",
+      "cur_max_retries": "3.5",
+      "cur_queue_timeout": "3.4",
+      "cur_tarpit_timeout": "3.4",
+      "dump_all_vars": "3.4",
+      "fc.timer.handshake": "2.9",
+      "fc.timer.total": "2.9",
+      "fc_dst": "2.5",
+      "fc_dst_is_local": "2.5",
+      "fc_dst_port": "2.5",
+      "fc_err": "2.5",
+      "fc_err_name": "2.9",
+      "fc_err_str": "2.5",
+      "fc_glitches": "2.8",
+      "fc_nb_streams": "3.0",
+      "fc_pp_tlv": "2.9",
+      "fc_saved_syn": "3.4",
+      "fc_settings_streams_limit": "3.0",
+      "fc_src": "2.5",
+      "fc_src_is_local": "2.5",
+      "fc_src_port": "2.5",
+      "fe_tarpit_timeout": "3.4",
+      "fs.aborted": "3.0",
+      "fs.debug_str": "3.0",
+      "fs.hdng.fixed": "3.5",
+      "fs.hdng.found": "3.5",
+      "fs.id": "2.9",
+      "fs.rst_code": "3.0",
+      "h2_enabled": "3.2",
+      "http_auth_bearer": "2.5",
+      "last_entity": "3.1",
+      "last_rule_file": "2.6",
+      "last_rule_line": "2.6",
+      "master_id": "3.5",
+      "pid": "2.9",
+      "quic_enabled": "2.7",
+      "req.bytes_in": "3.3",
+      "req.bytes_out": "3.3",
+      "req.cook_names": "2.9",
+      "req.ssl_cipherlist": "3.2",
+      "req.ssl_keyshare_groups": "3.2",
+      "req.ssl_sigalgs": "3.2",
+      "req.ssl_supported_groups": "3.2",
+      "req.timer.hdr": "2.9",
+      "req.timer.idle": "2.9",
+      "req.timer.queue": "2.9",
+      "req.timer.tq": "2.9",
+      "request_date": "2.9",
+      "res.bytes_in": "3.3",
+      "res.bytes_out": "3.3",
+      "res.cook_names": "2.9",
+      "res.timer.data": "2.9",
+      "res.timer.hdr": "2.9",
+      "sc0_glitch_cnt": "3.0",
+      "sc0_glitch_rate": "3.0",
+      "sc0_key": "3.2",
+      "sc1_clr_gpc": "2.5",
+      "sc1_glitch_cnt": "3.0",
+      "sc1_glitch_rate": "3.0",
+      "sc1_key": "3.2",
+      "sc2_glitch_cnt": "3.0",
+      "sc2_glitch_rate": "3.0",
+      "sc2_key": "3.2",
+      "sc_clr_gpc": "2.5",
+      "sc_get_gpc": "2.5",
+      "sc_get_gpt": "2.5",
+      "sc_glitch_cnt": "3.0",
+      "sc_glitch_rate": "3.0",
+      "sc_gpc_rate": "2.5",
+      "sc_inc_gpc": "2.5",
+      "sc_key": "3.2",
+      "server_status": "2.9",
+      "spoe.engine-id": "3.1",
+      "src_clr_gpc": "2.5",
+      "src_get_gpc": "2.5",
+      "src_get_gpt": "2.5",
+      "src_glitch_cnt": "3.0",
+      "src_glitch_rate": "3.0",
+      "src_gpc_rate": "2.5",
+      "src_inc_gpc": "2.5",
+      "ssl_bc_client_early_traffic_secret": "3.0",
+      "ssl_bc_client_handshake_traffic_secret": "3.0",
+      "ssl_bc_client_traffic_secret_0": "3.0",
+      "ssl_bc_curve": "2.9",
+      "ssl_bc_early_exporter_secret": "3.0",
+      "ssl_bc_err": "2.5",
+      "ssl_bc_err_str": "2.5",
+      "ssl_bc_exporter_secret": "3.0",
+      "ssl_bc_server_handshake_traffic_secret": "3.0",
+      "ssl_bc_server_traffic_secret_0": "3.0",
+      "ssl_bc_sni": "3.0",
+      "ssl_c_policies": "3.5",
+      "ssl_c_r_dn": "2.8",
+      "ssl_c_san": "3.1",
+      "ssl_fc_crtname": "3.4",
+      "ssl_fc_curve": "2.9",
+      "ssl_fc_early_rcvd": "3.2",
+      "ssl_fc_ecformats_bin": "2.5",
+      "ssl_fc_eclist_bin": "2.5",
+      "ssl_fc_err": "2.5",
+      "ssl_fc_err_str": "2.5",
+      "ssl_fc_extlist_bin": "2.5",
+      "ssl_fc_protocol_hello_id": "2.5",
+      "ssl_fc_sigalgs_bin": "3.1",
+      "ssl_fc_supported_versions_bin": "3.1",
+      "term_events": "3.2",
+      "tgroup": "3.4",
+      "txn.conn_retries": "2.9",
+      "txn.id32": "2.9",
+      "txn.redispatched": "3.0",
+      "txn.sess_term_state": "2.9",
+      "txn.status": "2.9",
+      "txn.timer.total": "2.9",
+      "txn.timer.user": "2.9",
+      "uptime": "3.0",
+      "waiting_entity": "3.1",
+      "worker_id": "3.5"
+    },
+    "sections": {
+      "acme": "3.2",
+      "crt-list": "2.6",
+      "crt-store": "3.0",
+      "healthcheck": "3.4",
+      "http-hardening": "3.5",
+      "log-profile": "3.1",
+      "traces": "3.1"
+    },
+    "server_options": {
+      "cc": "3.3",
+      "check-pool-conn-name": "3.2",
+      "check-reuse-pool": "3.2",
+      "check-sni-auto": "3.3",
+      "client-sigalgs": "2.9",
+      "curves": "2.9",
+      "from": "3.5",
+      "guid": "3.0",
+      "hash-key": "3.0",
+      "healthcheck": "3.4",
+      "http-hardening": "3.5",
+      "idle-ping": "3.2",
+      "init-state": "3.1",
+      "ktls": "3.3",
+      "log-bufsize": "2.9",
+      "no-check-reuse-pool": "3.2",
+      "no-check-sni-auto": "3.3",
+      "no-pha": "3.5",
+      "no-renegotiate": "3.3",
+      "no-sni-auto": "3.3",
+      "pha": "3.5",
+      "pool-conn-name": "3.0",
+      "quic-cc-algo": "3.3",
+      "renegotiate": "3.3",
+      "set-proxy-v2-tlv-fmt": "2.9",
+      "shard": "2.7",
+      "sigalgs": "2.9",
+      "sni-auto": "3.3",
+      "strict-maxconn": "3.2",
+      "tcp-md5sig": "3.3"
+    },
+    "tcp_request_actions": {
+      "attach-srv": "2.9",
+      "capture": "2.5",
+      "do-log": "3.1",
+      "do-ocsp-request": "3.5",
+      "do-ocsp-request status-var": "3.5",
+      "expect-netscaler-cip": "2.5",
+      "expect-netscaler-cip layer4": "2.9",
+      "expect-proxy layer4": "2.9",
+      "sc-add-gpc": "2.8",
+      "sc-inc-gpc": "2.5",
+      "sc-set-gpt": "2.5",
+      "set-bandwidth-limit": "2.7",
+      "set-bc-mark": "3.0",
+      "set-bc-tos": "3.0",
+      "set-fc-mark": "3.0",
+      "set-fc-tos": "3.0",
+      "set-log-level": "2.5",
+      "set-mark": "2.5",
+      "set-nice": "2.5",
+      "set-retries": "3.1",
+      "set-tos": "2.5",
+      "set-var-fmt": "2.5",
+      "set-vars-from-map": "3.5",
+      "switch-mode http": "2.9",
+      "track-sc0": "2.5",
+      "track-sc1": "2.5",
+      "track-sc2": "2.5"
+    },
+    "tcp_response_actions": {
+      "close": "2.5",
+      "do-log": "3.1",
+      "sc-add-gpc": "2.8",
+      "sc-inc-gpc": "2.5",
+      "sc-set-gpt": "2.5",
+      "set-bandwidth-limit": "2.7",
+      "set-fc-mark": "3.0",
+      "set-fc-tos": "3.0",
+      "set-log-level": "2.5",
+      "set-mark": "2.5",
+      "set-nice": "2.5",
+      "set-tos": "2.5",
+      "set-var-fmt": "2.5",
+      "set-vars-from-map": "3.5"
+    }
+  },
+  "removed": {
+    "appsession": {
+      "removed_since": "1.6"
+    },
+    "bind-process": {
+      "removed_since": "2.7"
+    },
+    "block": {
+      "message": "Use 'http-request deny' which uses the exact same syntax.",
+      "removed_since": "2.1"
+    },
+    "cliexp": {
+      "message": "Use 'http-request replace-path', 'http-request replace-uri' or 'http-request replace-header' instead.",
+      "removed_since": "2.1"
+    },
+    "grace": {
+      "removed_since": "2.5"
+    },
+    "redisp": {
+      "message": "Use 'option redispatch'.",
+      "removed_since": "2.1"
+    },
+    "redispatch": {
+      "message": "Use 'option redispatch'.",
+      "removed_since": "2.1"
+    },
+    "reqadd": {
+      "message": "Use 'http-request add-header' instead.",
+      "removed_since": "2.1"
+    },
+    "reqallow": {
+      "message": "Use 'http-request allow' instead.",
+      "removed_since": "2.1"
+    },
+    "reqdel": {
+      "message": "Use 'http-request del-header' instead.",
+      "removed_since": "2.1"
+    },
+    "reqdeny": {
+      "message": "Use 'http-request deny' instead.",
+      "removed_since": "2.1"
+    },
+    "reqiallow": {
+      "message": "Use 'http-request allow' instead.",
+      "removed_since": "2.1"
+    },
+    "reqidel": {
+      "message": "Use 'http-request del-header' instead.",
+      "removed_since": "2.1"
+    },
+    "reqideny": {
+      "message": "Use 'http-request deny' instead.",
+      "removed_since": "2.1"
+    },
+    "reqipass": {
+      "removed_since": "2.1"
+    },
+    "reqirep": {
+      "message": "Use 'http-request replace-header' instead.",
+      "removed_since": "2.1"
+    },
+    "reqitarpit": {
+      "message": "Use 'http-request tarpit' instead.",
+      "removed_since": "2.1"
+    },
+    "reqpass": {
+      "removed_since": "2.1"
+    },
+    "reqrep": {
+      "message": "Use 'http-request replace-path', 'http-request replace-uri' or 'http-request replace-header' instead.",
+      "removed_since": "2.1"
+    },
+    "reqtarpit": {
+      "message": "Use 'http-request tarpit' instead.",
+      "removed_since": "2.1"
+    },
+    "rspadd": {
+      "message": "Use 'http-response add-header' instead.",
+      "removed_since": "2.1"
+    },
+    "rspdel": {
+      "message": "Use 'http-response del-header' instead.",
+      "removed_since": "2.1"
+    },
+    "rspdeny": {
+      "message": "Use 'http-response deny' instead.",
+      "removed_since": "2.1"
+    },
+    "rspidel": {
+      "message": "Use 'http-response del-header' instead.",
+      "removed_since": "2.1"
+    },
+    "rspideny": {
+      "message": "Use 'http-response deny' instead.",
+      "removed_since": "2.1"
+    },
+    "rspirep": {
+      "message": "Use 'http-response replace-header' instead.",
+      "removed_since": "2.1"
+    },
+    "rsprep": {
+      "message": "Use 'http-response replace-header' instead.",
+      "removed_since": "2.1"
+    },
+    "srvexp": {
+      "message": "Use 'http-response replace-header' instead.",
+      "removed_since": "2.1"
+    },
+    "transparent": {
+      "message": "The modern way to do the same is to create a server with address 0.0.0.0.",
+      "removed_since": "3.5"
+    }
+  }
+}

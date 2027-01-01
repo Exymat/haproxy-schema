@@ -31,6 +31,7 @@ from .schema import (
     Section,
     StatementRule,
 )
+from .lifecycle import build_lifecycle
 from .action_arguments import build_action_arguments
 from .source_metadata_extractors import extract_integer_bounds
 from .signature_model import attach_argument_models
@@ -582,6 +583,7 @@ def merge_schema(
         schema,
         checkpoint_labels=dkall.sample_checkpoint_labels,
         action_arguments=build_action_arguments(doc.action_reference, action_groups),
+        lifecycle=build_lifecycle(schema, doc),
     )
     apply_built_schema_metadata(schema, metadata_build)
 

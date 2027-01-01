@@ -86,6 +86,38 @@ Directive and action slots use `value_kind` to distinguish values such as
 durations, sizes, header names, sample expressions and log formats. Numeric
 `minimum` and `maximum` bounds are inclusive and can differ by release.
 
+### Keyword lifecycle and profile comparisons in 1.3.0
+
+`validation_rules.lifecycle` is an optional map keyed by syntax group and
+name. For example, look up `keywords["bind-process"]` separately from
+`bind_options["process"]`. The current profile supplies `deprecated` and
+`required_flags`. Confirmed release dates use `introduced_since`,
+`deprecated_since`, `removed_since`, `experimental_since` and `stable_since`.
+Respect `sections` when present. Only apply a replacement automatically when
+`replacement.preserve_arguments` is true. Messages can include migration
+advice that requires manual review.
+
+`first_seen` records the earliest continuous observation in our Community
+profiles. It cannot establish an introduction or removal date.
+`enterprise_only` compares the matching Community and Enterprise editions
+of one release. An Enterprise backport can precede a Community introduction.
+
+Compare generated profiles from the two sibling extension checkouts with
+
+```sh
+uv run haproxy-schema diff --from 3.2 --to 3.4
+uv run haproxy-schema diff --from 3.4 --to 3.4r1 --json --out edition.json
+```
+
+Use `--root` to specify the parent of both checkouts. An `absent` result
+means the target profile lacks the entry. Only explicit removal metadata
+establishes that HAProxy removed it.
+
+After updating the pinned sources, build all profiles, run
+`uv run python -m haproxy_schema.lifecycle_catalog`, review the catalog
+changes and rebuild the profiles. CI checks the committed catalog with
+`--check`. Building a single profile uses the committed copy.
+
 ### Compact extension artifacts in 1.2.1
 
 `build`, `build-hapee` and `emit-grammar` accept `--compact`. Without it,
@@ -195,6 +227,7 @@ CI uses [actions/setup-python](https://github.com/actions/setup-python) with `.p
 | `build`                 | Merge `configuration.txt` + dkall dump into schema JSON; optionally emit language data, grammar, and coverage report          |
 | `build-hapee`           | Parse official HAPEE HTML docs and write full schema/language artifacts (`haproxy-X.Yr1.schema.json`) for LTS 2.6r1–3.4r1     |
 | `emit-grammar`          | Regenerate a fully generated TextMate grammar from an existing schema JSON                                                    |
+| `diff`                  | Compare syntax, arguments and lifecycle across two generated release or edition profiles                                       |
 | `check-grammar`         | Verify an emitted grammar covers all schema directives (prefix conflicts, missing cache keywords, stale hyphen forms)         |
 | `audit-docs`            | Report bind/server/proxy options missing hover documentation                                                                  |
 | `doc-parse-audit`       | Audit `configuration.txt` extraction quality for docs, signatures, hover payloads, and action references                      |
