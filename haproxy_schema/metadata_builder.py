@@ -10,7 +10,9 @@ from .metadata_contract import ActionArguments, FetchReference, Lifecycle
 from .schema_metadata import apply_schema_metadata, iter_curated_entries, load_curated_metadata
 from .source_metadata_extractors import (
     extract_address_policies,
+    extract_check_dependencies,
     extract_cookie_modes,
+    extract_option_constraints,
     extract_http_send_name_header_rule,
     extract_log_address_skip,
     extract_mysql_check_rule,
@@ -521,6 +523,21 @@ def _extract_runtime_metadata(version: str, haproxy_root: Path | None) -> tuple[
     log_address_skip, log_address_skip_provenance = extract_log_address_skip(haproxy_root)
     validation_rules["log_address_skip"] = log_address_skip
     provenance["validation_rules.log_address_skip"] = log_address_skip_provenance
+
+    dependencies = extract_check_dependencies(haproxy_root)
+    if dependencies:
+        validation_rules["check_dependencies"] = dependencies
+        provenance["validation_rules.check_dependencies"] = {
+            "origin": "derived",
+            "source": "src/cfgparse-listen.c options, src/tcpcheck.c unused rules and proxy warnings",
+        }
+
+    constraints = extract_option_constraints(haproxy_root)
+    if constraints:
+        validation_rules["option_constraints"] = constraints
+        provenance["validation_rules.option_constraints"] = {
+            "origin": "derived", "source": "src/cfgparse-listen.c cookie checks and src/server.c server finalization",
+        }
 
     cookie_modes, cookie_provenance = extract_cookie_modes(haproxy_root)
     validation_rules["special_argument_rules"]["cookie"] = {"modes": cookie_modes}

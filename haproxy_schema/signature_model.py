@@ -495,6 +495,11 @@ def _is_port_decoration(part: str, previous_part: str) -> bool:
 
 
 def parse_signature_model(signature: str, keyword: str) -> ArgumentModel | None:
+    # The optional qualifier and the server name occupy one configuration word.
+    if keyword == "track" and signature.strip() in {
+        "track [<backend>/]<server>", "track [<proxy>/]<server>", "track <backend>/<server>",
+    }:
+        return ArgumentModel(min_args=1, max_args=1, slots=[ArgSlot(value_kind="symbol-reference")])
     parts = _signature_argument_parts(signature, keyword)
     if not parts:
         return ArgumentModel(min_args=0, max_args=0, slots=[])

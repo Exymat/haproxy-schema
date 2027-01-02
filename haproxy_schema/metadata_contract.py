@@ -95,7 +95,31 @@ class Lifecycle(TypedDict, total=False):
     replacement: Replacement
 
 
+class OptionConstraint(TypedDict):
+    kind: Literal["requires_all", "requires_any", "conflicts_with", "mutually_exclusive"]
+    options: list[str]
+    severity: Literal["error", "warning"]
+    message: str
+
+
+class OptionConstraints(TypedDict):
+    inherits_from: NotRequired[str]
+    rules: list[OptionConstraint]
+    value_options: NotRequired[list[str]]
+    resets: NotRequired[dict[str, str]]
+    inactive_values: NotRequired[dict[str, str]]
+
+
+class CheckDependencies(TypedDict):
+    selectors: list[str]
+    requires: dict[str, str]
+    excluded: list[str]
+    clear_pending: Literal["all", "matching"]
+
+
 class SchemaValidationRules(TypedDict, total=False):
+    check_dependencies: CheckDependencies
+    option_constraints: dict[str, OptionConstraints]
     lifecycle: dict[str, dict[str, Lifecycle]]
     action_arguments: dict[str, "ActionArguments"]
     address_directives: dict[str, str]

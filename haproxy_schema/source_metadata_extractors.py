@@ -4,6 +4,8 @@ from pathlib import Path
 import re
 from typing import Any
 
+from .metadata_contract import CheckDependencies, OptionConstraint, OptionConstraints
+
 
 ADDRESS_POLICY_SITES: dict[str, tuple[str, tuple[str, ...]]] = {
     "bind": ("src/cfgparse.c", "int str2listener("),
@@ -155,6 +157,89 @@ def _function_body(text: str, name: str) -> str:
             if depth == 0:
                 return text[brace + 1 : idx]
     return ""
+
+
+def extract_check_dependencies(haproxy_root: Path) -> CheckDependencies | None:
+    """Identify health-check selectors and how they clear pending rule warnings."""
+    src = haproxy_root / "src"
+    if not (src / "tcpcheck.c").is_file() or not (src / "cfgparse-listen.c").is_file():
+        return None
+    parser = _read(src / "cfgparse-listen.c")
+    checks = _read(src / "tcpcheck.c")
+    warnings = "\n".join(_read(p) for p in (src / "proxy.c", src / "cfgparse.c") if p.is_file())
+    # These selectors are handled after the no/default modifier rejection.
+    parser = _block_after(parser, "negation/default is not supported for option")
+    selectors = re.findall(
+        r'strcmp\(args\[1\], "([\w-]+)"\) == 0\)\s*(?:\{\s*err_code \|=|ret =) proxy_parse_\w+_opt\(',
+        parser,
+    )
+    requires = dict(re.findall(
+        r"uses (http-check|tcp-check) rules without 'option ([\w-]+)'", warnings,
+    ))
+    if len(requires) != 2 or not set(requires.values()) <= set(selectors):
+        return None
+    if "TCPCHK_FL_UNUSED_HTTP_RS" in checks and "TCPCHK_FL_UNUSED_TCP_RS" in checks:
+        clear = "matching"
+    elif "TCPCHK_RULES_PROTO_CHK|TCPCHK_RULES_UNUSED_RS" in checks:
+        clear = "all"
+    else:
+        return None
+    return {
+        "selectors": sorted(set(selectors)),
+        "requires": requires,
+        # These flags bypass the rule-list path in the http-check parser.
+        "excluded": ["http-check disable-on-404", "http-check send-state"],
+        "clear_pending": clear,
+    }
+
+
+def extract_option_constraints(haproxy_root: Path) -> dict[str, OptionConstraints]:
+    """Recognize parser checks in the release tree, including backports."""
+    proxy = _read(haproxy_root / "src" / "cfgparse-listen.c")
+    server = _read(haproxy_root / "src" / "server.c")
+    cookie_rules: list[OptionConstraint] = []
+    server_rules: list[OptionConstraint] = []
+    checks = re.sub(r"\s+", "", proxy)
+    if "ck_opts&(PR_CK_RW|PR_CK_IND)" in checks:
+        cookie_rules.append({
+            "kind": "conflicts_with", "options": ["rewrite", "indirect"],
+            "severity": "error", "message": "Cookie modes 'rewrite' and 'indirect' are incompatible.",
+        })
+    if "ck_opts&(PR_CK_RW|PR_CK_INS|PR_CK_PFX)" in checks:
+        cookie_rules.append({
+            "kind": "mutually_exclusive", "options": ["rewrite", "insert", "prefix"],
+            "severity": "error", "message": "Use at most one of 'rewrite', 'insert' and 'prefix'.",
+        })
+    if "ck_opts&(PR_CK_PSV|PR_CK_INS|PR_CK_IND))==PR_CK_PSV" in checks:
+        cookie_rules.append({
+            "kind": "requires_any", "options": ["preserve", "insert", "indirect"],
+            "severity": "error", "message": "Cookie modifier 'preserve' requires 'insert' or 'indirect'.",
+        })
+    result: dict[str, OptionConstraints] = {}
+    if cookie_rules:
+        result["cookie"] = {
+            "rules": cookie_rules, "value_options": ["attr", "domain", "maxidle", "maxlife"],
+        }
+    checks = re.sub(r"\s+", "", server)
+    if "srv->do_check&&srv->trackit" in checks:
+        server_rules.append({
+            "kind": "conflicts_with", "options": ["check", "track"], "severity": "error",
+            "message": "A server cannot enable health checks with 'check' and track another server.",
+        })
+    if "srv->init_state!=SRV_INIT_STATE_NONE&&srv->trackit" in checks:
+        server_rules.append({
+            "kind": "conflicts_with", "options": ["init-state", "track"], "severity": "error",
+            "message": "With 'track', omit 'init-state' or set it to 'none'.",
+        })
+    if server_rules:
+        # _srv_parse_finalize runs on concrete servers, never default-server.
+        policy: OptionConstraints = {
+            "rules": server_rules, "resets": {"no-check": "check"}, "inherits_from": "default-server",
+        }
+        if any("init-state" in rule["options"] for rule in server_rules):
+            policy["inactive_values"] = {"init-state": "none"}
+        result["server"] = result["server-template"] = policy
+    return result
 
 
 def extract_cookie_modes(haproxy_root: Path) -> tuple[list[str], dict[str, Any]]:

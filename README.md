@@ -87,6 +87,37 @@ Directive and action slots use `value_kind` to distinguish values such as
 durations, sizes, header names, sample expressions and log formats. Numeric
 `minimum` and `maximum` bounds are inclusive and can differ by release.
 
+### Same-line option constraints
+
+The optional `validation_rules.option_constraints` map contains rules for
+`cookie`, `server` and `server-template`. Each rule has a `kind`, ordered
+`options`, `severity` and `message`. For `requires_any`, `requires_all` and
+`conflicts_with`, the first option requires at least one, requires all or
+excludes each of the remaining options, respectively. A `mutually_exclusive`
+group allows at most one distinct member.
+
+Read options in order, skipping their arguments. For `cookie`, each modifier
+in `value_options` consumes one value. Apply `resets` such as `no-check`
+disabling `check`, and clear an option when its value matches `inactive_values`.
+Evaluate the resulting set once per statement. For example, `preserve` requires
+`insert` or `indirect` in either order. From 3.2, `track` conflicts with
+`init-state` except for `none`. When `inherits_from` is
+present, seed server options from the applicable `default-server` declarations
+before applying options on the server itself. Later declarations affect only
+subsequent servers. Skip these checks when a profile omits the map.
+
+### Health-check dependencies
+
+`validation_rules.check_dependencies` describes the protocol selected by
+`option` in `defaults`, `listen` and `backend` sections. The active selector
+is inherited. The pending warnings are local to the concrete proxy. Replay
+declarations in order. A rule in `requires` with a different active selector
+sets a pending warning for its protocol. Ignore the flags in `excluded`.
+Selecting the matching protocol clears the warning. With `clear_pending` set
+to `all`, a protocol switch also clears the other pending warning. From 3.4
+the flags are separate (`matching`). An unresolved defaults chain or uncertain
+conditional selection cannot establish a definite conflict.
+
 ### List arguments
 
 A slot with `comma_list: true` consumes one configuration word. An optional

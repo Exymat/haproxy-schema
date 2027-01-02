@@ -7,61 +7,61 @@
       "bind": {
         "anchor": "int str2listener(",
         "origin": "extracted",
-        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.6-dev\\src\\cfgparse.c",
+        "source": "..\\haproxy_git\\haproxy-3.6-dev\\src\\cfgparse.c",
         "symbol": "str2sa_range"
       },
       "log": {
         "anchor": "parse the target address",
         "origin": "extracted",
-        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.6-dev\\src\\log.c",
+        "source": "..\\haproxy_git\\haproxy-3.6-dev\\src\\log.c",
         "symbol": "str2sa_range"
       },
       "server": {
         "anchor": "several ways to check the port component",
         "origin": "extracted",
-        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.6-dev\\src\\server.c",
+        "source": "..\\haproxy_git\\haproxy-3.6-dev\\src\\server.c",
         "symbol": "str2sa_range"
       },
       "serverSocks4": {
         "anchor": "Parse the \"socks4\" server keyword",
         "origin": "extracted",
-        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.6-dev\\src\\server.c",
+        "source": "..\\haproxy_git\\haproxy-3.6-dev\\src\\server.c",
         "symbol": "str2sa_range"
       },
       "serverSource": {
         "anchor": "Parse the \"source\" server keyword",
         "origin": "extracted",
-        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.6-dev\\src\\server.c",
+        "source": "..\\haproxy_git\\haproxy-3.6-dev\\src\\server.c",
         "symbol": "str2sa_range"
       },
       "serverUsesrc": {
         "anchor": "strcmp(args[*cur_arg + 1], \"clientip\")",
         "origin": "extracted",
-        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.6-dev\\src\\server.c",
+        "source": "..\\haproxy_git\\haproxy-3.6-dev\\src\\server.c",
         "symbol": "str2sa_range"
       },
       "source": {
         "anchor": "\"source\", \"usesrc\", \"interface\"",
         "origin": "extracted",
-        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.6-dev\\src\\cfgparse-listen.c",
+        "source": "..\\haproxy_git\\haproxy-3.6-dev\\src\\cfgparse-listen.c",
         "symbol": "str2sa_range"
       },
       "tcpCheckAddr": {
         "anchor": "strcmp(args[cur_arg], \"addr\") == 0",
         "origin": "extracted",
-        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.6-dev\\src\\tcpcheck.c",
+        "source": "..\\haproxy_git\\haproxy-3.6-dev\\src\\tcpcheck.c",
         "symbol": "str2sa_range"
       }
     },
     "sample_casts": {
       "origin": "extracted",
       "rule": "non-NULL matrix cells are legal casts; c_none is a no-op legal cast",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.6-dev\\src\\sample.c",
+      "source": "..\\haproxy_git\\haproxy-3.6-dev\\src\\sample.c",
       "symbol": "sample_casts"
     },
     "sample_types": {
       "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.6-dev\\src\\sample.c",
+      "source": "..\\haproxy_git\\haproxy-3.6-dev\\src\\sample.c",
       "symbol": "smp_to_type"
     },
     "semantic_groups": {
@@ -98,13 +98,13 @@
       "http_auth": {
         "argument_type": "USR",
         "origin": "extracted",
-        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.6-dev\\src\\http_fetch.c",
+        "source": "..\\haproxy_git\\haproxy-3.6-dev\\src\\http_fetch.c",
         "symbol": "http_auth"
       },
       "http_auth_group": {
         "argument_type": "USR",
         "origin": "extracted",
-        "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.6-dev\\src\\http_fetch.c",
+        "source": "..\\haproxy_git\\haproxy-3.6-dev\\src\\http_fetch.c",
         "symbol": "http_auth_group"
       }
     },
@@ -138,11 +138,15 @@
         "rule": "balance sibling keywords with dedicated argument models"
       }
     },
+    "validation_rules.check_dependencies": {
+      "origin": "derived",
+      "source": "src/cfgparse-listen.c options, src/tcpcheck.c unused rules and proxy warnings"
+    },
     "validation_rules.log_address_skip": {
       "origin": "extracted",
       "parser": "parse_logger",
       "rule": "string literals compared against args[1] are log target aliases",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.6-dev\\src\\log.c"
+      "source": "..\\haproxy_git\\haproxy-3.6-dev\\src\\log.c"
     },
     "validation_rules.logformat_stop_tokens": {
       "accepted": false,
@@ -150,20 +154,24 @@
       "origin": "curated",
       "reason": "These tokens terminate editor log-format regions; they are derived from directive signatures but kept as a curated hint until slot-level derivation is complete."
     },
+    "validation_rules.option_constraints": {
+      "origin": "derived",
+      "source": "src/cfgparse-listen.c cookie checks and src/server.c server finalization"
+    },
     "validation_rules.special_argument_rules.cookie": {
       "origin": "extracted",
       "parser": "cookie",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.6-dev\\src\\cfgparse-listen.c"
+      "source": "..\\haproxy_git\\haproxy-3.6-dev\\src\\cfgparse-listen.c"
     },
     "validation_rules.special_argument_rules.http-send-name-header": {
       "origin": "extracted",
       "parser": "http-send-name-header",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.6-dev\\src\\cfgparse-listen.c"
+      "source": "..\\haproxy_git\\haproxy-3.6-dev\\src\\cfgparse-listen.c"
     },
     "validation_rules.special_argument_rules.option mysql-check": {
       "origin": "extracted",
       "parser": "proxy_parse_mysql_check_opt",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-3.6-dev\\src\\tcpcheck.c"
+      "source": "..\\haproxy_git\\haproxy-3.6-dev\\src\\tcpcheck.c"
     }
   },
   "version": "3.6-dev"

@@ -32421,21 +32421,15 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": 2,
+      "argument_model_max_args": 1,
       "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 2,
+      "argument_model_slot_count": 1,
       "argument_model_slots": [
         {
           "enum": [],
-          "optional": true,
-          "value_kind": "symbol-reference",
-          "variadic": false
-        },
-        {
-          "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "symbol-reference",
           "variadic": false
         }
       ],

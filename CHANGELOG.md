@@ -2,6 +2,16 @@
 
 All notable changes to **haproxy-schema**.
 
+## 1.4.1
+
+- Added `validation_rules.check_dependencies` for HTTP and TCP check activation. It records protocol selectors, excluded flags and how each release clears pending warnings.
+- Server and server-template rules now identify `default-server` as the source of inherited options.
+
+## 1.4.0
+
+- Added optional `validation_rules.option_constraints` metadata for `cookie`, `server` and `server-template`. It describes same-line requirements, conflicts, mutually exclusive groups and overrides derived from the release's parser.
+- Corrected `track` to take one server reference, including a qualified `backend/server` target. Consumers can now recognize options that follow the target.
+
 ## 1.3.2
 
 - Added `validate_corpus` to check upstream `tests/conf` and `examples` against the generated extension schemas. CI runs the check for all 13 Community releases.

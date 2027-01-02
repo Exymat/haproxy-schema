@@ -138,6 +138,10 @@
         "rule": "balance sibling keywords with dedicated argument models"
       }
     },
+    "validation_rules.check_dependencies": {
+      "origin": "derived",
+      "source": "src/cfgparse-listen.c options, src/tcpcheck.c unused rules and proxy warnings"
+    },
     "validation_rules.log_address_skip": {
       "origin": "extracted",
       "parser": "parse_logger",
@@ -149,6 +153,10 @@
       "category": "derived_hint",
       "origin": "curated",
       "reason": "These tokens terminate editor log-format regions; they are derived from directive signatures but kept as a curated hint until slot-level derivation is complete."
+    },
+    "validation_rules.option_constraints": {
+      "origin": "derived",
+      "source": "src/cfgparse-listen.c cookie checks and src/server.c server finalization"
     },
     "validation_rules.special_argument_rules.cookie": {
       "origin": "extracted",
