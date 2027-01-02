@@ -2,6 +2,12 @@
 
 All notable changes to **haproxy-schema**.
 
+## 1.4.2
+
+- Added `check_dependencies.forbidden_modifiers` for check selectors that reject `no` and `default`.
+- Added `option_constraints.effective_rules` for checks that require inherited settings. Both `server` and `server-template` now describe the port requirement for `agent-check` and the `no-agent-check` reset.
+- Regenerated source provenance for all 13 Community releases.
+
 ## 1.4.1
 
 - Added `validation_rules.check_dependencies` for HTTP and TCP check activation. It records protocol selectors, excluded flags and how each release clears pending warnings.

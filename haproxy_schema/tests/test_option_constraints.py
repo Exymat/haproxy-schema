@@ -5,10 +5,18 @@ from pathlib import Path
 import pytest
 
 from haproxy_schema.schema import HaproxySchema
-from haproxy_schema.source_metadata_extractors import extract_check_dependencies, extract_option_constraints
+from haproxy_schema.source_metadata_extractors import (
+    extract_check_dependencies,
+    extract_option_constraints,
+)
 from haproxy_schema.versions import version_tuple
 
-from ._paths import HAPEE_VERSIONS, SUPPORTED_VERSIONS, built_schema, haproxy_configuration_txt
+from ._paths import (
+    HAPEE_VERSIONS,
+    SUPPORTED_VERSIONS,
+    built_schema,
+    haproxy_configuration_txt,
+)
 
 
 @pytest.mark.parametrize("release", SUPPORTED_VERSIONS + HAPEE_VERSIONS)
@@ -40,10 +48,18 @@ def test_option_constraints(release: str) -> None:
     checks = extract_check_dependencies(root)
     assert checks and schema.validation_rules["check_dependencies"] == checks
     assert checks["requires"] == {"http-check": "httpchk", "tcp-check": "tcp-check"}
-    assert {"httpchk", "tcp-check", "redis-check", "smtpchk"} <= set(checks["selectors"])
-    assert checks["clear_pending"] == ("matching" if version_tuple(base) >= (3, 4) else "all")
+    assert {"httpchk", "tcp-check", "redis-check", "smtpchk"} <= set(
+        checks["selectors"]
+    )
+    assert checks["clear_pending"] == (
+        "matching" if version_tuple(base) >= (3, 4) else "all"
+    )
     assert checks["excluded"] == ["http-check disable-on-404", "http-check send-state"]
-    assert server["resets"] == {"no-check": "check"}
+    assert checks["forbidden_modifiers"] == ["no", "default"]
+    assert server["resets"] == {"no-check": "check", "no-agent-check": "agent-check"}
+    assert [(r["kind"], r["options"]) for r in server["effective_rules"]] == [
+        ("requires_any", ["agent-check", "agent-port", "port"]),
+    ]
     expected = [["check", "track"]]
     if version_tuple(base) >= (3, 2):
         expected.append(["init-state", "track"])
@@ -51,7 +67,7 @@ def test_option_constraints(release: str) -> None:
     else:
         assert "inactive_values" not in server
     assert [r["options"] for r in server["rules"]] == expected
-    for rule in server["rules"]:
+    for rule in server["rules"] + server["effective_rules"]:
         assert set(rule["options"]) <= set(schema.keyword_groups["server_options"])
 
 

@@ -1,9 +1,23 @@
 """Authoritative metadata shapes shared with the editor's generated TypeScript contract."""
+
 from typing import Literal, NotRequired, TypedDict
 
 ARTIFACT_FORMAT = 3
-SCHEMA_VARIANT_FIELDS = ("sections", "signatures", "contexts", "argument_model", "arguments")
-LANGUAGE_VARIANT_FIELDS = ("sections", "signatures", "description", "docsUrl", "arguments", "examples")
+SCHEMA_VARIANT_FIELDS = (
+    "sections",
+    "signatures",
+    "contexts",
+    "argument_model",
+    "arguments",
+)
+LANGUAGE_VARIANT_FIELDS = (
+    "sections",
+    "signatures",
+    "description",
+    "docsUrl",
+    "arguments",
+    "examples",
+)
 
 
 class FetchReference(TypedDict):
@@ -96,7 +110,9 @@ class Lifecycle(TypedDict, total=False):
 
 
 class OptionConstraint(TypedDict):
-    kind: Literal["requires_all", "requires_any", "conflicts_with", "mutually_exclusive"]
+    kind: Literal[
+        "requires_all", "requires_any", "conflicts_with", "mutually_exclusive"
+    ]
     options: list[str]
     severity: Literal["error", "warning"]
     message: str
@@ -105,6 +121,7 @@ class OptionConstraint(TypedDict):
 class OptionConstraints(TypedDict):
     inherits_from: NotRequired[str]
     rules: list[OptionConstraint]
+    effective_rules: NotRequired[list[OptionConstraint]]
     value_options: NotRequired[list[str]]
     resets: NotRequired[dict[str, str]]
     inactive_values: NotRequired[dict[str, str]]
@@ -112,6 +129,7 @@ class OptionConstraints(TypedDict):
 
 class CheckDependencies(TypedDict):
     selectors: list[str]
+    forbidden_modifiers: NotRequired[list[str]]
     requires: dict[str, str]
     excluded: list[str]
     clear_pending: Literal["all", "matching"]
@@ -121,7 +139,7 @@ class SchemaValidationRules(TypedDict, total=False):
     check_dependencies: CheckDependencies
     option_constraints: dict[str, OptionConstraints]
     lifecycle: dict[str, dict[str, Lifecycle]]
-    action_arguments: dict[str, "ActionArguments"]
+    action_arguments: dict[str, ActionArguments]
     address_directives: dict[str, str]
     argument_model_skip_keywords: list[str]
     converter_min_args: dict[str, int]
@@ -139,9 +157,24 @@ class SchemaValidationRules(TypedDict, total=False):
 
 
 ArgumentValueKind = Literal[
-    "generic", "enum", "name", "address", "path",
-    "duration", "size", "integer", "percentage", "port", "port-range", "network",
-    "sample-expression", "log-format", "regex", "header-name", "variable-name", "symbol-reference",
+    "generic",
+    "enum",
+    "name",
+    "address",
+    "path",
+    "duration",
+    "size",
+    "integer",
+    "percentage",
+    "port",
+    "port-range",
+    "network",
+    "sample-expression",
+    "log-format",
+    "regex",
+    "header-name",
+    "variable-name",
+    "symbol-reference",
 ]
 
 ArgumentSlot = TypedDict(

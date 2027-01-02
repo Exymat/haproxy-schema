@@ -172,9 +172,15 @@ class HaproxySchema:
             "named_defaults_keywords": [],
         }
     )
+    # Runtime-only build report; omitted from serialized schema artifacts.
+    _metadata_provenance_report: dict[str, Any] | None = field(
+        default=None, init=False, repr=False, compare=False
+    )
 
     def to_json_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        data = asdict(self)
+        data.pop("_metadata_provenance_report", None)
+        return data
 
     def to_json(self, *, indent: int = 2) -> str:
         return json.dumps(self.to_json_dict(), indent=indent, sort_keys=True)

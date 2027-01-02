@@ -5,23 +5,26 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .schema import HaproxySchema, SampleFunction
 from .metadata_contract import ActionArguments, FetchReference, Lifecycle
-from .schema_metadata import apply_schema_metadata, iter_curated_entries, load_curated_metadata
+from .schema import HaproxySchema, SampleFunction
+from .schema_metadata import (
+    apply_schema_metadata,
+    iter_curated_entries,
+    load_curated_metadata,
+)
 from .source_metadata_extractors import (
     extract_address_policies,
     extract_check_dependencies,
     extract_cookie_modes,
-    extract_option_constraints,
     extract_http_send_name_header_rule,
     extract_log_address_skip,
     extract_mysql_check_rule,
+    extract_option_constraints,
     extract_sample_casts,
     extract_sample_checkpoints,
     extract_sample_fetch_references,
     extract_sample_types,
 )
-
 
 REQUIRED_METADATA_FIELDS = (
     "address_policies",
@@ -40,7 +43,9 @@ class MetadataBuild:
     curated_runtime: dict[str, Any] = field(default_factory=dict)
 
     def report(self, version: str) -> dict[str, Any]:
-        missing = [field for field in REQUIRED_METADATA_FIELDS if not self.metadata.get(field)]
+        missing = [
+            field for field in REQUIRED_METADATA_FIELDS if not self.metadata.get(field)
+        ]
         return {
             "version": version,
             "ok": not missing,
@@ -77,7 +82,7 @@ def _put_path(target: dict[str, Any], path: str, value: Any) -> None:
     for part in parts[:-1]:
         next_value = cursor.setdefault(part, {})
         if not isinstance(next_value, dict):
-            raise ValueError(f"cannot apply curated metadata path {path!r}")
+            raise TypeError(f"cannot apply curated metadata path {path!r}")
         cursor = next_value
     cursor[parts[-1]] = copy.deepcopy(value)
 
@@ -95,7 +100,13 @@ def _mode_values(schema: HaproxySchema) -> list[str]:
     if values:
         return sorted(values)
     signatures = " ".join(kw.signatures)
-    return sorted(set(value for value in ("tcp", "http", "log", "spop", "haterm") if value in signatures))
+    return sorted(
+        {
+            value
+            for value in ("tcp", "http", "log", "spop", "haterm")
+            if value in signatures
+        }
+    )
 
 
 def _sample_references(samples: dict[str, SampleFunction]) -> dict[str, FetchReference]:
@@ -107,7 +118,11 @@ def _sample_references(samples: dict[str, SampleFunction]) -> dict[str, FetchRef
             if arg in ("backend", "frontend"):
                 rule = {"reference_kind": "proxy-section", "proxy_capability": arg}
             elif arg == "server":
-                rule = {"reference_kind": "server", "scope": "section", "qualification": "backend/server"}
+                rule = {
+                    "reference_kind": "server",
+                    "scope": "section",
+                    "qualification": "backend/server",
+                }
             elif arg in ("table", "<table>"):
                 rule = {"reference_kind": "stick-table", "qualification": "peers/table"}
             elif arg == "user list":
@@ -174,7 +189,9 @@ def _derive_symbols(schema: HaproxySchema) -> tuple[dict[str, Any], dict[str, An
     section_definition_kinds = {
         section: kind for section, kind in section_kind_order if section in sections
     }
-    proxy_sections = [section for section in ("frontend", "backend", "listen") if section in sections]
+    proxy_sections = [
+        section for section in ("frontend", "backend", "listen") if section in sections
+    ]
     entry_point_sections = [
         section
         for section in ("frontend", "listen")
@@ -183,20 +200,29 @@ def _derive_symbols(schema: HaproxySchema) -> tuple[dict[str, Any], dict[str, An
     definition_kinds = {
         rule.definition_kind
         for rule in schema.statement_rules
-        if rule.definition_kind and rule.definition_kind not in {"proxy-section", "defaults-profile"}
+        if rule.definition_kind
+        and rule.definition_kind not in {"proxy-section", "defaults-profile"}
     }
     modes = _mode_values(schema)
     fetches = _sample_references(schema.sample_fetches)
     if "acl" in schema.sample_fetches:
-        fetches["acl"] = {"reference_kind": "acl", "argument_index": 0, "scope": "section"}
+        fetches["acl"] = {
+            "reference_kind": "acl",
+            "argument_index": 0,
+            "scope": "section",
+        }
     symbols = {
         "sample_fetch_references": fetches,
         "sample_converter_references": _sample_references(schema.sample_converters),
         "proxy_sections": proxy_sections,
         "entry_point_sections": entry_point_sections,
-        "named_sections": [section for section in named_section_order if section in sections],
+        "named_sections": [
+            section for section in named_section_order if section in sections
+        ],
         "bind_detect_keywords": sorted(
-            keyword for keyword in ("bind", "bind-process") if keyword == "bind-process" or keyword in schema.keywords
+            keyword
+            for keyword in ("bind", "bind-process")
+            if keyword == "bind-process" or keyword in schema.keywords
         ),
         "runtime_modes": modes,
         "runtime_mode_context_values": modes.copy(),
@@ -284,7 +310,10 @@ def _derive_symbols(schema: HaproxySchema) -> tuple[dict[str, Any], dict[str, An
     }
     if "http-hardening" in sections:
         _add_http_hardening_symbols(symbols)
-    return symbols, {"origin": "derived", "rule": "sections, statement_rules, and mode docs"}
+    return symbols, {
+        "origin": "derived",
+        "rule": "sections, statement_rules, and mode docs",
+    }
 
 
 def _add_http_hardening_symbols(symbols: dict[str, Any]) -> None:
@@ -301,8 +330,12 @@ def _add_http_hardening_symbols(symbols: dict[str, Any]) -> None:
     symbols["symbol_kind_labels"][kind] = "http-hardening section"
 
 
-def _derive_semantic_groups(schema: HaproxySchema) -> tuple[dict[str, Any], dict[str, Any]]:
-    action_groups = sorted(name for name in schema.keyword_groups if name.endswith("_actions"))
+def _derive_semantic_groups(
+    schema: HaproxySchema,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    action_groups = sorted(
+        name for name in schema.keyword_groups if name.endswith("_actions")
+    )
     completion_map: dict[str, str] = {}
     for group in action_groups:
         kind = group.removesuffix("_actions").replace("_", "-")
@@ -326,9 +359,14 @@ def _derive_semantic_groups(schema: HaproxySchema) -> tuple[dict[str, Any], dict
             "expression-converter": "sample_converters",
         },
         "acl_criterion_groups": [
-            group for group in ("acl_criteria", "sample_fetches") if group in schema.keyword_groups
+            group
+            for group in ("acl_criteria", "sample_fetches")
+            if group in schema.keyword_groups
         ],
-        "log_format_groups": {"flags": "logformat_flags", "aliases": "logformat_aliases"},
+        "log_format_groups": {
+            "flags": "logformat_flags",
+            "aliases": "logformat_aliases",
+        },
         "common_language_groups": {
             group: group
             for group in ("options", "services", "filters")
@@ -352,7 +390,10 @@ def _derive_semantic_groups(schema: HaproxySchema) -> tuple[dict[str, Any], dict
             "allow_prefixes": [],
         },
     }
-    return groups, {"origin": "derived", "rule": "keyword_groups and line_option_semantics"}
+    return groups, {
+        "origin": "derived",
+        "rule": "keyword_groups and line_option_semantics",
+    }
 
 
 def _derive_balance_variant_algorithms(schema: HaproxySchema) -> dict[str, str]:
@@ -378,8 +419,10 @@ def _derive_balance_variant_algorithms(schema: HaproxySchema) -> dict[str, str]:
     return variant_algorithms
 
 
-def _derive_validation_rules(schema: HaproxySchema) -> tuple[dict[str, Any], dict[str, Any]]:
-    rule_keywords = {rule.keyword for rule in schema.statement_rules}
+def _derive_validation_rules(
+    schema: HaproxySchema,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    {rule.keyword for rule in schema.statement_rules}
     skip_candidates = (
         "bind",
         "server",
@@ -420,17 +463,17 @@ def _derive_validation_rules(schema: HaproxySchema) -> tuple[dict[str, Any], dic
         # Keep the existing VS Code lookup maps in sync with the per-function
         # bounds. Consumers default to zero when a function is absent.
         "fetch_min_args": {
-            name: sample.min_args for name, sample in schema.sample_fetches.items() if sample.min_args
+            name: sample.min_args
+            for name, sample in schema.sample_fetches.items()
+            if sample.min_args
         },
         "converter_min_args": {
-            name: sample.min_args for name, sample in schema.sample_converters.items() if sample.min_args
+            name: sample.min_args
+            for name, sample in schema.sample_converters.items()
+            if sample.min_args
         },
-        "argument_model_skip_keywords": sorted(
-            skip_candidates
-        ),
-        "nested_diagnostic_keywords": sorted(
-            nested_candidates
-        ),
+        "argument_model_skip_keywords": sorted(skip_candidates),
+        "nested_diagnostic_keywords": sorted(nested_candidates),
         "statement_rule_keywords": statement_rule_keywords,
         "server_address_option_policies": {
             "source": "serverSource",
@@ -484,12 +527,20 @@ def _derive_validation_rules(schema: HaproxySchema) -> tuple[dict[str, Any], dic
     provenance: dict[str, Any] = {
         "origin": "derived",
         "rule": "statement_rules and address policy names",
-        "validation_rules.fetch_min_args": {"origin": "derived", "rule": "sample_fetches.min_args"},
-        "validation_rules.converter_min_args": {"origin": "derived", "rule": "sample_converters.min_args"},
+        "validation_rules.fetch_min_args": {
+            "origin": "derived",
+            "rule": "sample_fetches.min_args",
+        },
+        "validation_rules.converter_min_args": {
+            "origin": "derived",
+            "rule": "sample_converters.min_args",
+        },
     }
     balance_variants = _derive_balance_variant_algorithms(schema)
     if balance_variants:
-        rules["special_argument_rules"]["balance"] = {"variant_algorithms": balance_variants}
+        rules["special_argument_rules"]["balance"] = {
+            "variant_algorithms": balance_variants
+        }
         provenance["validation_rules.special_argument_rules.balance"] = {
             "origin": "derived",
             "rule": "balance sibling keywords with dedicated argument models",
@@ -497,7 +548,9 @@ def _derive_validation_rules(schema: HaproxySchema) -> tuple[dict[str, Any], dic
     return rules, provenance
 
 
-def _extract_runtime_metadata(version: str, haproxy_root: Path | None) -> tuple[dict[str, Any], dict[str, Any]]:
+def _extract_runtime_metadata(
+    version: str, haproxy_root: Path | None
+) -> tuple[dict[str, Any], dict[str, Any]]:
     if haproxy_root is None or not haproxy_root.is_dir():
         return {}, {"missing_haproxy_root": str(haproxy_root) if haproxy_root else ""}
     validation_rules: dict[str, Any] = {"special_argument_rules": {}}
@@ -512,7 +565,9 @@ def _extract_runtime_metadata(version: str, haproxy_root: Path | None) -> tuple[
     metadata["sample_casts"] = sample_casts
     provenance["sample_casts"] = sample_casts_provenance
 
-    sample_fetch_references, sample_fetch_references_provenance = extract_sample_fetch_references(haproxy_root)
+    sample_fetch_references, sample_fetch_references_provenance = (
+        extract_sample_fetch_references(haproxy_root)
+    )
     metadata["symbols"] = {"sample_fetch_references": sample_fetch_references}
     provenance["symbols.sample_fetch_references"] = sample_fetch_references_provenance
 
@@ -520,7 +575,9 @@ def _extract_runtime_metadata(version: str, haproxy_root: Path | None) -> tuple[
     metadata["address_policies"] = address_policies
     provenance["address_policies"] = address_provenance
 
-    log_address_skip, log_address_skip_provenance = extract_log_address_skip(haproxy_root)
+    log_address_skip, log_address_skip_provenance = extract_log_address_skip(
+        haproxy_root
+    )
     validation_rules["log_address_skip"] = log_address_skip
     provenance["validation_rules.log_address_skip"] = log_address_skip_provenance
 
@@ -536,7 +593,8 @@ def _extract_runtime_metadata(version: str, haproxy_root: Path | None) -> tuple[
     if constraints:
         validation_rules["option_constraints"] = constraints
         provenance["validation_rules.option_constraints"] = {
-            "origin": "derived", "source": "src/cfgparse-listen.c cookie checks and src/server.c server finalization",
+            "origin": "derived",
+            "source": "src/cfgparse-listen.c cookie checks, src/server.c server finalization and src/check.c port fallback",
         }
 
     cookie_modes, cookie_provenance = extract_cookie_modes(haproxy_root)
@@ -545,11 +603,17 @@ def _extract_runtime_metadata(version: str, haproxy_root: Path | None) -> tuple[
 
     mysql_rule, mysql_provenance = extract_mysql_check_rule(haproxy_root)
     validation_rules["special_argument_rules"]["option mysql-check"] = mysql_rule
-    provenance["validation_rules.special_argument_rules.option mysql-check"] = mysql_provenance
+    provenance["validation_rules.special_argument_rules.option mysql-check"] = (
+        mysql_provenance
+    )
 
-    header_rule, header_provenance = extract_http_send_name_header_rule(haproxy_root, version)
+    header_rule, header_provenance = extract_http_send_name_header_rule(
+        haproxy_root, version
+    )
     validation_rules["special_argument_rules"]["http-send-name-header"] = header_rule
-    provenance["validation_rules.special_argument_rules.http-send-name-header"] = header_provenance
+    provenance["validation_rules.special_argument_rules.http-send-name-header"] = (
+        header_provenance
+    )
 
     return metadata, provenance
 
@@ -570,10 +634,13 @@ def build_schema_metadata(
         if checkpoints:
             for name, fetch in schema.sample_fetches.items():
                 if fetch.contexts and len(fetch.contexts) != len(checkpoints):
-                    raise ValueError(f"{name}: sample context width differs from checkpoint legend")
+                    raise ValueError(
+                        f"{name}: sample context width differs from checkpoint legend"
+                    )
             semantic_groups["sample_checkpoints"] = checkpoints
             extracted_provenance["semantic_groups.sample_checkpoints"] = {
-                "origin": "extracted", "source": "sample-t.h, sample.c and -dKall legend",
+                "origin": "extracted",
+                "source": "sample-t.h, sample.c and -dKall legend",
             }
     validation_rules, validation_provenance = _derive_validation_rules(schema)
     if lifecycle:
@@ -584,7 +651,10 @@ def build_schema_metadata(
         }
     if action_arguments:
         validation_rules["action_arguments"] = action_arguments
-        validation_provenance["action_arguments"] = {"origin": "derived", "source": "action signatures"}
+        validation_provenance["action_arguments"] = {
+            "origin": "derived",
+            "source": "action signatures",
+        }
     derived = {
         "symbols": symbols,
         "semantic_groups": semantic_groups,
@@ -598,7 +668,9 @@ def build_schema_metadata(
         "validation_rules": validation_provenance,
     }
     curated_runtime: dict[str, Any] = {}
-    for path, category, value, reason, accepted in iter_curated_entries(load_curated_metadata(version)):
+    for path, category, value, reason, accepted in iter_curated_entries(
+        load_curated_metadata(version)
+    ):
         _put_path(metadata, path, value)
         provenance[path] = {
             "origin": "curated" if category != "curated_runtime" else "curated_runtime",
@@ -608,7 +680,9 @@ def build_schema_metadata(
         }
         if category == "curated_runtime":
             curated_runtime[path] = {"reason": reason, "accepted": accepted}
-    return MetadataBuild(metadata=metadata, provenance=provenance, curated_runtime=curated_runtime)
+    return MetadataBuild(
+        metadata=metadata, provenance=provenance, curated_runtime=curated_runtime
+    )
 
 
 def apply_built_schema_metadata(schema: HaproxySchema, build: MetadataBuild) -> None:
@@ -617,4 +691,4 @@ def apply_built_schema_metadata(schema: HaproxySchema, build: MetadataBuild) -> 
         missing = ", ".join(report["missing_required_fields"])
         raise ValueError(f"schema metadata build is missing required fields: {missing}")
     apply_schema_metadata(schema, build.metadata)
-    setattr(schema, "_metadata_provenance_report", report)
+    schema._metadata_provenance_report = report
