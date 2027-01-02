@@ -17,3 +17,6 @@ haproxy_schema/bin/
 
 # Full HAPEE HTML manuals (fetched with build-hapee --fetch; not committed)
 haproxy_schema/fixtures/hapee/*.html
+
+# Staged GitHub Actions artifacts
+ci-artifacts/

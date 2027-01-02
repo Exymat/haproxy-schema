@@ -228,8 +228,8 @@ GitHub Actions workflow [`.github/workflows/test.yml`](.github/workflows/test.ym
 
 | Job                                         | What it does                                                                                                      |
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| **Build** (matrix: all 13 Community releases) | Clones the pinned HAProxy source, builds Community and Enterprise artifacts, and runs `check-grammar`            |
-| **Tests**                                   | Clones all 13 HAProxy trees, builds schemas, checks the corpus, lifecycle catalog, and artifact budgets, then runs pytest |
+| **Build** (matrix: all 13 Community releases) | Clones the pinned HAProxy source, builds Community and Enterprise artifacts, runs `check-grammar`, and uploads the version artifacts |
+| **Tests**                                   | Restores the matrix artifacts, checks the corpus, lifecycle catalog, and artifact budgets, then runs pytest with coverage and pytest-xdist |
 
 CI uses [actions/setup-python](https://github.com/actions/setup-python) with `.python-version`, [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv) (uv **0.13.6**, locked sync, cache enabled), and uploads `coverage.xml` to Codecov. Upstream HAProxy sources are fetched from `git.haproxy.org` at the release tags in [`haproxy-releases.json`](haproxy-releases.json), so snapshot tests use reproducible inputs instead of moving branch heads. Update these tags and review regenerated audit snapshots together when upgrading upstream documentation. The runner writes artifacts under `../haproxy_git/`, `../haproxy-vscode/schemas/`, `../haproxy-vscode/syntaxes/`, `../haproxy-extra-versions/schemas/`, and `../haproxy-extra-versions/syntaxes/`.
 

@@ -24,13 +24,13 @@ from .stick_table_docs import supplement_stick_table_docs
 
 _CHAPTER_H2_RE = re.compile(r"^chapter-(\d+(?:\.\d+)*)$")
 _CHAPTER_ID_RE = re.compile(r"^chapter-")
-_ARGUMENT_LABEL_RE = re.compile(r"^arguments?\s*:?\s*$", re.I)
-_EXAMPLE_LABEL_RE = re.compile(r"^examples?\s*:?\s*$", re.I)
-_SEE_ALSO_LABEL_RE = re.compile(r"^see also\s*:?\s*$", re.I)
-_MODULES_HEADING_RE = re.compile(r"^(\d+(?:\.\d+)*)\.\s+Modules\s*$", re.I)
+_ARGUMENT_LABEL_RE = re.compile(r"^arguments?\s*:?\s*$", re.IGNORECASE)
+_EXAMPLE_LABEL_RE = re.compile(r"^examples?\s*:?\s*$", re.IGNORECASE)
+_SEE_ALSO_LABEL_RE = re.compile(r"^see also\s*:?\s*$", re.IGNORECASE)
+_MODULES_HEADING_RE = re.compile(r"^(\d+(?:\.\d+)*)\.\s+Modules\s*$", re.IGNORECASE)
 _CONTEXTS_LEAK_RE = re.compile(
     r"\s*May be used in the following contexts\s*:.*",
-    re.I,
+    re.IGNORECASE,
 )
 
 
@@ -271,8 +271,10 @@ def _chapter_walk_start(heading: Tag) -> Tag | NavigableString | None:
     return None
 
 
-def html_to_configuration_lines(html: str) -> list[str]:
-    soup = _documentation_soup(html)
+def html_to_configuration_lines(
+    html: str, *, soup: BeautifulSoup | None = None
+) -> list[str]:
+    soup = soup if soup is not None else _documentation_soup(html)
     chapters = soup.select('h1[id^="chapter-"], h2[id^="chapter-"], h3[id^="chapter-"]')
     lines: list[str] = [
         "Configuration Manual",
@@ -372,7 +374,9 @@ _TRAILING_SAMPLE_TYPE_RE = re.compile(r"\s*:\s*[A-Za-z][A-Za-z0-9_./+ -]*$")
 
 def _normalize_sample_signature(signature: str) -> str:
     signature = re.sub(r"\s+", " ", unescape(signature)).strip()
-    signature = re.sub(r"\s*\(deprecated\)$", "", signature, flags=re.I).strip()
+    signature = re.sub(
+        r"\s*\(deprecated\)$", "", signature, flags=re.IGNORECASE
+    ).strip()
     signature = _TRAILING_SAMPLE_TYPE_RE.sub("", signature).strip()
     # Some published sample headers omit the colon before their result type.
     signature = re.sub(r"\s+(?:binary|boolean|integer|string)$", "", signature).strip()
@@ -400,9 +404,11 @@ def _is_sample_summary_table(table: Tag, *, converters: bool) -> bool:
     return len(headings) >= 2 and "output" in headings[-1]
 
 
-def parse_sample_reference_html(html: str) -> SampleReferenceDoc:
+def parse_sample_reference_html(
+    html: str, *, soup: BeautifulSoup | None = None
+) -> SampleReferenceDoc:
     """Extract converters (7.3.1) and sample fetches (7.3.2–7.3.7) from HAPEE HTML."""
-    soup = _documentation_soup(html)
+    soup = soup if soup is not None else _documentation_soup(html)
     out = SampleReferenceDoc()
     for heading in soup.select('h3[id^="chapter-7.3."]'):
         chapter_id, _title = _chapter_title(heading)
@@ -538,7 +544,8 @@ def parse_configuration_html(
     release: HapeeRelease,
     oss_reference_doc: Path | None = None,
 ) -> DocParseResult:
-    lines = html_to_configuration_lines(html)
+    soup = _documentation_soup(html)
+    lines = html_to_configuration_lines(html, soup=soup)
     extra_chapters = set(release.extra_global_chapters)
     detected_modules = modules_chapter_id(lines)
     if detected_modules:
@@ -549,7 +556,7 @@ def parse_configuration_html(
         global_doc_chapters=global_chapters,
         reference_doc_path=None,
     )
-    html_samples = parse_sample_reference_html(html)
+    html_samples = parse_sample_reference_html(html, soup=soup)
     enterprise.sample_reference.converters.update(html_samples.converters)
     enterprise.sample_reference.fetches.update(html_samples.fetches)
     if oss_reference_doc is not None and oss_reference_doc.is_file():

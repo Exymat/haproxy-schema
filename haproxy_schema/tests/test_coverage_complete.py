@@ -3,17 +3,20 @@
 from __future__ import annotations
 
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import MagicMock
 
 import pytest
 
-from haproxy_schema.action_parser import ActionDoc, lookup_action_doc, parse_actions, parse_actions_lines
+from haproxy_schema.action_parser import (
+    ActionDoc,
+    lookup_action_doc,
+    parse_actions_lines,
+)
 from haproxy_schema.argument_docs import extract_argument_docs
 from haproxy_schema.config_validator import validate_config
 from haproxy_schema.dconv_bridge import (
     KeywordDoc,
     KeywordVariantDoc,
-    collect_signature_lines,
     extract_description_after_header,
     is_signature_continuation_line,
     walk_keyword_docs,
@@ -28,14 +31,25 @@ from haproxy_schema.doc_parser import (
     _sections_for_variant,
     parse_configuration,
 )
-from haproxy_schema.grammar_build import _build_directives_multiword, _group_multword_keywords
+from haproxy_schema.grammar_build import (
+    _build_directives_multiword,
+    _group_multword_keywords,
+)
 from haproxy_schema.grammar_coverage import build_grammar_coverage_report
-from haproxy_schema.legacy_action_parser import _matrix_from_supported_blocks, _parse_legacy_action_reference
-from haproxy_schema.line_option_docs import extract_line_option_description, walk_line_option_docs
+from haproxy_schema.legacy_action_parser import (
+    _matrix_from_supported_blocks,
+    _parse_legacy_action_reference,
+)
+from haproxy_schema.line_option_docs import (
+    extract_line_option_description,
+    walk_line_option_docs,
+)
 from haproxy_schema.merge import merge_schema
 from haproxy_schema.options_metadata import option_takes_value
 from haproxy_schema.sample_doc_parser import (
     _find_body_section as sample_find_body_section,
+)
+from haproxy_schema.sample_doc_parser import (
     _merge_details,
     parse_sample_reference,
 )
@@ -49,7 +63,6 @@ from haproxy_schema.signature_model import (
     _signature_argument_parts,
     _value_kind_from_part,
     attach_argument_models,
-    build_argument_model,
     parse_signature_model,
 )
 from haproxy_schema.slot_model import layout_from_signature
@@ -123,7 +136,9 @@ def test_dconv_bridge_remaining_branches() -> None:
     doc = KeywordDoc(name="mode")
     doc.variant_for("4.2", signatures=["mode tcp"], sections={"defaults"})
     doc.variant_for("4.2", signatures=["mode http"], sections={"frontend"})
-    assert doc.variant_for("4.2", signatures={"mode tcp"}, sections={"defaults"}).sections == ["defaults"]
+    assert doc.variant_for(
+        "4.2", signatures={"mode tcp"}, sections={"defaults"}
+    ).sections == ["defaults"]
     doc.variants.append(KeywordVariantDoc(chapter="3.1"))
     doc.chapter = "3.1"
     assert is_signature_continuation_line("     [ optional ]") is True
@@ -155,7 +170,9 @@ named-filter
     assert "named-filter" in result.filters
 
 
-def test_doc_audit_proxy_option_missing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_doc_audit_proxy_option_missing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     doc = MagicMock(action_reference={})
     dkall = DkallParseResult()
     dkall.options.add("undocumented-option")
@@ -164,7 +181,9 @@ def test_doc_audit_proxy_option_missing(tmp_path: Path, monkeypatch: pytest.Monk
     language.groups = {"options": [], "bind_options": [], "server_options": []}
     monkeypatch.setattr("haproxy_schema.doc_audit.parse_configuration", lambda _p: doc)
     monkeypatch.setattr("haproxy_schema.doc_audit.parse_dkall", lambda _p: dkall)
-    monkeypatch.setattr("haproxy_schema.doc_audit.build_language_data", lambda *a, **k: language)
+    monkeypatch.setattr(
+        "haproxy_schema.doc_audit.build_language_data", lambda *a, **k: language
+    )
     report = build_doc_audit_report("3.2", tmp_path / "d", tmp_path / "k")
     assert "undocumented-option" in report.proxy_options_missing
 
@@ -267,9 +286,13 @@ hdr      str
 
 def test_grammar_build_multword_edge_cases() -> None:
     schema = HaproxySchema(version="test")
-    schema.sections["defaults"] = Section(name="defaults", keywords=["bad multi", "timeout connect"])
+    schema.sections["defaults"] = Section(
+        name="defaults", keywords=["bad multi", "timeout connect"]
+    )
     schema.keywords["bad multi"] = Keyword(name="bad multi", sections=["defaults"])
-    schema.keywords["timeout connect"] = Keyword(name="timeout connect", sections=["defaults"])
+    schema.keywords["timeout connect"] = Keyword(
+        name="timeout connect", sections=["defaults"]
+    )
     groups = _group_multword_keywords(schema)
     assert "timeout" in groups
     built = _build_directives_multiword(schema)
@@ -286,7 +309,9 @@ def test_grammar_coverage_legacy_repo_keys(monkeypatch: pytest.MonkeyPatch) -> N
             "legacy-extra": {"patterns": [{"match": "(?:w|\\\\-)"}]},
         }
     }
-    monkeypatch.setattr("haproxy_schema.grammar_coverage._LEGACY_REPO_KEYS", ("legacy-extra",))
+    monkeypatch.setattr(
+        "haproxy_schema.grammar_coverage._LEGACY_REPO_KEYS", ("legacy-extra",)
+    )
     report = build_grammar_coverage_report(schema, grammar)
     assert report.version == "test"
 
@@ -338,7 +363,9 @@ next-opt
     lines = content.splitlines()
     docs = walk_line_option_docs(lines, 0, len(lines), "5.1")
     assert "accept-proxy" in docs
-    assert extract_line_option_description(lines, lines.index("structured-opt <val>"), len(lines))
+    assert extract_line_option_description(
+        lines, lines.index("structured-opt <val>"), len(lines)
+    )
 
 
 def test_merge_schema_section_keyword_append() -> None:
@@ -346,8 +373,8 @@ def test_merge_schema_section_keyword_append() -> None:
     dkall_path = dkall_dump("3.2")
     if not doc_path.is_file() or not dkall_path.is_file():
         pytest.skip("missing sources")
-    from haproxy_schema.doc_parser import parse_configuration
     from haproxy_schema.dkall_parser import parse_dkall
+    from haproxy_schema.doc_parser import parse_configuration
 
     doc = parse_configuration(doc_path)
     dkall = parse_dkall(dkall_path)
@@ -356,6 +383,8 @@ def test_merge_schema_section_keyword_append() -> None:
         keywords = doc.section_keywords[section]
         if keywords:
             doc.section_keywords[section] = set(keywords)
+    if hasattr(doc, "_haproxy_schema_test_cache_key"):
+        delattr(doc, "_haproxy_schema_test_cache_key")
     schema = merge_schema("3.2", doc, dkall, dkall_package_dir=dkall_path.parent)
     assert schema.keywords
 
@@ -409,8 +438,26 @@ sc       int
     ref = parse_sample_reference(path)
     assert "hdr" in ref.fetches
     assert sample_find_body_section(content.splitlines(), "7.3.1") >= 0
-    entries = {"hdr": ref.fetches.get("hdr") or MagicMock(name="hdr", signature="hdr", description="", chapter="", input_type="", output_type="", deprecated=False)}
-    _merge_details(content.splitlines(), 0, len(content.splitlines()), entries, converters=False, chapter="7.3.2")
+    entries = {
+        "hdr": ref.fetches.get("hdr")
+        or MagicMock(
+            name="hdr",
+            signature="hdr",
+            description="",
+            chapter="",
+            input_type="",
+            output_type="",
+            deprecated=False,
+        )
+    }
+    _merge_details(
+        content.splitlines(),
+        0,
+        len(content.splitlines()),
+        entries,
+        converters=False,
+        chapter="7.3.2",
+    )
 
 
 def test_schema_fidelity_inspect_issues() -> None:
@@ -456,14 +503,19 @@ def test_signature_model_remaining_branches() -> None:
 def test_slot_model_remaining_branches() -> None:
     assert layout_from_signature("bind", "bind <addr> [[port]]") is not None
     assert layout_from_signature("daemon", "daemon") is None
-    from haproxy_schema.slot_model import _port_policy_from_parts, _signature_argument_parts
+    from haproxy_schema.slot_model import (
+        _port_policy_from_parts,
+        _signature_argument_parts,
+    )
 
     parts = _signature_argument_parts("bind <addr> [[port]]", "bind")
     assert _port_policy_from_parts(parts, 0) == "optional"
     assert _signature_argument_parts("server <name> <addr>", "bind")  # line 37 fallback
 
 
-def test_doc_parse_audit_proxy_missing_option(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_doc_parse_audit_proxy_missing_option(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     from haproxy_schema.doc_parse_audit import build_doc_parse_audit_report
 
     doc = MagicMock(
@@ -478,10 +530,16 @@ def test_doc_parse_audit_proxy_missing_option(monkeypatch: pytest.MonkeyPatch, t
     language = MagicMock()
     language.keywords = {}
     language.groups = {"options": [], "bind_options": [], "server_options": []}
-    monkeypatch.setattr("haproxy_schema.doc_parse_audit.parse_configuration", lambda _p: doc)
+    monkeypatch.setattr(
+        "haproxy_schema.doc_parse_audit.parse_configuration", lambda _p: doc
+    )
     monkeypatch.setattr("haproxy_schema.doc_parse_audit.parse_dkall", lambda _p: dkall)
-    monkeypatch.setattr("haproxy_schema.doc_parse_audit.build_language_data", lambda *a, **k: language)
-    report = build_doc_parse_audit_report("3.2", tmp_path / "d", tmp_path / "k", actions={})
+    monkeypatch.setattr(
+        "haproxy_schema.doc_parse_audit.build_language_data", lambda *a, **k: language
+    )
+    report = build_doc_parse_audit_report(
+        "3.2", tmp_path / "d", tmp_path / "k", actions={}
+    )
     assert "missing-hover" in report.proxy_options_missing_hover_docs
 
 
@@ -516,7 +574,11 @@ def test_options_metadata_skips_empty_tail() -> None:
 
 
 def test_action_parser_remaining_edge_cases() -> None:
-    from haproxy_schema.action_parser import _match_action_header, _store_action_doc, lookup_action_doc
+    from haproxy_schema.action_parser import (
+        _match_action_header,
+        _store_action_doc,
+        lookup_action_doc,
+    )
 
     assert _match_action_header("----------") is None
     assert _match_action_header("allow") == ("allow", "allow")
@@ -638,10 +700,19 @@ def test_argument_docs_all_remaining_branches() -> None:
 
 
 def test_config_validator_prefix_and_unknown_section() -> None:
-    from haproxy_schema.config_validator import _is_likely_value, _is_option_line, ParsedLine, ParsedToken
+    from haproxy_schema.config_validator import (
+        ParsedLine,
+        _is_likely_value,
+        _is_option_line,
+    )
 
     assert _is_likely_value("127.0.0.1:80") is True
-    assert _is_option_line(ParsedLine(line=1, section="fe", tokens=[], is_section_header=False)) is False
+    assert (
+        _is_option_line(
+            ParsedLine(line=1, section="fe", tokens=[], is_section_header=False)
+        )
+        is False
+    )
 
     schema = HaproxySchema(version="test")
     schema.sections["frontend"] = Section(name="frontend", keywords=["stats show-leg"])
@@ -671,9 +742,9 @@ def test_dconv_bridge_uncovered_branches() -> None:
     doc = KeywordDoc(name="mode")
     doc.variant_for("4.2", signatures=["mode tcp"], sections=["defaults"])
     doc.variant_for("4.2", signatures=["mode http"], sections=["frontend"])
-    assert (
-        doc.variant_for("4.2", signatures=["mode tcp"], sections=["frontend"]).sections == ["frontend"]
-    )
+    assert doc.variant_for(
+        "4.2", signatures=["mode tcp"], sections=["frontend"]
+    ).sections == ["frontend"]
     single = KeywordDoc(name="solo")
     single.variants.append(KeywordVariantDoc(chapter="4.2", signatures=["solo"]))
     single.chapter = "3.1"
@@ -832,8 +903,12 @@ hdr      str
 
 def test_grammar_build_suffix_and_empty_group(monkeypatch: pytest.MonkeyPatch) -> None:
     schema = HaproxySchema(version="test")
-    schema.sections["defaults"] = Section(name="defaults", keywords=["stats bad/suffix"])
-    schema.keywords["stats bad/suffix"] = Keyword(name="stats bad/suffix", sections=["defaults"])
+    schema.sections["defaults"] = Section(
+        name="defaults", keywords=["stats bad/suffix"]
+    )
+    schema.keywords["stats bad/suffix"] = Keyword(
+        name="stats bad/suffix", sections=["defaults"]
+    )
     groups = _group_multword_keywords(schema)
     assert "stats" not in groups
     monkeypatch.setattr(
@@ -845,7 +920,10 @@ def test_grammar_build_suffix_and_empty_group(monkeypatch: pytest.MonkeyPatch) -
 
 
 def test_legacy_action_parser_merge_and_scan_break() -> None:
-    from haproxy_schema.legacy_action_parser import _matrix_from_supported_blocks, _parse_legacy_action_reference
+    from haproxy_schema.legacy_action_parser import (
+        _matrix_from_supported_blocks,
+        _parse_legacy_action_reference,
+    )
 
     matrix_lines = [
         "http-request <action>",
@@ -905,7 +983,10 @@ def test_sample_doc_parser_all_remaining_branches(tmp_path: Path) -> None:
         _summary_entries,
     )
 
-    assert sample_find_body_section(["7.3.1. Converters", "-----------------"], "7.3.1") >= 0
+    assert (
+        sample_find_body_section(["7.3.1. Converters", "-----------------"], "7.3.1")
+        >= 0
+    )
 
     converter_content = """7.3.1. Converters
 -----------------
@@ -957,11 +1038,20 @@ path : str
     assert _find_detailed_list_start(fetch_lines, 0, 12, converters=False) >= 0
 
     orphan_entries: dict[str, SampleDoc] = {}
-    _merge_details(fetch_lines, 0, len(fetch_lines), orphan_entries, converters=False, chapter="7.3.2")
+    _merge_details(
+        fetch_lines,
+        0,
+        len(fetch_lines),
+        orphan_entries,
+        converters=False,
+        chapter="7.3.2",
+    )
     assert orphan_entries["hdr"].chapter == "7.3.2"
 
     merged_ref = SampleReferenceDoc()
-    merged_ref.fetches["hdr"] = SampleDoc(name="hdr", signature="", output_type="", chapter="")
+    merged_ref.fetches["hdr"] = SampleDoc(
+        name="hdr", signature="", output_type="", chapter=""
+    )
     parsed = _summary_entries(fetch_lines, 0, 12, converters=False)
     for name, item in parsed.items():
         existing = merged_ref.fetches.get(name)
@@ -975,21 +1065,30 @@ path : str
                 existing.output_type = item.output_type
             if not existing.chapter:
                 existing.chapter = "7.3.2"
-    _fill_missing_descriptions(fetch_lines, 0, len(fetch_lines), merged_ref.fetches, converters=False)
+    _fill_missing_descriptions(
+        fetch_lines, 0, len(fetch_lines), merged_ref.fetches, converters=False
+    )
     assert merged_ref.fetches["hdr"].description
 
 
 def test_schema_fidelity_inspect_all_issue_branches() -> None:
-    from haproxy_schema.schema_fidelity_audit import _expected_value_kind, _keyword_fidelity_audit
+    from haproxy_schema.schema_fidelity_audit import (
+        _expected_value_kind,
+        _keyword_fidelity_audit,
+    )
 
     assert _expected_value_kind("value") == "generic"
     kw_missing_model = Keyword(name="kw", signatures=["kw <x>"])
-    assert "missing_argument_model" in _inspect_keyword_argument_model("kw", kw_missing_model, None)
+    assert "missing_argument_model" in _inspect_keyword_argument_model(
+        "kw", kw_missing_model, None
+    )
 
     kw_slots = Keyword(
         name="nameserver",
         signatures=["nameserver <name> <addr>"],
-        argument_model=MagicMock(min_args=0, max_args=2, slots=[{"value_kind": "name"}]),
+        argument_model=MagicMock(
+            min_args=0, max_args=2, slots=[{"value_kind": "name"}]
+        ),
         arguments=[MagicMock(values=[MagicMock(name="a")])],
     )
     rule = StatementRule(
@@ -1004,7 +1103,10 @@ def test_schema_fidelity_inspect_all_issue_branches() -> None:
     issues = _inspect_keyword_argument_model("nameserver", kw_slots, rule)
     assert "fewer_argument_slots_than_fixed_slots" in issues
     assert "doc_argument_values_not_reflected_in_model" in issues
-    assert _keyword_fidelity_audit(HaproxySchema(version="t"), MagicMock(), "missing") is None
+    assert (
+        _keyword_fidelity_audit(HaproxySchema(version="t"), MagicMock(), "missing")
+        is None
+    )
 
 
 def test_signature_model_all_remaining_branches() -> None:
@@ -1034,8 +1136,14 @@ def test_signature_model_all_remaining_branches() -> None:
 
     merged = merge_argument_models(
         [
-            ArgumentModel(min_args=2, max_args=2, slots=[ArgSlot(value_kind="name"), ArgSlot(value_kind="address")]),
-            ArgumentModel(min_args=1, max_args=1, slots=[ArgSlot(value_kind="generic")]),
+            ArgumentModel(
+                min_args=2,
+                max_args=2,
+                slots=[ArgSlot(value_kind="name"), ArgSlot(value_kind="address")],
+            ),
+            ArgumentModel(
+                min_args=1, max_args=1, slots=[ArgSlot(value_kind="generic")]
+            ),
         ]
     )
     assert merged is not None
@@ -1061,7 +1169,10 @@ def test_signature_model_all_remaining_branches() -> None:
 
 
 def test_slot_model_port_policy_and_address_branches() -> None:
-    from haproxy_schema.slot_model import _address_policy_for_keyword, _port_policy_from_parts
+    from haproxy_schema.slot_model import (
+        _address_policy_for_keyword,
+        _port_policy_from_parts,
+    )
 
     parts = ["<addr>", ":<port>"]
     assert _port_policy_from_parts(parts, 0) == "required"
