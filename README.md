@@ -209,6 +209,20 @@ uv run pytest
 
 ## Testing
 
+### Upstream configuration checks in 1.3.2
+
+From a source checkout, run `uv run python -m haproxy_schema.validate_corpus`
+to check the five core Community releases. Add `--all` for all 13 releases
+or repeat `--version 3.2 --version 3.4` to select releases. CI uses `--all`.
+The check reads each extension's generated schema and requires both
+`tests/conf` and `examples` in the matching sibling HAProxy source tree.
+Missing inputs fail the check. It reports unexpected keywords, including
+those in examples that also contain known optional or obsolete directives.
+Some upstream tests deliberately contain invalid arguments. Run the
+extension's `npm run compare:haproxy:matrix` for diagnostic comparisons
+with the actual HAProxy binaries.
+
+
 The suite covers parsing, schema merge, grammar emission, CLI commands, and audit snapshots. Many integration tests are parametrized over every community release listed in `haproxy_schema/versions.py`.
 
 `haproxy_schema/tests/test_per_version.py` runs end-to-end checks for every release: doc parsing, layout detection, schema merge, language data, coverage reports, schema invariants, audit artifacts, and JSON round-trip.
@@ -231,7 +245,7 @@ GitHub Actions workflow [`.github/workflows/test.yml`](.github/workflows/test.ym
 | Job                                         | What it does                                                                                   |
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------- |
 | **Build** (matrix: 2.6, 2.8, 3.0, 3.2, 3.4) | Clones upstream HAProxy source, builds schema/language/grammar artifacts, runs `check-grammar` |
-| **Tests**                                   | Clones all five HAProxy trees, builds schemas, runs the full pytest suite with coverage        |
+| **Tests**                                   | Clones all 13 HAProxy trees, builds schemas, runs the full pytest suite with coverage        |
 
 CI uses [actions/setup-python](https://github.com/actions/setup-python) with `.python-version`, [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv) (uv **0.13.6**, locked sync, cache enabled), and uploads `coverage.xml` to Codecov. Upstream HAProxy sources are fetched from `git.haproxy.org` at the release tags in [`haproxy-releases.json`](haproxy-releases.json), so snapshot tests use reproducible inputs instead of moving branch heads. Update these tags and review regenerated audit snapshots together when upgrading upstream documentation. No sibling checkout is required on the runner beyond what the workflow creates under `../haproxy_git/`, `../haproxy-vscode/schemas/`, and `../haproxy-vscode/syntaxes/`.
 
