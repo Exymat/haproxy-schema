@@ -9,15 +9,16 @@ Python package that builds HAProxy schemas, language data, and TextMate grammars
 | `haproxy-vscode`         | 2.6, 2.8, 3.0, 3.2, 3.4                         | 2.6r1, 2.8r1, 3.0r1, 3.2r1, 3.4r1        |
 | `haproxy-extra-versions` | 2.4, 2.5, 2.7, 2.9, 3.1, 3.3, 3.5, 3.6-dev      | 2.4r1, 2.5r1, 2.7r1, 2.9r1, 3.1r1, 3.3r1 |
 
-`haproxy_schema/versions.py` is the source of truth for this table. Release notes are in [CHANGELOG.md](CHANGELOG.md).
+`haproxy_schema/versions.py` is the source of truth for this table. Release notes are in [CHANGELOG.md](CHANGELOG.md). The package requires Python **3.14**.
 
-For the core extension, documentation and keyword dumps were refreshed on **2026-12-25** from the latest
-stable release of each supported OSS branch: **2.6.39**, **2.8.35**, **3.0.35**,
-**3.2.31**, and **3.4.11**. CI pins these releases in
-[`haproxy-releases.json`](haproxy-releases.json). The official HAPEE **2.6r1**,
-**2.8r1**, **3.0r1**, **3.2r1**, and **3.4r1** manuals were fetched again and
-verified against their pinned checksums. Regenerated artifacts use these manuals
-and the matching OSS documentation; no historical documentation copies are added.
+CI pins every supported Community release in [`haproxy-releases.json`](haproxy-releases.json):
+**2.4.36**, **2.5.14**, **2.6.39**, **2.7.12**, **2.8.35**, **2.9.15**,
+**3.0.35**, **3.1.17**, **3.2.31**, **3.3.21**, **3.4.11**, **3.5.2**, and
+**3.6-dev2**. Core documentation and keyword dumps were refreshed on **2026-12-25**.
+The official HAPEE manuals for **2.4r1**, **2.5r1**, **2.6r1**, **2.7r1**,
+**2.8r1**, **2.9r1**, **3.0r1**, **3.1r1**, **3.2r1**, **3.3r1**, and **3.4r1**
+are checksum-pinned. Regenerated artifacts use these manuals and the matching
+OSS documentation; no historical documentation copies are added.
 
 ## What it produces
 
@@ -46,7 +47,7 @@ Upstream reference: [cbonte/haproxy-dconv](https://github.com/cbonte/haproxy-dco
 The CLI still exposes `--dconv-path` for compatibility, but this is currently
 reserved because the active rules are vendored in-tree.
 
-Outputs (written by **haproxy-vscode** `npm run generate:schema:<version>` or directly via the CLI):
+Outputs (written by `scripts/build-artifacts.sh`, the extension generate scripts, or directly via the CLI):
 
 | Artifact                      | Purpose                                                                                                                                                                                                                                                                                   |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -163,23 +164,14 @@ haproxy-schema/
   .github/workflows/     # GitHub Actions (build + test per HAProxy release)
   .python-version        # pinned Python for uv and CI (3.14)
   CHANGELOG.md           # release notes
+  haproxy-releases.json  # pinned upstream HAProxy tags
   uv.lock                # locked dev dependencies (pytest, pytest-cov)
   haproxy_schema/        # importable package (CLI: uv run haproxy-schema)
-    dkall-2.6.txt        # checked-in -dKall dumps
-    dkall-2.8.txt
-    dkall-3.0.txt
-    dkall-3.2.txt
-    dkall-3.4.txt
-    coverage-2.6.json    # doc vs dkall gap reports (written by build)
-    coverage-2.8.json
-    coverage-3.0.json
-    coverage-3.2.json
-    coverage-3.4.json
-    coverage-2.6r1.json  # HAPEE coverage reports (written by build-hapee)
-    coverage-2.8r1.json
-    coverage-3.0r1.json
-    coverage-3.2r1.json
-    coverage-3.4r1.json
+    versions.py          # supported Community and Enterprise releases
+    lifecycle_catalog.json
+    curated_metadata/    # per-release curated schema metadata
+    dkall-*.txt          # checked-in -dKall dumps for every Community release
+    coverage-*.json      # doc vs dkall gap reports (written by build / build-hapee)
     hapee-module-keywords-3.4r1.json  # overlay fixture for 3.4r1 module keywords
     doc-parse-audit-*.json       # checked-in doc-parse audit snapshots
     schema-fidelity-audit-*.json # checked-in schema-fidelity audit snapshots
@@ -188,7 +180,7 @@ haproxy-schema/
   scripts/               # dkall generation, optional binary install, test runner
 ```
 
-Dependencies and the virtual environment are managed with [uv](https://docs.astral.sh/uv/). Install uv, then from the repository root:
+Dependencies and the virtual environment are managed with [uv](https://docs.astral.sh/uv/). Install uv and Python 3.14, then from the repository root:
 
 ```bash
 cd haproxy-schema
@@ -197,16 +189,7 @@ uv run haproxy-schema build --help
 uv run pytest
 ```
 
-On Windows (PowerShell):
-
-```powershell
-cd haproxy-schema
-uv sync --locked --dev
-uv run haproxy-schema build --help
-uv run pytest
-```
-
-`uv run pytest` writes a terminal summary plus HTML (`htmlcov/index.html`) and XML (`coverage.xml`) reports. Current coverage is about **98%**; thresholds are not enforced in CI yet.
+`uv run pytest` writes a terminal summary plus HTML (`htmlcov/index.html`) and XML (`coverage.xml`) reports. Current coverage is about **96%**; thresholds are not enforced in CI yet.
 
 ## Testing
 
@@ -229,32 +212,33 @@ The suite covers parsing, schema merge, grammar emission, CLI commands, and audi
 
 Full runs expect a **monorepo-style sibling layout** under the same parent directory:
 
-| Path                                                      | Purpose                                                        |
-| --------------------------------------------------------- | -------------------------------------------------------------- |
-| `../haproxy_git/haproxy-<version>/`                       | upstream `configuration.txt` per release                       |
-| `../haproxy-vscode/schemas/haproxy-<version>.schema.json` | built schema artifacts consumed by grammar and validator tests |
+| Path                                                                  | Purpose                                                        |
+| --------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `../haproxy_git/haproxy-<version>/`                                   | upstream `configuration.txt` per release                       |
+| `../haproxy-vscode/schemas/haproxy-<version>.schema.json`             | core schema artifacts consumed by grammar and validator tests  |
+| `../haproxy-extra-versions/schemas/haproxy-<version>.schema.json`     | Extra Versions schema artifacts for the same tests             |
 
-Tests skip gracefully when a source tree or schema file is missing. To run everything locally, clone [haproxy-vscode](https://github.com/Exymat/haproxy-vscode) and the HAProxy version repos as siblings (see below), build schemas, then run `uv run pytest`.
+Tests skip gracefully when a source tree or schema file is missing. To run everything locally, clone [haproxy-vscode](https://github.com/Exymat/haproxy-vscode), [haproxy-extra-versions](https://github.com/Exymat/haproxy-extra-versions), and the HAProxy version repos as siblings (see below), build schemas, then run `uv run pytest`.
 
-From a parent directory that contains both repos, `scripts/test-all.ps1` runs pytest with coverage and, when **haproxy-vscode** is present, grammar checks plus the extension's npm test suite.
+From a parent directory that contains these repos, `scripts/test-all.ps1` runs pytest with coverage and, when the sibling extensions are present, grammar checks plus each extension's npm test suite.
 
 ## Continuous integration
 
 GitHub Actions workflow [`.github/workflows/test.yml`](.github/workflows/test.yml) runs on every push and pull request (markdown changes are ignored):
 
-| Job                                         | What it does                                                                                   |
-| ------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| **Build** (matrix: 2.6, 2.8, 3.0, 3.2, 3.4) | Clones upstream HAProxy source, builds schema/language/grammar artifacts, runs `check-grammar` |
-| **Tests**                                   | Clones all 13 HAProxy trees, builds schemas, runs the full pytest suite with coverage        |
+| Job                                         | What it does                                                                                                      |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **Build** (matrix: all 13 Community releases) | Clones the pinned HAProxy source, builds Community and Enterprise artifacts, and runs `check-grammar`            |
+| **Tests**                                   | Clones all 13 HAProxy trees, builds schemas, checks the corpus, lifecycle catalog, and artifact budgets, then runs pytest |
 
-CI uses [actions/setup-python](https://github.com/actions/setup-python) with `.python-version`, [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv) (uv **0.13.6**, locked sync, cache enabled), and uploads `coverage.xml` to Codecov. Upstream HAProxy sources are fetched from `git.haproxy.org` at the release tags in [`haproxy-releases.json`](haproxy-releases.json), so snapshot tests use reproducible inputs instead of moving branch heads. Update these tags and review regenerated audit snapshots together when upgrading upstream documentation. No sibling checkout is required on the runner beyond what the workflow creates under `../haproxy_git/`, `../haproxy-vscode/schemas/`, and `../haproxy-vscode/syntaxes/`.
+CI uses [actions/setup-python](https://github.com/actions/setup-python) with `.python-version`, [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv) (uv **0.13.6**, locked sync, cache enabled), and uploads `coverage.xml` to Codecov. Upstream HAProxy sources are fetched from `git.haproxy.org` at the release tags in [`haproxy-releases.json`](haproxy-releases.json), so snapshot tests use reproducible inputs instead of moving branch heads. Update these tags and review regenerated audit snapshots together when upgrading upstream documentation. The runner writes artifacts under `../haproxy_git/`, `../haproxy-vscode/schemas/`, `../haproxy-vscode/syntaxes/`, `../haproxy-extra-versions/schemas/`, and `../haproxy-extra-versions/syntaxes/`.
 
 ## CLI
 
 | Command                 | Description                                                                                                                   |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `build`                 | Merge `configuration.txt` + dkall dump into schema JSON; optionally emit language data, grammar, and coverage report          |
-| `build-hapee`           | Parse official HAPEE HTML docs and write full schema/language artifacts (`haproxy-X.Yr1.schema.json`) for LTS 2.6r1–3.4r1     |
+| `build-hapee`           | Parse official HAPEE HTML docs and write schema/language artifacts (`haproxy-X.Yr1.schema.json`) for every supported Enterprise release |
 | `emit-grammar`          | Regenerate a fully generated TextMate grammar from an existing schema JSON                                                    |
 | `diff`                  | Compare syntax, arguments and lifecycle across two generated release or edition profiles                                       |
 | `check-grammar`         | Verify an emitted grammar covers all schema directives (prefix conflicts, missing cache keywords, stale hyphen forms)         |
@@ -267,25 +251,31 @@ The grammar generator is self-contained: it does not fetch or patch any upstream
 Example — build schema for 3.2 (paths assume sibling `haproxy_git/` trees):
 
 ```bash
-uv run haproxy-schema build \
+uv run haproxy-schema build --compact \
   --doc ../haproxy_git/haproxy-3.2/doc/configuration.txt \
   --dkall haproxy_schema/dkall-3.2.txt \
-  --out /tmp/haproxy-3.2.schema.json \
-  --language-data-out /tmp/haproxy-3.2.language.json \
-  --grammar-out /tmp/haproxy-3.2.tmLanguage.json \
+  --out ../haproxy-vscode/schemas/haproxy-3.2.schema.json \
+  --language-data-out ../haproxy-vscode/schemas/haproxy-3.2.language.json \
+  --grammar-out ../haproxy-vscode/syntaxes/haproxy-3.2.tmLanguage.json \
   --coverage-out haproxy_schema/coverage-3.2.json \
   --version 3.2
 ```
 
-HAPEE LTS **2.6r1–3.4r1** is built as a complete OSS-base overlay: community keywords/actions/sample functions are preserved, the Enterprise **core** manual overrides or extends them, and optional-module syntax that cannot appear in the OSS `-dkall` dump is applied from a versioned overlay. That overlay covers WAF and response-body injection in every supported release, UDP from 2.8r1, SAML/Captcha/Bot Management from 3.0r1, OIDC/RHI/OpenTelemetry from 3.2r1, and 3.4r1 additions such as programmable UDP, WAF `iwe`/`crs` directives, Captcha 3.3/3.4 options, and `crt-store` `update`. Completeness stops at the core manual plus that overlay: generation does not run `hapee-lb -dKall`, and it does not fully ingest optional module reference pages. The VS Code extension loads `haproxy-X.Yr1` schema, language, and grammar files when `haproxy.edition` is `hapee`. `--grammar-out` should target `haproxy-X.Yr1.tmLanguage.json`, never the community `haproxy-X.Y.tmLanguage.json` files.
+Each supported HAPEE release is built as a complete OSS-base overlay: community keywords/actions/sample functions are preserved, the Enterprise **core** manual overrides or extends them, and optional-module syntax that cannot appear in the OSS `-dkall` dump is applied from a versioned overlay. That overlay covers WAF and response-body injection in every supported release, UDP from 2.8r1, SAML/Captcha/Bot Management from 3.0r1, OIDC/RHI/OpenTelemetry from 3.2r1, and 3.4r1 additions such as programmable UDP, WAF `iwe`/`crs` directives, Captcha 3.3/3.4 options, and `crt-store` `update`. Completeness stops at the core manual plus that overlay: generation does not run `hapee-lb -dKall`, and it does not fully ingest optional module reference pages. The VS Code extensions load `haproxy-X.Yr1` schema, language, and grammar files when `haproxy.edition` is `hapee`. `--grammar-out` should target `haproxy-X.Yr1.tmLanguage.json`, never the community `haproxy-X.Y.tmLanguage.json` files. HAProxy **3.5** and **3.6-dev** have no Enterprise edition.
 
-| HAPEE | OSS base | Schema / language / grammar files                                                           | Docs                                                                        |
-| ----- | -------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| 2.6r1 | 2.6      | `haproxy-2.6r1.schema.json`, `haproxy-2.6r1.language.json`, `haproxy-2.6r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/2-6r1/` |
-| 2.8r1 | 2.8      | `haproxy-2.8r1.schema.json`, `haproxy-2.8r1.language.json`, `haproxy-2.8r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/2-8r1/` |
-| 3.0r1 | 3.0      | `haproxy-3.0r1.schema.json`, `haproxy-3.0r1.language.json`, `haproxy-3.0r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/3-0r1/` |
-| 3.2r1 | 3.2      | `haproxy-3.2r1.schema.json`, `haproxy-3.2r1.language.json`, `haproxy-3.2r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/3-2r1/` |
-| 3.4r1 | 3.4      | `haproxy-3.4r1.schema.json`, `haproxy-3.4r1.language.json`, `haproxy-3.4r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/3-4r1/` |
+| HAPEE | OSS base | Ships in                 | Schema / language / grammar files                                                           | Docs                                                                        |
+| ----- | -------- | ------------------------ | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| 2.4r1 | 2.4      | `haproxy-extra-versions` | `haproxy-2.4r1.schema.json`, `haproxy-2.4r1.language.json`, `haproxy-2.4r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/2-4r1/` |
+| 2.5r1 | 2.5      | `haproxy-extra-versions` | `haproxy-2.5r1.schema.json`, `haproxy-2.5r1.language.json`, `haproxy-2.5r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/2-5r1/` |
+| 2.6r1 | 2.6      | `haproxy-vscode`         | `haproxy-2.6r1.schema.json`, `haproxy-2.6r1.language.json`, `haproxy-2.6r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/2-6r1/` |
+| 2.7r1 | 2.7      | `haproxy-extra-versions` | `haproxy-2.7r1.schema.json`, `haproxy-2.7r1.language.json`, `haproxy-2.7r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/2-7r1/` |
+| 2.8r1 | 2.8      | `haproxy-vscode`         | `haproxy-2.8r1.schema.json`, `haproxy-2.8r1.language.json`, `haproxy-2.8r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/2-8r1/` |
+| 2.9r1 | 2.9      | `haproxy-extra-versions` | `haproxy-2.9r1.schema.json`, `haproxy-2.9r1.language.json`, `haproxy-2.9r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/2-9r1/` |
+| 3.0r1 | 3.0      | `haproxy-vscode`         | `haproxy-3.0r1.schema.json`, `haproxy-3.0r1.language.json`, `haproxy-3.0r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/3-0r1/` |
+| 3.1r1 | 3.1      | `haproxy-extra-versions` | `haproxy-3.1r1.schema.json`, `haproxy-3.1r1.language.json`, `haproxy-3.1r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/3-1r1/` |
+| 3.2r1 | 3.2      | `haproxy-vscode`         | `haproxy-3.2r1.schema.json`, `haproxy-3.2r1.language.json`, `haproxy-3.2r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/3-2r1/` |
+| 3.3r1 | 3.3      | `haproxy-extra-versions` | `haproxy-3.3r1.schema.json`, `haproxy-3.3r1.language.json`, `haproxy-3.3r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/3-3r1/` |
+| 3.4r1 | 3.4      | `haproxy-vscode`         | `haproxy-3.4r1.schema.json`, `haproxy-3.4r1.language.json`, `haproxy-3.4r1.tmLanguage.json` | `https://www.haproxy.com/documentation/haproxy-configuration-manual/3-4r1/` |
 
 ```bash
 uv run haproxy-schema build-hapee --compact \
@@ -298,7 +288,7 @@ uv run haproxy-schema build-hapee --compact \
   --coverage-out haproxy_schema/coverage-3.2r1.json
 ```
 
-`--fetch` downloads the HAPEE configuration manual HTML (old dconv renderer, not `/new/`). Its SHA-256 is pinned per release, so an upstream edit fails the build until reviewed; `--allow-unpinned-html` exists only for custom fixtures and parser development. Full HTML is cached locally and not committed. From **haproxy-vscode**, `npm run generate:schema:hapee` rebuilds all five HAPEE schema, language, and grammar files through the locked `uv` environment.
+`--fetch` downloads the HAPEE configuration manual HTML (old dconv renderer, not `/new/`). Its SHA-256 is pinned per release, so an upstream edit fails the build until reviewed; `--allow-unpinned-html` exists only for custom fixtures and parser development. Full HTML is cached locally and not committed. From **haproxy-vscode**, `npm run generate:schema:hapee` rebuilds the five core HAPEE schema, language, and grammar files through the locked `uv` environment. From **haproxy-extra-versions**, `npm run generate` rebuilds that pack, including its Enterprise profiles.
 
 ```bash
 uv run haproxy-schema doc-parse-audit \
@@ -320,13 +310,11 @@ Requires a DEBUG-enabled `haproxy` binary (Debian/Ubuntu packages usually work, 
 
 ```bash
 ./scripts/generate-dkall.sh 2.6
-./scripts/generate-dkall.sh 2.8
-./scripts/generate-dkall.sh 3.0
 ./scripts/generate-dkall.sh 3.2
 ./scripts/generate-dkall.sh 3.4
 ```
 
-On Windows, the same script runs inside WSL via `scripts/generate-dkall.ps1` (used by `npm run generate:dkall:*` in **haproxy-vscode**).
+Pass any Community version from `haproxy_schema/versions.py`, including the Extra Versions releases. On Windows, the same script runs inside WSL via `scripts/generate-dkall.ps1` (used by `npm run generate:dkall:*` in **haproxy-vscode**).
 
 **HAProxy 3.4** must be built with OpenSSL so `server`/`bind` TLS keywords appear in the dkall dump (Debian packages for 3.0/3.2 are fine as-is):
 
@@ -335,7 +323,7 @@ On Windows, the same script runs inside WSL via `scripts/generate-dkall.ps1` (us
 ./scripts/generate-dkall.sh 3.4
 ```
 
-For **2.6** and **2.8**, build or install matching binaries from `haproxy_git/haproxy-<version>/` (or use a system package of the correct release).
+For older releases, build or install matching binaries from `haproxy_git/haproxy-<version>/` (or use a system package of the correct release).
 
 If a parent directory also contains `haproxy_git/haproxy-<version>/`, the script uses that tree’s `tests/conf/basic-check.cfg` when it produces a dump; otherwise it falls back to `/dev/null` (non-zero exit is normal). Version-specific binaries in `haproxy_schema/bin/haproxy-<ver>` are used when present (`install-haproxy-binary.sh` for 3.0/3.2; `build-haproxy-3.4.sh` for 3.4).
 
@@ -345,23 +333,23 @@ If a parent directory also contains `haproxy_git/haproxy-<version>/`, the script
 
 ## VS Code extension
 
-The **haproxy-vscode** extension consumes generated `schema.json`, `language.json`, and grammar files. Clone both repositories as siblings under the same parent directory:
+The **haproxy-vscode** and **haproxy-extra-versions** extensions consume generated `schema.json`, `language.json`, and grammar files. Clone the repositories as siblings under the same parent directory:
 
 ```
 parent/
   haproxy-schema/
   haproxy-vscode/
   haproxy-extra-versions/  # optional
-  haproxy_git/             # haproxy-2.6/, haproxy-2.8/, haproxy-3.0/, … for doc sources and integration tests
+  haproxy_git/             # haproxy-2.4/, haproxy-2.6/, haproxy-3.0/, … for doc sources and integration tests
 ```
 
-Schema build and full test instructions live in [haproxy-vscode/README.md](../haproxy-vscode/README.md). From the parent directory:
+Schema build and full test instructions live in the [haproxy-vscode README](https://github.com/Exymat/haproxy-vscode). From the parent directory:
 
 ```powershell
 .\haproxy-schema\scripts\test-all.ps1
 ```
 
-This runs `uv run pytest` (with coverage), then `check-grammar` for each built schema, then `npm test` in **haproxy-vscode** when that sibling repo is present.
+This runs `uv run pytest` (with coverage), then `check-grammar` for each built schema in the sibling extensions, then `npm test` in **haproxy-vscode** and **haproxy-extra-versions** when those checkouts are present.
 
 ---
 
