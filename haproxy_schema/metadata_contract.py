@@ -120,6 +120,7 @@ class CheckDependencies(TypedDict):
 class SchemaValidationRules(TypedDict, total=False):
     check_dependencies: CheckDependencies
     option_constraints: dict[str, OptionConstraints]
+    argument_grammars: dict[str, "ArgumentGrammarNode"]
     lifecycle: dict[str, dict[str, Lifecycle]]
     action_arguments: dict[str, "ActionArguments"]
     address_directives: dict[str, str]
@@ -143,6 +144,23 @@ ArgumentValueKind = Literal[
     "duration", "size", "integer", "percentage", "port", "port-range", "network",
     "sample-expression", "log-format", "regex", "header-name", "variable-name", "symbol-reference",
 ]
+
+ArgumentGrammarNodeType = Literal[
+    "sequence", "choice", "optional", "repeat", "literal", "value", "unordered", "condition",
+]
+
+
+class ArgumentGrammarNode(TypedDict):
+    type: ArgumentGrammarNodeType
+    items: NotRequired[list["ArgumentGrammarNode"]]
+    branches: NotRequired[list["ArgumentGrammarNode"]]
+    item: NotRequired["ArgumentGrammarNode"]
+    text: NotRequired[str]
+    name: NotRequired[str]
+    value_kind: NotRequired[ArgumentValueKind]
+    role: NotRequired[str]
+    min: NotRequired[int]
+    max: NotRequired[int]
 
 ArgumentSlot = TypedDict(
     "ArgumentSlot",

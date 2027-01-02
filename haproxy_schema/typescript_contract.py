@@ -45,7 +45,13 @@ def render() -> str:
         lines.append(f"export interface {model.__name__} {{")
         for name, annotation in get_type_hints(model).items():
             optional = "?" if name in model.__optional_keys__ else ""
-            lines.append(f"  {name}{optional}: {typescript_type(annotation)};")
+            rendered = typescript_type(annotation)
+            line = f"  {name}{optional}: {rendered};"
+            if len(line) > 100:
+                lines.append(f"  {name}{optional}:")
+                lines.append(f"    {rendered};")
+            else:
+                lines.append(line)
         lines.append("}")
         lines.append("")
     lines.append("export const ARGUMENT_VALUE_KINDS = [")

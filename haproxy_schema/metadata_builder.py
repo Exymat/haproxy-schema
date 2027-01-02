@@ -8,6 +8,7 @@ from typing import Any
 from .schema import HaproxySchema, SampleFunction
 from .metadata_contract import ActionArguments, FetchReference, Lifecycle
 from .schema_metadata import apply_schema_metadata, iter_curated_entries, load_curated_metadata
+from .argument_grammars import build_argument_grammars
 from .source_metadata_extractors import (
     extract_address_policies,
     extract_check_dependencies,
@@ -585,6 +586,13 @@ def build_schema_metadata(
     if action_arguments:
         validation_rules["action_arguments"] = action_arguments
         validation_provenance["action_arguments"] = {"origin": "derived", "source": "action signatures"}
+    grammars = build_argument_grammars(schema, version, haproxy_root)
+    if grammars:
+        validation_rules["argument_grammars"] = grammars
+        validation_provenance["argument_grammars"] = {
+            "origin": "derived",
+            "source": "src/tcpcheck.c parse_tcpcheck_send_http and parse_tcpcheck_expect; configuration.txt send signature typo ignored",
+        }
     derived = {
         "symbols": symbols,
         "semantic_groups": semantic_groups,

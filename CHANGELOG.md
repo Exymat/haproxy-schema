@@ -2,6 +2,12 @@
 
 All notable changes to **haproxy-schema**.
 
+## 1.5.0
+
+- Added optional `validation_rules.argument_grammars` for structured directive syntax. Each entry is a tagged recursive node (`sequence`, `choice`, `optional`, `repeat`, `literal`, `value`, `unordered`, `condition`) keyed by the canonical multiword directive.
+- Production grammars cover `http-check send` and `http-check expect` when the release parser supports those forms. Flattened `argument_model` slots stay in place for older consumers. Pack API and `artifact_format` remain 3.
+- Suggestion roles such as `http-method`, `uri` and `status-list` live on `role`. Existing `ArgumentValueKind` values are unchanged.
+
 ## 1.4.1
 
 - Added `validation_rules.check_dependencies` for HTTP and TCP check activation. It records protocol selectors, excluded flags and how each release clears pending warnings.

@@ -106,6 +106,27 @@ present, seed server options from the applicable `default-server` declarations
 before applying options on the server itself. Later declarations affect only
 subsequent servers. Skip these checks when a profile omits the map.
 
+### Structured argument grammars
+
+The optional `validation_rules.argument_grammars` map describes branching
+directive arguments. Each value is a tagged node with a `type` of `sequence`,
+`choice`, `optional`, `repeat`, `literal`, `value`, `unordered` or `condition`.
+`sequence` consumes children in order. `choice` selects one branch.
+`optional` skips or consumes a whole group. `repeat` repeats a consuming child
+between inclusive `min` and optional `max`. `literal` matches one config word.
+`value` consumes one word and may carry `value_kind` plus a suggestion `role`.
+`unordered` allows independent groups in any supported order. `condition` is
+valid only at a terminal boundary and hands `if`/`unless` to the ACL machinery.
+
+Production profiles currently attach grammars for `http-check send` and
+`http-check expect` when the parent directive exists and `src/tcpcheck.c`
+contains the matching parser. Send is a free-order repeat of `meth`, `uri`,
+`uri-lf`, `ver`, `hdr`, `body`, `body-lf` and `comment`. Expect requires exactly
+one matcher and allows modifiers before or after it. Other `http-check` and
+`tcp-check` subcommands keep the flattened `argument_model` fallback. The
+printed send signature still contains a stray `>` after the URI group; that
+token is ignored.
+
 ### Health-check dependencies
 
 `validation_rules.check_dependencies` describes the protocol selected by

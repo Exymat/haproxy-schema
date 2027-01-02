@@ -119,6 +119,10 @@
         "origin": "derived",
         "source": "action signatures"
       },
+      "argument_grammars": {
+        "origin": "derived",
+        "source": "src/tcpcheck.c parse_tcpcheck_send_http and parse_tcpcheck_expect; configuration.txt send signature typo ignored"
+      },
       "lifecycle": {
         "origin": "derived",
         "source": "manual signatures, CHANGELOG, cfgparse-listen.c removed_kw_list and release catalog"
