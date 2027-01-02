@@ -139,6 +139,17 @@ to `all`, a protocol switch also clears the other pending warning. From 3.4
 the flags are separate (`matching`). An unresolved defaults chain or uncertain
 conditional selection cannot establish a definite conflict.
 
+The optional `forbidden_modifiers` list names modifiers that HAProxy rejects
+on check selectors, including in disabled sections. An invalid declaration
+does not select a protocol.
+
+Evaluate `option_constraints.effective_rules` only after merging the applicable
+`default-server` settings with each server or template in declaration order.
+For `agent-check`, an explicit `agent-port` takes precedence over the check
+`port` even if it is zero. The resulting port must be nonzero. The service
+address port does not satisfy this requirement. A later `no-agent-check`
+disables the requirement for that server.
+
 ### List arguments
 
 A slot with `comma_list: true` consumes one configuration word. An optional

@@ -1,11 +1,10 @@
 from __future__ import annotations
 
-from pathlib import Path
 import re
+from pathlib import Path
 from typing import Any
 
 from .metadata_contract import CheckDependencies, OptionConstraint, OptionConstraints
-
 
 ADDRESS_POLICY_SITES: dict[str, tuple[str, tuple[str, ...]]] = {
     "bind": ("src/cfgparse.c", "int str2listener("),
@@ -53,9 +52,14 @@ def extract_sample_checkpoints(haproxy_root: Path, dump_labels: list[str]) -> li
         return []
     enum = _read(header).partition("SMP_CKP_ENTRIES")[0]
     order = re.findall(r"^\s*SMP_CKP_(\w+)\s*,", enum, re.MULTILINE)
-    table = _initializer_after(_read(haproxy_root / "src/sample.c"), "fetch_ckp_names[SMP_CKP_ENTRIES]")
+    table = _initializer_after(
+        _read(haproxy_root / "src/sample.c"), "fetch_ckp_names[SMP_CKP_ENTRIES]"
+    )
     labels = dict(re.findall(r'\[SMP_CKP_(\w+)\]\s*=\s*"([^"]+)"', table))
-    if len(set(order)) != len(order) or [labels.get(key) for key in order] != dump_labels:
+    if (
+        len(set(order)) != len(order)
+        or [labels.get(key) for key in order] != dump_labels
+    ):
         raise ValueError("sample checkpoint legend does not match HAProxy source")
     return order
 
@@ -65,7 +69,11 @@ def extract_sample_types(haproxy_root: Path) -> tuple[list[str], dict[str, Any]]
     text = _read(sample_c)
     block = _initializer_after(text, "smp_to_type[SMP_TYPES]")
     values = re.findall(r"\[SMP_T_[A-Z0-9_]+\]\s*=\s*\"([^\"]+)\"", block)
-    return values, {"origin": "extracted", "source": str(sample_c), "symbol": "smp_to_type"}
+    return values, {
+        "origin": "extracted",
+        "source": str(sample_c),
+        "symbol": "smp_to_type",
+    }
 
 
 def extract_sample_casts(haproxy_root: Path) -> tuple[list[list[bool]], dict[str, Any]]:
@@ -73,7 +81,9 @@ def extract_sample_casts(haproxy_root: Path) -> tuple[list[list[bool]], dict[str
     text = _read(sample_c)
     block = _initializer_after(text, "sample_casts[SMP_TYPES][SMP_TYPES]")
     rows: list[list[bool]] = []
-    for match in re.finditer(r"/\*\s*(?:from:\s*)?[A-Z0-9_]+\s*\*/\s*\{([^{}]+)\}", block):
+    for match in re.finditer(
+        r"/\*\s*(?:from:\s*)?[A-Z0-9_]+\s*\*/\s*\{([^{}]+)\}", block
+    ):
         cells = [cell.strip() for cell in match.group(1).split(",") if cell.strip()]
         rows.append([cell != "NULL" for cell in cells])
     return rows, {
@@ -96,7 +106,9 @@ def _str2sa_call_after(text: str, anchor: str) -> str:
 
 
 def _policy_from_flags(flags: str) -> dict[str, bool]:
-    peer_port_mandatory_only = "SRV_PARSE_IN_PEER_SECTION" in flags and "PA_O_PORT_OFS" in flags
+    peer_port_mandatory_only = (
+        "SRV_PARSE_IN_PEER_SECTION" in flags and "PA_O_PORT_OFS" in flags
+    )
     return {
         "portOk": "PA_O_PORT_OK" in flags,
         "portMandatory": "PA_O_PORT_MAND" in flags and not peer_port_mandatory_only,
@@ -105,7 +117,9 @@ def _policy_from_flags(flags: str) -> dict[str, bool]:
     }
 
 
-def extract_address_policies(haproxy_root: Path) -> tuple[dict[str, dict[str, bool]], dict[str, Any]]:
+def extract_address_policies(
+    haproxy_root: Path,
+) -> tuple[dict[str, dict[str, bool]], dict[str, Any]]:
     policies: dict[str, dict[str, bool]] = {}
     provenance: dict[str, Any] = {}
     for policy, (relative, anchors) in ADDRESS_POLICY_SITES.items():
@@ -166,16 +180,21 @@ def extract_check_dependencies(haproxy_root: Path) -> CheckDependencies | None:
         return None
     parser = _read(src / "cfgparse-listen.c")
     checks = _read(src / "tcpcheck.c")
-    warnings = "\n".join(_read(p) for p in (src / "proxy.c", src / "cfgparse.c") if p.is_file())
+    warnings = "\n".join(
+        _read(p) for p in (src / "proxy.c", src / "cfgparse.c") if p.is_file()
+    )
     # These selectors are handled after the no/default modifier rejection.
     parser = _block_after(parser, "negation/default is not supported for option")
     selectors = re.findall(
         r'strcmp\(args\[1\], "([\w-]+)"\) == 0\)\s*(?:\{\s*err_code \|=|ret =) proxy_parse_\w+_opt\(',
         parser,
     )
-    requires = dict(re.findall(
-        r"uses (http-check|tcp-check) rules without 'option ([\w-]+)'", warnings,
-    ))
+    requires = dict(
+        re.findall(
+            r"uses (http-check|tcp-check) rules without 'option ([\w-]+)'",
+            warnings,
+        )
+    )
     if len(requires) != 2 or not set(requires.values()) <= set(selectors):
         return None
     if "TCPCHK_FL_UNUSED_HTTP_RS" in checks and "TCPCHK_FL_UNUSED_TCP_RS" in checks:
@@ -186,6 +205,7 @@ def extract_check_dependencies(haproxy_root: Path) -> CheckDependencies | None:
         return None
     return {
         "selectors": sorted(set(selectors)),
+        "forbidden_modifiers": ["no", "default"],
         "requires": requires,
         # These flags bypass the rule-list path in the http-check parser.
         "excluded": ["http-check disable-on-404", "http-check send-state"],
@@ -201,43 +221,84 @@ def extract_option_constraints(haproxy_root: Path) -> dict[str, OptionConstraint
     server_rules: list[OptionConstraint] = []
     checks = re.sub(r"\s+", "", proxy)
     if "ck_opts&(PR_CK_RW|PR_CK_IND)" in checks:
-        cookie_rules.append({
-            "kind": "conflicts_with", "options": ["rewrite", "indirect"],
-            "severity": "error", "message": "Cookie modes 'rewrite' and 'indirect' are incompatible.",
-        })
+        cookie_rules.append(
+            {
+                "kind": "conflicts_with",
+                "options": ["rewrite", "indirect"],
+                "severity": "error",
+                "message": "Cookie modes 'rewrite' and 'indirect' are incompatible.",
+            }
+        )
     if "ck_opts&(PR_CK_RW|PR_CK_INS|PR_CK_PFX)" in checks:
-        cookie_rules.append({
-            "kind": "mutually_exclusive", "options": ["rewrite", "insert", "prefix"],
-            "severity": "error", "message": "Use at most one of 'rewrite', 'insert' and 'prefix'.",
-        })
+        cookie_rules.append(
+            {
+                "kind": "mutually_exclusive",
+                "options": ["rewrite", "insert", "prefix"],
+                "severity": "error",
+                "message": "Use at most one of 'rewrite', 'insert' and 'prefix'.",
+            }
+        )
     if "ck_opts&(PR_CK_PSV|PR_CK_INS|PR_CK_IND))==PR_CK_PSV" in checks:
-        cookie_rules.append({
-            "kind": "requires_any", "options": ["preserve", "insert", "indirect"],
-            "severity": "error", "message": "Cookie modifier 'preserve' requires 'insert' or 'indirect'.",
-        })
+        cookie_rules.append(
+            {
+                "kind": "requires_any",
+                "options": ["preserve", "insert", "indirect"],
+                "severity": "error",
+                "message": "Cookie modifier 'preserve' requires 'insert' or 'indirect'.",
+            }
+        )
     result: dict[str, OptionConstraints] = {}
     if cookie_rules:
         result["cookie"] = {
-            "rules": cookie_rules, "value_options": ["attr", "domain", "maxidle", "maxlife"],
+            "rules": cookie_rules,
+            "value_options": ["attr", "domain", "maxidle", "maxlife"],
         }
     checks = re.sub(r"\s+", "", server)
     if "srv->do_check&&srv->trackit" in checks:
-        server_rules.append({
-            "kind": "conflicts_with", "options": ["check", "track"], "severity": "error",
-            "message": "A server cannot enable health checks with 'check' and track another server.",
-        })
+        server_rules.append(
+            {
+                "kind": "conflicts_with",
+                "options": ["check", "track"],
+                "severity": "error",
+                "message": "A server cannot enable health checks with 'check' and track another server.",
+            }
+        )
     if "srv->init_state!=SRV_INIT_STATE_NONE&&srv->trackit" in checks:
-        server_rules.append({
-            "kind": "conflicts_with", "options": ["init-state", "track"], "severity": "error",
-            "message": "With 'track', omit 'init-state' or set it to 'none'.",
-        })
+        server_rules.append(
+            {
+                "kind": "conflicts_with",
+                "options": ["init-state", "track"],
+                "severity": "error",
+                "message": "With 'track', omit 'init-state' or set it to 'none'.",
+            }
+        )
     if server_rules:
         # _srv_parse_finalize runs on concrete servers, never default-server.
         policy: OptionConstraints = {
-            "rules": server_rules, "resets": {"no-check": "check"}, "inherits_from": "default-server",
+            "rules": server_rules,
+            "resets": {"no-check": "check"},
+            "inherits_from": "default-server",
         }
         if any("init-state" in rule["options"] for rule in server_rules):
             policy["inactive_values"] = {"init-state": "none"}
+        # Check only after inheritance: a port on default-server may satisfy the
+        # requirement even when neither port keyword appears on the server line.
+        check_path = haproxy_root / "src" / "check.c"
+        agent = _read(check_path) if check_path.is_file() else ""
+        if (
+            "srv->do_agent&&!srv->agent.port" in checks
+            and "srv->agent.port=srv->check.port" in re.sub(r"\s+", "", agent)
+            and '"no-agent-check"' in agent
+        ):
+            policy["effective_rules"] = [
+                {
+                    "kind": "requires_any",
+                    "options": ["agent-check", "agent-port", "port"],
+                    "severity": "error",
+                    "message": "'agent-check' requires a nonzero 'agent-port' or 'port'.",
+                }
+            ]
+            policy["resets"]["no-agent-check"] = "agent-check"
         result["server"] = result["server-template"] = policy
     return result
 
@@ -253,10 +314,16 @@ def extract_cookie_modes(haproxy_root: Path) -> tuple[list[str], dict[str, Any]]
     return modes, {"origin": "extracted", "source": str(source), "parser": "cookie"}
 
 
-def extract_mysql_check_rule(haproxy_root: Path) -> tuple[dict[str, list[str]], dict[str, Any]]:
+def extract_mysql_check_rule(
+    haproxy_root: Path,
+) -> tuple[dict[str, list[str]], dict[str, Any]]:
     source = haproxy_root / "src" / "tcpcheck.c"
-    block = _block_after(_read(source), "proxy_parse_mysql_check_opt", "/* Parses the \"option httpchk\"")
-    values = sorted(set(re.findall(r"strcmp\(args\[cur_arg(?:\+\d+)?\], \"([^\"]+)\"\)", block)))
+    block = _block_after(
+        _read(source), "proxy_parse_mysql_check_opt", '/* Parses the "option httpchk"'
+    )
+    values = sorted(
+        set(re.findall(r"strcmp\(args\[cur_arg(?:\+\d+)?\], \"([^\"]+)\"\)", block))
+    )
     modes = sorted(value for value in values if value != "user")
     return {"values": values, "modes": modes}, {
         "origin": "extracted",
@@ -265,14 +332,20 @@ def extract_mysql_check_rule(haproxy_root: Path) -> tuple[dict[str, list[str]], 
     }
 
 
-def extract_http_send_name_header_rule(haproxy_root: Path, version: str) -> tuple[dict[str, Any], dict[str, Any]]:
+def extract_http_send_name_header_rule(
+    haproxy_root: Path, version: str
+) -> tuple[dict[str, Any], dict[str, Any]]:
     source = haproxy_root / "src" / "cfgparse-listen.c"
     text = _read(source)
     block = _function_body(text, "static int proxy_parse_be_opts(") or _block_after(
-        text, 'strcmp(args[0], "http-send-name-header") == 0', 'else if (strcmp(args[0], "block")'
+        text,
+        'strcmp(args[0], "http-send-name-header") == 0',
+        'else if (strcmp(args[0], "block")',
     )
     forbidden = sorted(set(re.findall(r"strcasecmp\(args\[1\], \"([^\"]+)\"\)", block)))
-    return {"forbidden_first_arg_by_min_version": {version: forbidden} if forbidden else {}}, {
+    return {
+        "forbidden_first_arg_by_min_version": {version: forbidden} if forbidden else {}
+    }, {
         "origin": "extracted",
         "source": str(source),
         "parser": "http-send-name-header",
@@ -299,12 +372,16 @@ def extract_log_address_skip(haproxy_root: Path) -> tuple[list[str], dict[str, A
     }
 
 
-def extract_sample_fetch_references(haproxy_root: Path) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
+def extract_sample_fetch_references(
+    haproxy_root: Path,
+) -> tuple[dict[str, dict[str, Any]], dict[str, Any]]:
     references: dict[str, dict[str, Any]] = {}
     provenance: dict[str, Any] = {}
     for source in sorted((haproxy_root / "src").glob("*.c")):
         text = _read(source)
-        for match in re.finditer(r'\{\s*"([^"]+)"\s*,[^\n{]*?\bARG\d+\(([^)]*)\)', text):
+        for match in re.finditer(
+            r'\{\s*"([^"]+)"\s*,[^\n{]*?\bARG\d+\(([^)]*)\)', text
+        ):
             name = match.group(1)
             parts = [part.strip() for part in match.group(2).split(",")]
             arg_types = parts[1:]
@@ -340,7 +417,9 @@ def extract_integer_bounds(root: Path | None) -> dict[str, dict[str, int]]:
     stick = root / "src/stick_table.c"
     if stick.is_file():
         block = _initializer_after(_read(stick), "int stk_parse_stick_counters(")
-        if match := re.search(r"counters\s*<\s*(\d+)(?:\s*\|\|\s*counters\s*>\s*(\d+))?", block):
+        if match := re.search(
+            r"counters\s*<\s*(\d+)(?:\s*\|\|\s*counters\s*>\s*(\d+))?", block
+        ):
             limits = {"minimum": int(match[1])}
             if match[2]:
                 limits["maximum"] = int(match[2])

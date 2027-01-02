@@ -160,7 +160,7 @@
     },
     "validation_rules.option_constraints": {
       "origin": "derived",
-      "source": "src/cfgparse-listen.c cookie checks and src/server.c server finalization"
+      "source": "src/cfgparse-listen.c cookie checks, src/server.c server finalization and src/check.c port fallback"
     },
     "validation_rules.special_argument_rules.cookie": {
       "origin": "extracted",
