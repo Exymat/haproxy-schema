@@ -53,171 +53,6 @@
         "symbol": "str2sa_range"
       }
     },
-    "converter_min_args.ipmask": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\sample.c",
-      "symbol": "ipmask"
-    },
-    "converter_min_args.map": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map"
-    },
-    "converter_min_args.map_beg": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_beg"
-    },
-    "converter_min_args.map_beg_int": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_beg_int"
-    },
-    "converter_min_args.map_beg_ip": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_beg_ip"
-    },
-    "converter_min_args.map_dir": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_dir"
-    },
-    "converter_min_args.map_dir_int": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_dir_int"
-    },
-    "converter_min_args.map_dir_ip": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_dir_ip"
-    },
-    "converter_min_args.map_dom": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_dom"
-    },
-    "converter_min_args.map_dom_int": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_dom_int"
-    },
-    "converter_min_args.map_dom_ip": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_dom_ip"
-    },
-    "converter_min_args.map_end": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_end"
-    },
-    "converter_min_args.map_end_int": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_end_int"
-    },
-    "converter_min_args.map_end_ip": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_end_ip"
-    },
-    "converter_min_args.map_int": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_int"
-    },
-    "converter_min_args.map_int_int": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_int_int"
-    },
-    "converter_min_args.map_int_ip": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_int_ip"
-    },
-    "converter_min_args.map_ip": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_ip"
-    },
-    "converter_min_args.map_ip_int": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_ip_int"
-    },
-    "converter_min_args.map_ip_ip": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_ip_ip"
-    },
-    "converter_min_args.map_reg": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_reg"
-    },
-    "converter_min_args.map_reg_int": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_reg_int"
-    },
-    "converter_min_args.map_reg_ip": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_reg_ip"
-    },
-    "converter_min_args.map_regm": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_regm"
-    },
-    "converter_min_args.map_str": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_str"
-    },
-    "converter_min_args.map_str_int": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_str_int"
-    },
-    "converter_min_args.map_str_ip": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_str_ip"
-    },
-    "converter_min_args.map_sub": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_sub"
-    },
-    "converter_min_args.map_sub_int": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_sub_int"
-    },
-    "converter_min_args.map_sub_ip": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\map.c",
-      "symbol": "map_sub_ip"
-    },
-    "fetch_min_args.payload_lv": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\payload.c",
-      "symbol": "payload_lv"
-    },
-    "fetch_min_args.req.payload_lv": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\payload.c",
-      "symbol": "req.payload_lv"
-    },
-    "fetch_min_args.res.payload_lv": {
-      "origin": "extracted",
-      "source": "C:\\Users\\albin\\Documents\\projects\\haproxy\\haproxy_git\\haproxy-2.9\\src\\payload.c",
-      "symbol": "res.payload_lv"
-    },
     "sample_casts": {
       "origin": "extracted",
       "rule": "non-NULL matrix cells are legal casts; c_none is a no-op legal cast",
@@ -238,6 +73,10 @@
       "category": "editor",
       "origin": "curated",
       "reason": "Lua dynamic action prefixes are editor completion behavior layered on top of registered service names."
+    },
+    "semantic_groups.sample_checkpoints": {
+      "origin": "extracted",
+      "source": "sample-t.h, sample.c and -dKall legend"
     },
     "semantic_groups.use_service.allow_prefixes": {
       "accepted": false,
@@ -276,8 +115,24 @@
       "reason": "Symbol navigation needs to suppress self-reference counts for directives whose first argument is also their local symbol."
     },
     "validation_rules": {
+      "action_arguments": {
+        "origin": "derived",
+        "source": "action signatures"
+      },
+      "lifecycle": {
+        "origin": "derived",
+        "source": "manual signatures, CHANGELOG, cfgparse-listen.c removed_kw_list and release catalog"
+      },
       "origin": "derived",
       "rule": "statement_rules and address policy names",
+      "validation_rules.converter_min_args": {
+        "origin": "derived",
+        "rule": "sample_converters.min_args"
+      },
+      "validation_rules.fetch_min_args": {
+        "origin": "derived",
+        "rule": "sample_fetches.min_args"
+      },
       "validation_rules.special_argument_rules.balance": {
         "origin": "derived",
         "rule": "balance sibling keywords with dedicated argument models"

@@ -29,6 +29,7 @@ class ArgSlot:
     variadic: bool = False
     enum: list[str] = field(default_factory=list)
     value_kind: ArgumentValueKind = "generic"
+    comma_list: bool = False
 
 
 @dataclass
@@ -152,6 +153,100 @@ def _explode_token(token: str) -> list[str]:
     return out
 
 
+_ENUM_LITERAL_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_.+-]*$")
+_BIND_COMMA_SEPARATOR_RE = re.compile(r"^\[\s*,\s*\.\.\.\s*\]$")
+_KEYWORD_VALUE_GROUP_RE = re.compile(r"^[A-Za-z][A-Za-z0-9_.-]*\s+<")
+_PLACEHOLDER_RE = re.compile(r"<[^>]+>")
+
+
+def _has_list_separator(text: str) -> bool:
+    # Commas in explanatory text (<timeout, in milliseconds>) and function
+    # arguments are not lists. Keep documented forms such as <event[,...]>.
+    depth = 0
+    for index, ch in enumerate(text):
+        if ch == "(":
+            depth += 1
+        elif ch == ")" and depth:
+            depth -= 1
+        elif ch == "," and not depth and text[index + 1:].lstrip().startswith(("<", "...", "[...")):
+            return True
+    return False
+
+
+def _is_comma_list_part(part: str) -> bool:
+    text = part.strip()
+    if not text or not _has_list_separator(text):
+        return False
+    if _BIND_COMMA_SEPARATOR_RE.match(text) or text == ",":
+        return False
+    inner = text[1:-1].strip() if text.startswith("[") and text.endswith("]") else text
+    return _KEYWORD_VALUE_GROUP_RE.match(inner) is None
+
+
+def _comma_list_optional(part: str) -> bool:
+    text = part.strip()
+    if not text.startswith("["):
+        return False
+    end = _find_matching(text, 0, "[", "]")
+    return end == len(text) - 1
+
+
+def _comma_list_core(part: str) -> str:
+    text = part.strip()
+    if text.startswith("{"):
+        end = _find_matching(text, 0, "{", "}")
+        if end > 0:
+            return text[1:end].strip()
+    if text.startswith("[") and _comma_list_optional(text):
+        end = _find_matching(text, 0, "[", "]")
+        if end > 0:
+            return text[1:end].strip()
+    return text
+
+
+def _comma_list_enums(core: str) -> tuple[list[str], bool]:
+    enums: list[str] = []
+    open_alt = False
+    pieces = _split_top_level(core, "|") if "|" in core else [core]
+    for piece in pieces:
+        value = piece.strip()
+        if not value:
+            continue
+        value = value.split(",", 1)[0].strip()
+        if value.startswith("{") and value.endswith("}"):
+            nested_enums, nested_open = _comma_list_enums(value[1:-1])
+            enums.extend(nested_enums)
+            open_alt = open_alt or nested_open
+            continue
+        if not _ENUM_LITERAL_RE.match(value):
+            open_alt = True
+            continue
+        enums.append(value.lower())
+    return enums, open_alt
+
+
+def _comma_list_value_kind(core: str, enums: list[str], open_alt: bool) -> ArgumentValueKind:
+    if enums and not open_alt:
+        return "enum"
+    placeholder = _PLACEHOLDER_RE.search(core)
+    if placeholder and not enums:
+        normalized = re.sub(r"\[,.*?\]", "", placeholder.group(0))
+        return _value_kind_from_part(normalized)
+    return "generic"
+
+
+def _parse_comma_list_slot(part: str) -> ArgSlot:
+    core = _comma_list_core(part)
+    enums, open_alt = _comma_list_enums(core)
+    return ArgSlot(
+        optional=_comma_list_optional(part),
+        variadic=False,
+        enum=sorted(set(enums)),
+        value_kind=_comma_list_value_kind(core, enums, open_alt),
+        comma_list=True,
+    )
+
+
 def _parse_enum_values(part: str) -> list[str]:
     match = _ENUM_RE.match(part.strip())
     if not match:
@@ -197,6 +292,10 @@ _VALUE_TYPES: dict[str, ArgumentValueKind] = {
 
 def _value_kind_from_part(part: str) -> ArgumentValueKind:
     lower = part.lower()
+    if lower == "<timeout, in milliseconds>":
+        return "duration"
+    if re.fullmatch(r"<0\.\.\d+, in percent>", lower):
+        return "percentage"
     if part.startswith("{"):
         return "enum"
     if lower in {"<name>", "<server-name>", "<id>", "<param>", "<parameter>"}:
@@ -243,11 +342,15 @@ def _build_model_from_slots(slots: list[ArgSlot]) -> ArgumentModel | None:
     return ArgumentModel(min_args=required, max_args=len(slots), slots=slots)
 
 
+def _argument_parts(token: str) -> list[str]:
+    return [token] if _is_comma_list_part(token) else _explode_token(token)
+
+
 def _parse_sequence(text: str) -> list[ArgSlot]:
     slots: list[ArgSlot] = []
     previous_part = ""
     for token in _tokenize_signature_parts(text):
-        for part in _explode_token(token):
+        for part in _argument_parts(token):
             if _is_port_decoration(part, previous_part):
                 previous_part = part
                 continue
@@ -269,6 +372,8 @@ def _parse_slot(part: str) -> list[ArgSlot]:
         return []
     if _CONDITIONAL_TAIL.match(part):
         return []
+    if _is_comma_list_part(part):
+        return [_parse_comma_list_slot(part)]
 
     if part.startswith("{"):
         enum = _parse_enum_values(part)
@@ -367,28 +472,16 @@ def _signature_argument_parts(signature: str, keyword: str) -> list[str]:
             end = _find_matching(remainder, 0, "(", ")")
             if end > 0:
                 remainder = remainder[1:end] + remainder[end + 1 :]
-        parts: list[str] = []
-        for token in _tokenize_signature_parts(remainder):
-            parts.extend(_explode_token(token))
-        return parts
-    parts = _tokenize_signature_parts(sig)
-    kw_parts = keyword.split()
-    if parts[: len(kw_parts)] == kw_parts:
-        out: list[str] = []
-        for token in parts[len(kw_parts) :]:
-            out.extend(_explode_token(token))
-        return out
-    name = extract_keyword_name(signature)
-    name_parts = name.split()
-    if parts[: len(name_parts)] == name_parts:
-        out: list[str] = []
-        for token in parts[len(name_parts) :]:
-            out.extend(_explode_token(token))
-        return out
-    out: list[str] = []
-    for token in parts[len(kw_parts) :]:
-        out.extend(_explode_token(token))
-    return out
+        tokens = _tokenize_signature_parts(remainder)
+    else:
+        tokens = _tokenize_signature_parts(sig)
+        prefix = keyword.split()
+        if tokens[:len(prefix)] != prefix:
+            inferred = extract_keyword_name(signature).split()
+            if tokens[:len(inferred)] == inferred:
+                prefix = inferred
+        tokens = tokens[len(prefix):]
+    return [part for token in tokens for part in _argument_parts(token)]
 
 
 def _is_port_decoration(part: str, previous_part: str) -> bool:
@@ -428,6 +521,7 @@ def merge_argument_models(models: list[ArgumentModel]) -> ArgumentModel | None:
     for idx in range(max_len):
         optional = True
         variadic = False
+        comma_list = False
         enums: set[str] = set()
         kinds: set[str] = set()
         seen = False
@@ -440,6 +534,7 @@ def merge_argument_models(models: list[ArgumentModel]) -> ArgumentModel | None:
             slot = model.slots[idx]
             optional = optional and slot.optional
             variadic = variadic or slot.variadic
+            comma_list = comma_list or slot.comma_list
             enums.update(slot.enum)
             if slot.value_kind:
                 kinds.add(slot.value_kind)
@@ -465,6 +560,7 @@ def merge_argument_models(models: list[ArgumentModel]) -> ArgumentModel | None:
                 variadic=variadic,
                 enum=sorted(enums),
                 value_kind=value_kind,
+                comma_list=comma_list,
             )
         )
 
@@ -502,6 +598,9 @@ def _enrich_slots_from_doc_enums(
     if slot.enum:
         merged = sorted(set(slot.enum) | {name.lower() for name in enum_names})
         slot.enum = merged
+        return
+    if slot.comma_list and slot.value_kind != "enum":
+        slot.enum = sorted({name.lower() for name in enum_names})
         return
     if slot.variadic:
         # Keep signature catch-alls such as [args...] open for later keyword/value pairs.
@@ -704,6 +803,7 @@ def _attach_argument_model_to_target(
                 "variadic": slot.variadic,
                 "enum": list(slot.enum),
                 "value_kind": slot.value_kind,
+                **({"comma_list": True} if slot.comma_list else {}),
             }
             for slot in model.slots
         ],

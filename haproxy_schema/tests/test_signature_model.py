@@ -304,3 +304,107 @@ def test_source_argument_model_collapses_usesrc_value_slots() -> None:
     assert model.slots[2].enum == ["interface", "usesrc"]
     assert set(model.slots[3].enum) == {"client", "clientip", "hdr_ip"}
     assert model.slots[3].value_kind == "address"
+
+
+def test_comma_list_signatures_are_single_slots() -> None:
+    cases = [
+        (
+            "init-addr",
+            "init-addr {last | libc | none | <ip>},[...]*",
+            1,
+            1,
+            False,
+            ["last", "libc", "none"],
+            "generic",
+        ),
+        ("resolve-opts", "resolve-opts <option>,<option>,...", 1, 1, False, [], "generic"),
+        ("ca-ignore-err", "ca-ignore-err [all|<errorID>,...]", 0, 1, True, ["all"], "generic"),
+        (
+            "tune.lua.openlibs",
+            "tune.lua.openlibs [all | none | <lib>[,<lib>...]]",
+            0,
+            1,
+            True,
+            ["all", "none"],
+            "generic",
+        ),
+        ("dns-accept-family", "dns-accept-family <family>[,...]", 1, 1, False, [], "generic"),
+        ("setcap", "setcap <name>[,<name>...]", 1, 1, False, [], "name"),
+        ("resolve-net", "resolve-net <network>[,<network[,...]]", 1, 1, False, [], "network"),
+    ]
+    for keyword, signature, min_args, max_args, optional, enum, kind in cases:
+        model = parse_signature_model(signature, keyword)
+        assert model is not None, signature
+        assert model.min_args == min_args, signature
+        assert model.max_args == max_args, signature
+        assert len(model.slots) == 1, signature
+        slot = model.slots[0]
+        assert slot.comma_list is True, signature
+        assert slot.optional is optional, signature
+        assert slot.enum == enum, signature
+        assert slot.value_kind == kind, signature
+
+
+def test_bind_comma_separator_is_not_a_comma_list_slot() -> None:
+    model = parse_signature_model("bind [<address>]:<port_range> [, ...] [param*]", "bind")
+    assert model is not None
+    assert all(not slot.comma_list for slot in model.slots)
+    assert model.slots[0].value_kind == "address"
+
+
+def test_keyword_value_groups_with_commas_are_not_collapsed() -> None:
+    model = parse_signature_model("acl <name> [users <user>,<user>,(...)]", "acl")
+    assert model is not None
+    assert all(not slot.comma_list for slot in model.slots)
+
+
+def test_mixed_integer_enum_slot_keeps_open_kind() -> None:
+    model = parse_signature_model("shards { <number> | by-thread | by-group }", "shards")
+    assert model is not None
+    assert model.slots[0].value_kind == "integer"
+    assert set(model.slots[0].enum) == {"by-group", "by-thread"}
+    assert model.slots[0].comma_list is False
+
+
+def test_comma_list_merge_and_open_enum_enrichment() -> None:
+    from haproxy_schema.signature_model import ArgSlot, ArgumentModel, merge_argument_models
+    from haproxy_schema.signature_model import _enrich_slots_from_doc_enums
+
+    merged = merge_argument_models(
+        [
+            parse_signature_model("resolve-opts <option>,<option>,...", "resolve-opts")
+            or ArgumentModel(),
+            parse_signature_model("resolve-opts <option>", "resolve-opts") or ArgumentModel(),
+        ]
+    )
+    assert merged is not None
+    assert merged.slots[0].comma_list is True
+
+    model = ArgumentModel(
+        min_args=1,
+        max_args=1,
+        slots=[ArgSlot(value_kind="generic", comma_list=True)],
+    )
+    _enrich_slots_from_doc_enums(model, ["allow-dup-ip", "ignore-weight"])
+    assert model.slots[0].enum == ["allow-dup-ip", "ignore-weight"]
+    assert model.slots[0].value_kind == "generic"
+
+
+def test_comma_list_parser_edge_cases() -> None:
+    from haproxy_schema.signature_model import (
+        _comma_list_core,
+        _comma_list_optional,
+        _is_comma_list_part,
+        _parse_sequence,
+    )
+
+    assert _is_comma_list_part("") is False
+    assert _is_comma_list_part(",") is False
+    assert _is_comma_list_part("[, ...]") is False
+    assert _is_comma_list_part("hdr_ip(<hdr>[,<occ>])") is False
+    assert _comma_list_optional("<family>[,...]") is False
+    assert _comma_list_core("{last | libc | none | <ip>},[...]*") == "last | libc | none | <ip>"
+    assert _comma_list_core("[+-]<range>[,...]") == "[+-]<range>[,...]"
+    slots = _parse_sequence("[+-]<range>[,...] [...]")
+    assert slots[0].comma_list is True
+    assert slots[0].optional is False

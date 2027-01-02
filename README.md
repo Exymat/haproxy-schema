@@ -86,6 +86,21 @@ Directive and action slots use `value_kind` to distinguish values such as
 durations, sizes, header names, sample expressions and log formats. Numeric
 `minimum` and `maximum` bounds are inclusive and can differ by release.
 
+### List arguments in 1.3.1
+
+A slot with `comma_list: true` consumes one configuration word. An optional
+`element_kind` defines the case-sensitive alternatives. `enum` accepts the
+listed names, while `ip` and `integer` also allow IP literals or bounded
+integers. `exclusive_values` must appear alone. The optional `max_items`,
+`max_ip_literals`, `ignore_empty` and `allow_trailing_comma` constraints
+follow the individual HAProxy parsers. For example, `init-addr libc,,none`
+is accepted while `resolve-opts allow-dup-ip,,ignore-weight` is invalid.
+
+The generated profiles use the default 64-bit threaded build limits for
+`bind ... shards`. Custom builds may have a different `MAX_THREADS`. Named
+certificate verification errors come from the release's `src/ssl_utils.c`
+table and availability can also depend on the linked TLS library.
+
 ### Keyword lifecycle and profile comparisons in 1.3.0
 
 `validation_rules.lifecycle` is an optional map keyed by syntax group and

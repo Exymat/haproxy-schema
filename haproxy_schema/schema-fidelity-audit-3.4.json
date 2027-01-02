@@ -12511,22 +12511,119 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": 2,
-      "argument_model_min_args": 0,
+      "argument_model_max_args": 1,
+      "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 2,
+      "argument_model_slot_count": 1,
       "argument_model_slots": [
         {
+          "comma_list": true,
+          "element_kind": "integer",
           "enum": [
-            "all|"
+            "all",
+            "X509_V_ERR_AKID_ISSUER_SERIAL_MISMATCH",
+            "X509_V_ERR_AKID_SKID_MISMATCH",
+            "X509_V_ERR_APPLICATION_VERIFICATION",
+            "X509_V_ERR_AUTHORITY_KEY_IDENTIFIER_CRITICAL",
+            "X509_V_ERR_CA_BCONS_NOT_CRITICAL",
+            "X509_V_ERR_CA_CERT_MISSING_KEY_USAGE",
+            "X509_V_ERR_CA_KEY_TOO_SMALL",
+            "X509_V_ERR_CA_MD_TOO_WEAK",
+            "X509_V_ERR_CERT_CHAIN_TOO_LONG",
+            "X509_V_ERR_CERT_HAS_EXPIRED",
+            "X509_V_ERR_CERT_NOT_YET_VALID",
+            "X509_V_ERR_CERT_REJECTED",
+            "X509_V_ERR_CERT_REVOKED",
+            "X509_V_ERR_CERT_SIGNATURE_FAILURE",
+            "X509_V_ERR_CERT_UNTRUSTED",
+            "X509_V_ERR_CRL_HAS_EXPIRED",
+            "X509_V_ERR_CRL_NOT_YET_VALID",
+            "X509_V_ERR_CRL_PATH_VALIDATION_ERROR",
+            "X509_V_ERR_CRL_SIGNATURE_FAILURE",
+            "X509_V_ERR_DANE_NO_MATCH",
+            "X509_V_ERR_DEPTH_ZERO_SELF_SIGNED_CERT",
+            "X509_V_ERR_DIFFERENT_CRL_SCOPE",
+            "X509_V_ERR_EC_KEY_EXPLICIT_PARAMS",
+            "X509_V_ERR_EE_KEY_TOO_SMALL",
+            "X509_V_ERR_EMAIL_MISMATCH",
+            "X509_V_ERR_EMPTY_SUBJECT_ALT_NAME",
+            "X509_V_ERR_EMPTY_SUBJECT_SAN_NOT_CRITICAL",
+            "X509_V_ERR_ERROR_IN_CERT_NOT_AFTER_FIELD",
+            "X509_V_ERR_ERROR_IN_CERT_NOT_BEFORE_FIELD",
+            "X509_V_ERR_ERROR_IN_CRL_LAST_UPDATE_FIELD",
+            "X509_V_ERR_ERROR_IN_CRL_NEXT_UPDATE_FIELD",
+            "X509_V_ERR_EXCLUDED_VIOLATION",
+            "X509_V_ERR_EXTENSIONS_REQUIRE_VERSION_3",
+            "X509_V_ERR_HOSTNAME_MISMATCH",
+            "X509_V_ERR_INVALID_CA",
+            "X509_V_ERR_INVALID_CALL",
+            "X509_V_ERR_INVALID_EXTENSION",
+            "X509_V_ERR_INVALID_NON_CA",
+            "X509_V_ERR_INVALID_POLICY_EXTENSION",
+            "X509_V_ERR_INVALID_PURPOSE",
+            "X509_V_ERR_IP_ADDRESS_MISMATCH",
+            "X509_V_ERR_ISSUER_NAME_EMPTY",
+            "X509_V_ERR_KEYUSAGE_NO_CERTSIGN",
+            "X509_V_ERR_KEYUSAGE_NO_CRL_SIGN",
+            "X509_V_ERR_KEYUSAGE_NO_DIGITAL_SIGNATURE",
+            "X509_V_ERR_KU_KEY_CERT_SIGN_INVALID_FOR_NON_CA",
+            "X509_V_ERR_MISSING_AUTHORITY_KEY_IDENTIFIER",
+            "X509_V_ERR_MISSING_SUBJECT_KEY_IDENTIFIER",
+            "X509_V_ERR_NO_EXPLICIT_POLICY",
+            "X509_V_ERR_NO_ISSUER_PUBLIC_KEY",
+            "X509_V_ERR_NO_VALID_SCTS",
+            "X509_V_ERR_OCSP_CERT_UNKNOWN",
+            "X509_V_ERR_OCSP_VERIFY_FAILED",
+            "X509_V_ERR_OCSP_VERIFY_NEEDED",
+            "X509_V_ERR_OUT_OF_MEM",
+            "X509_V_ERR_PATHLEN_INVALID_FOR_NON_CA",
+            "X509_V_ERR_PATHLEN_WITHOUT_KU_KEY_CERT_SIGN",
+            "X509_V_ERR_PATH_LENGTH_EXCEEDED",
+            "X509_V_ERR_PATH_LOOP",
+            "X509_V_ERR_PERMITTED_VIOLATION",
+            "X509_V_ERR_PROXY_CERTIFICATES_NOT_ALLOWED",
+            "X509_V_ERR_PROXY_PATH_LENGTH_EXCEEDED",
+            "X509_V_ERR_PROXY_SUBJECT_NAME_VIOLATION",
+            "X509_V_ERR_SELF_SIGNED_CERT_IN_CHAIN",
+            "X509_V_ERR_SIGNATURE_ALGORITHM_INCONSISTENCY",
+            "X509_V_ERR_SIGNATURE_ALGORITHM_MISMATCH",
+            "X509_V_ERR_STORE_LOOKUP",
+            "X509_V_ERR_SUBJECT_ISSUER_MISMATCH",
+            "X509_V_ERR_SUBJECT_KEY_IDENTIFIER_CRITICAL",
+            "X509_V_ERR_SUBJECT_NAME_EMPTY",
+            "X509_V_ERR_SUBTREE_MINMAX",
+            "X509_V_ERR_SUITE_B_CANNOT_SIGN_P_384_WITH_P_256",
+            "X509_V_ERR_SUITE_B_INVALID_ALGORITHM",
+            "X509_V_ERR_SUITE_B_INVALID_CURVE",
+            "X509_V_ERR_SUITE_B_INVALID_SIGNATURE_ALGORITHM",
+            "X509_V_ERR_SUITE_B_INVALID_VERSION",
+            "X509_V_ERR_SUITE_B_LOS_NOT_ALLOWED",
+            "X509_V_ERR_UNABLE_TO_DECODE_ISSUER_PUBLIC_KEY",
+            "X509_V_ERR_UNABLE_TO_DECRYPT_CERT_SIGNATURE",
+            "X509_V_ERR_UNABLE_TO_DECRYPT_CRL_SIGNATURE",
+            "X509_V_ERR_UNABLE_TO_GET_CRL",
+            "X509_V_ERR_UNABLE_TO_GET_CRL_ISSUER",
+            "X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT",
+            "X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT_LOCALLY",
+            "X509_V_ERR_UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+            "X509_V_ERR_UNHANDLED_CRITICAL_CRL_EXTENSION",
+            "X509_V_ERR_UNHANDLED_CRITICAL_EXTENSION",
+            "X509_V_ERR_UNNESTED_RESOURCE",
+            "X509_V_ERR_UNSPECIFIED",
+            "X509_V_ERR_UNSUPPORTED_CONSTRAINT_SYNTAX",
+            "X509_V_ERR_UNSUPPORTED_CONSTRAINT_TYPE",
+            "X509_V_ERR_UNSUPPORTED_EXTENSION_FEATURE",
+            "X509_V_ERR_UNSUPPORTED_NAME_SYNTAX",
+            "X509_V_ERR_UNSUPPORTED_SIGNATURE_ALGORITHM",
+            "X509_V_OK"
           ],
-          "optional": true,
-          "value_kind": "enum",
-          "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
+          "exclusive_values": [
+            "all"
+          ],
+          "ignore_empty": true,
+          "maximum": 94,
+          "minimum": 1,
+          "optional": false,
           "value_kind": "generic",
           "variadic": false
         }
@@ -12882,22 +12979,17 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": null,
+      "argument_model_max_args": 1,
       "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 2,
+      "argument_model_slot_count": 1,
       "argument_model_slots": [
         {
+          "comma_list": true,
           "enum": [],
           "optional": false,
           "value_kind": "generic",
           "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
-          "value_kind": "generic",
-          "variadic": true
         }
       ],
       "description_present": true,
@@ -14076,7 +14168,7 @@
       "argument_model_max_args": null,
       "argument_model_min_args": 2,
       "argument_model_present": true,
-      "argument_model_slot_count": 6,
+      "argument_model_slot_count": 5,
       "argument_model_slots": [
         {
           "enum": [
@@ -14099,16 +14191,11 @@
           "variadic": false
         },
         {
+          "comma_list": true,
           "enum": [],
           "optional": false,
           "value_kind": "generic",
           "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
-          "value_kind": "generic",
-          "variadic": true
         },
         {
           "enum": [],
@@ -14323,7 +14410,112 @@
       "argument_model_slot_count": 1,
       "argument_model_slots": [
         {
-          "enum": [],
+          "comma_list": true,
+          "element_kind": "integer",
+          "enum": [
+            "all",
+            "X509_V_ERR_AKID_ISSUER_SERIAL_MISMATCH",
+            "X509_V_ERR_AKID_SKID_MISMATCH",
+            "X509_V_ERR_APPLICATION_VERIFICATION",
+            "X509_V_ERR_AUTHORITY_KEY_IDENTIFIER_CRITICAL",
+            "X509_V_ERR_CA_BCONS_NOT_CRITICAL",
+            "X509_V_ERR_CA_CERT_MISSING_KEY_USAGE",
+            "X509_V_ERR_CA_KEY_TOO_SMALL",
+            "X509_V_ERR_CA_MD_TOO_WEAK",
+            "X509_V_ERR_CERT_CHAIN_TOO_LONG",
+            "X509_V_ERR_CERT_HAS_EXPIRED",
+            "X509_V_ERR_CERT_NOT_YET_VALID",
+            "X509_V_ERR_CERT_REJECTED",
+            "X509_V_ERR_CERT_REVOKED",
+            "X509_V_ERR_CERT_SIGNATURE_FAILURE",
+            "X509_V_ERR_CERT_UNTRUSTED",
+            "X509_V_ERR_CRL_HAS_EXPIRED",
+            "X509_V_ERR_CRL_NOT_YET_VALID",
+            "X509_V_ERR_CRL_PATH_VALIDATION_ERROR",
+            "X509_V_ERR_CRL_SIGNATURE_FAILURE",
+            "X509_V_ERR_DANE_NO_MATCH",
+            "X509_V_ERR_DEPTH_ZERO_SELF_SIGNED_CERT",
+            "X509_V_ERR_DIFFERENT_CRL_SCOPE",
+            "X509_V_ERR_EC_KEY_EXPLICIT_PARAMS",
+            "X509_V_ERR_EE_KEY_TOO_SMALL",
+            "X509_V_ERR_EMAIL_MISMATCH",
+            "X509_V_ERR_EMPTY_SUBJECT_ALT_NAME",
+            "X509_V_ERR_EMPTY_SUBJECT_SAN_NOT_CRITICAL",
+            "X509_V_ERR_ERROR_IN_CERT_NOT_AFTER_FIELD",
+            "X509_V_ERR_ERROR_IN_CERT_NOT_BEFORE_FIELD",
+            "X509_V_ERR_ERROR_IN_CRL_LAST_UPDATE_FIELD",
+            "X509_V_ERR_ERROR_IN_CRL_NEXT_UPDATE_FIELD",
+            "X509_V_ERR_EXCLUDED_VIOLATION",
+            "X509_V_ERR_EXTENSIONS_REQUIRE_VERSION_3",
+            "X509_V_ERR_HOSTNAME_MISMATCH",
+            "X509_V_ERR_INVALID_CA",
+            "X509_V_ERR_INVALID_CALL",
+            "X509_V_ERR_INVALID_EXTENSION",
+            "X509_V_ERR_INVALID_NON_CA",
+            "X509_V_ERR_INVALID_POLICY_EXTENSION",
+            "X509_V_ERR_INVALID_PURPOSE",
+            "X509_V_ERR_IP_ADDRESS_MISMATCH",
+            "X509_V_ERR_ISSUER_NAME_EMPTY",
+            "X509_V_ERR_KEYUSAGE_NO_CERTSIGN",
+            "X509_V_ERR_KEYUSAGE_NO_CRL_SIGN",
+            "X509_V_ERR_KEYUSAGE_NO_DIGITAL_SIGNATURE",
+            "X509_V_ERR_KU_KEY_CERT_SIGN_INVALID_FOR_NON_CA",
+            "X509_V_ERR_MISSING_AUTHORITY_KEY_IDENTIFIER",
+            "X509_V_ERR_MISSING_SUBJECT_KEY_IDENTIFIER",
+            "X509_V_ERR_NO_EXPLICIT_POLICY",
+            "X509_V_ERR_NO_ISSUER_PUBLIC_KEY",
+            "X509_V_ERR_NO_VALID_SCTS",
+            "X509_V_ERR_OCSP_CERT_UNKNOWN",
+            "X509_V_ERR_OCSP_VERIFY_FAILED",
+            "X509_V_ERR_OCSP_VERIFY_NEEDED",
+            "X509_V_ERR_OUT_OF_MEM",
+            "X509_V_ERR_PATHLEN_INVALID_FOR_NON_CA",
+            "X509_V_ERR_PATHLEN_WITHOUT_KU_KEY_CERT_SIGN",
+            "X509_V_ERR_PATH_LENGTH_EXCEEDED",
+            "X509_V_ERR_PATH_LOOP",
+            "X509_V_ERR_PERMITTED_VIOLATION",
+            "X509_V_ERR_PROXY_CERTIFICATES_NOT_ALLOWED",
+            "X509_V_ERR_PROXY_PATH_LENGTH_EXCEEDED",
+            "X509_V_ERR_PROXY_SUBJECT_NAME_VIOLATION",
+            "X509_V_ERR_SELF_SIGNED_CERT_IN_CHAIN",
+            "X509_V_ERR_SIGNATURE_ALGORITHM_INCONSISTENCY",
+            "X509_V_ERR_SIGNATURE_ALGORITHM_MISMATCH",
+            "X509_V_ERR_STORE_LOOKUP",
+            "X509_V_ERR_SUBJECT_ISSUER_MISMATCH",
+            "X509_V_ERR_SUBJECT_KEY_IDENTIFIER_CRITICAL",
+            "X509_V_ERR_SUBJECT_NAME_EMPTY",
+            "X509_V_ERR_SUBTREE_MINMAX",
+            "X509_V_ERR_SUITE_B_CANNOT_SIGN_P_384_WITH_P_256",
+            "X509_V_ERR_SUITE_B_INVALID_ALGORITHM",
+            "X509_V_ERR_SUITE_B_INVALID_CURVE",
+            "X509_V_ERR_SUITE_B_INVALID_SIGNATURE_ALGORITHM",
+            "X509_V_ERR_SUITE_B_INVALID_VERSION",
+            "X509_V_ERR_SUITE_B_LOS_NOT_ALLOWED",
+            "X509_V_ERR_UNABLE_TO_DECODE_ISSUER_PUBLIC_KEY",
+            "X509_V_ERR_UNABLE_TO_DECRYPT_CERT_SIGNATURE",
+            "X509_V_ERR_UNABLE_TO_DECRYPT_CRL_SIGNATURE",
+            "X509_V_ERR_UNABLE_TO_GET_CRL",
+            "X509_V_ERR_UNABLE_TO_GET_CRL_ISSUER",
+            "X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT",
+            "X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT_LOCALLY",
+            "X509_V_ERR_UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+            "X509_V_ERR_UNHANDLED_CRITICAL_CRL_EXTENSION",
+            "X509_V_ERR_UNHANDLED_CRITICAL_EXTENSION",
+            "X509_V_ERR_UNNESTED_RESOURCE",
+            "X509_V_ERR_UNSPECIFIED",
+            "X509_V_ERR_UNSUPPORTED_CONSTRAINT_SYNTAX",
+            "X509_V_ERR_UNSUPPORTED_CONSTRAINT_TYPE",
+            "X509_V_ERR_UNSUPPORTED_EXTENSION_FEATURE",
+            "X509_V_ERR_UNSUPPORTED_NAME_SYNTAX",
+            "X509_V_ERR_UNSUPPORTED_SIGNATURE_ALGORITHM",
+            "X509_V_OK"
+          ],
+          "exclusive_values": [
+            "all"
+          ],
+          "ignore_empty": true,
+          "maximum": 94,
+          "minimum": 1,
           "optional": false,
           "value_kind": "generic",
           "variadic": false
@@ -15094,22 +15286,17 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": null,
+      "argument_model_max_args": 1,
       "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 2,
+      "argument_model_slot_count": 1,
       "argument_model_slots": [
         {
+          "comma_list": true,
           "enum": [],
           "optional": false,
           "value_kind": "generic",
           "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
-          "value_kind": "generic",
-          "variadic": true
         }
       ],
       "description_present": true,
@@ -18548,21 +18735,16 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": 3,
+      "argument_model_max_args": 2,
       "argument_model_min_args": 2,
       "argument_model_present": true,
-      "argument_model_slot_count": 3,
+      "argument_model_slot_count": 2,
       "argument_model_slots": [
         {
+          "comma_list": true,
           "enum": [],
           "optional": false,
           "value_kind": "variable-name",
-          "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
-          "value_kind": "generic",
           "variadic": false
         },
         {
@@ -18596,21 +18778,16 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": 3,
+      "argument_model_max_args": 2,
       "argument_model_min_args": 2,
       "argument_model_present": true,
-      "argument_model_slot_count": 3,
+      "argument_model_slot_count": 2,
       "argument_model_slots": [
         {
+          "comma_list": true,
           "enum": [],
           "optional": false,
           "value_kind": "variable-name",
-          "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
-          "value_kind": "generic",
           "variadic": false
         },
         {
@@ -18644,26 +18821,15 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": 3,
-      "argument_model_min_args": 2,
+      "argument_model_max_args": 1,
+      "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 3,
+      "argument_model_slot_count": 1,
       "argument_model_slots": [
         {
+          "comma_list": true,
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
-          "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": false,
-          "value_kind": "path",
-          "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
           "value_kind": "generic",
           "variadic": false
         }
@@ -18731,27 +18897,14 @@
       "argument_model_max_args": null,
       "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 4,
+      "argument_model_slot_count": 2,
       "argument_model_slots": [
         {
-          "enum": [
-            "+-"
-          ],
-          "optional": true,
-          "value_kind": "enum",
-          "variadic": false
-        },
-        {
+          "comma_list": true,
           "enum": [],
           "optional": false,
           "value_kind": "generic",
           "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
-          "value_kind": "generic",
-          "variadic": true
         },
         {
           "enum": [],
@@ -18932,27 +19085,14 @@
       "argument_model_max_args": null,
       "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 4,
+      "argument_model_slot_count": 2,
       "argument_model_slots": [
         {
-          "enum": [
-            "+-"
-          ],
-          "optional": true,
-          "value_kind": "enum",
-          "variadic": false
-        },
-        {
+          "comma_list": true,
           "enum": [],
           "optional": false,
           "value_kind": "generic",
           "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
-          "value_kind": "generic",
-          "variadic": true
         },
         {
           "enum": [],
@@ -19529,26 +19669,25 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": null,
+      "argument_model_max_args": 1,
       "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 2,
+      "argument_model_slot_count": 1,
       "argument_model_slots": [
         {
+          "comma_list": true,
+          "element_kind": "ip",
           "enum": [
             "last",
             "libc",
             "none"
           ],
+          "ignore_empty": true,
+          "max_ip_literals": 1,
+          "max_items": 10,
           "optional": false,
           "value_kind": "generic",
           "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
-          "value_kind": "generic",
-          "variadic": true
         }
       ],
       "description_present": false,
@@ -28050,22 +28189,27 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": null,
+      "argument_model_max_args": 1,
       "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 2,
+      "argument_model_slot_count": 1,
       "argument_model_slots": [
         {
-          "enum": [],
+          "comma_list": true,
+          "element_kind": "enum",
+          "enum": [
+            "authority",
+            "cert-cn",
+            "cert-key",
+            "cert-sig",
+            "crc32c",
+            "ssl",
+            "ssl-cipher",
+            "unique-id"
+          ],
           "optional": false,
           "value_kind": "generic",
           "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
-          "value_kind": "generic",
-          "variadic": true
         }
       ],
       "description_present": false,
@@ -28583,23 +28727,16 @@
       "statement_rule_kind": "directive"
     },
     {
-      "argument_model_max_args": 2,
+      "argument_model_max_args": 1,
       "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 2,
+      "argument_model_slot_count": 1,
       "argument_model_slots": [
         {
+          "comma_list": true,
           "enum": [],
           "optional": false,
           "value_kind": "network",
-          "variadic": false
-        },
-        {
-          "enum": [
-            "<network[,...]"
-          ],
-          "optional": true,
-          "value_kind": "enum",
           "variadic": false
         }
       ],
@@ -28607,9 +28744,7 @@
       "doc_argument_count": 0,
       "doc_argument_value_count": 0,
       "fixed_slots": [],
-      "issues": [
-        "enum_contains_signature_syntax"
-      ],
+      "issues": [],
       "keyword": "resolve-net",
       "nested_start_index": null,
       "sections": [],
@@ -28623,19 +28758,20 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": 2,
-      "argument_model_min_args": 2,
+      "argument_model_max_args": 1,
+      "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 2,
+      "argument_model_slot_count": 1,
       "argument_model_slots": [
         {
-          "enum": [],
-          "optional": false,
-          "value_kind": "generic",
-          "variadic": false
-        },
-        {
-          "enum": [],
+          "allow_trailing_comma": true,
+          "comma_list": true,
+          "element_kind": "enum",
+          "enum": [
+            "allow-dup-ip",
+            "ignore-weight",
+            "prevent-dup-ip"
+          ],
           "optional": false,
           "value_kind": "generic",
           "variadic": false
@@ -29490,20 +29626,15 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": 2,
+      "argument_model_max_args": 1,
       "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 2,
+      "argument_model_slot_count": 1,
       "argument_model_slots": [
         {
+          "comma_list": true,
           "enum": [],
           "optional": false,
-          "value_kind": "name",
-          "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
           "value_kind": "name",
           "variadic": false
         }
@@ -31742,7 +31873,7 @@
         {
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "duration",
           "variadic": false
         }
       ],
@@ -32954,21 +33085,16 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": 3,
+      "argument_model_max_args": 2,
       "argument_model_min_args": 2,
       "argument_model_present": true,
-      "argument_model_slot_count": 3,
+      "argument_model_slot_count": 2,
       "argument_model_slots": [
         {
+          "comma_list": true,
           "enum": [],
           "optional": false,
           "value_kind": "variable-name",
-          "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
-          "value_kind": "generic",
           "variadic": false
         },
         {
@@ -33002,21 +33128,16 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": 3,
+      "argument_model_max_args": 2,
       "argument_model_min_args": 2,
       "argument_model_present": true,
-      "argument_model_slot_count": 3,
+      "argument_model_slot_count": 2,
       "argument_model_slots": [
         {
+          "comma_list": true,
           "enum": [],
           "optional": false,
           "value_kind": "variable-name",
-          "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
-          "value_kind": "generic",
           "variadic": false
         },
         {
@@ -33050,26 +33171,15 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": 3,
-      "argument_model_min_args": 2,
+      "argument_model_max_args": 1,
+      "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 3,
+      "argument_model_slot_count": 1,
       "argument_model_slots": [
         {
+          "comma_list": true,
           "enum": [],
           "optional": false,
-          "value_kind": "generic",
-          "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": false,
-          "value_kind": "path",
-          "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
           "value_kind": "generic",
           "variadic": false
         }
@@ -33513,28 +33623,17 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": null,
+      "argument_model_max_args": 1,
       "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 3,
+      "argument_model_slot_count": 1,
       "argument_model_slots": [
         {
-          "enum": [],
-          "optional": true,
-          "value_kind": "name",
-          "variadic": false
-        },
-        {
+          "comma_list": true,
           "enum": [],
           "optional": false,
           "value_kind": "name",
           "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
-          "value_kind": "generic",
-          "variadic": true
         }
       ],
       "description_present": false,
@@ -34766,6 +34865,7 @@
       "argument_model_slot_count": 1,
       "argument_model_slots": [
         {
+          "comma_list": true,
           "enum": [],
           "optional": false,
           "value_kind": "generic",
@@ -36202,52 +36302,31 @@
       "statement_rule_kind": ""
     },
     {
-      "argument_model_max_args": 6,
-      "argument_model_min_args": 0,
+      "argument_model_max_args": 1,
+      "argument_model_min_args": 1,
       "argument_model_present": true,
-      "argument_model_slot_count": 6,
+      "argument_model_slot_count": 1,
       "argument_model_slots": [
         {
+          "comma_list": true,
+          "element_kind": "enum",
           "enum": [
-            "all"
+            "all",
+            "none",
+            "table",
+            "io",
+            "os",
+            "string",
+            "math",
+            "utf8",
+            "package",
+            "debug"
           ],
-          "optional": true,
-          "value_kind": "enum",
-          "variadic": false
-        },
-        {
-          "enum": [
-            "|"
-          ],
-          "optional": true,
-          "value_kind": "enum",
-          "variadic": false
-        },
-        {
-          "enum": [
+          "exclusive_values": [
             "none"
           ],
-          "optional": true,
-          "value_kind": "enum",
-          "variadic": false
-        },
-        {
-          "enum": [
-            "|"
-          ],
-          "optional": true,
-          "value_kind": "enum",
-          "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
-          "value_kind": "generic",
-          "variadic": false
-        },
-        {
-          "enum": [],
-          "optional": true,
+          "ignore_empty": true,
+          "optional": false,
           "value_kind": "generic",
           "variadic": false
         }
@@ -37002,8 +37081,10 @@
       "argument_model_slots": [
         {
           "enum": [],
+          "maximum": 100,
+          "minimum": 0,
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "percentage",
           "variadic": false
         }
       ],
@@ -37104,8 +37185,10 @@
       "argument_model_slots": [
         {
           "enum": [],
+          "maximum": 100,
+          "minimum": 0,
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "percentage",
           "variadic": false
         }
       ],
@@ -37544,8 +37627,10 @@
       "argument_model_slots": [
         {
           "enum": [],
+          "maximum": 100,
+          "minimum": 0,
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "percentage",
           "variadic": false
         }
       ],
@@ -37717,8 +37802,10 @@
       "argument_model_slots": [
         {
           "enum": [],
+          "maximum": 100,
+          "minimum": 0,
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "percentage",
           "variadic": false
         }
       ],
@@ -38131,8 +38218,10 @@
       "argument_model_slots": [
         {
           "enum": [],
+          "maximum": 100,
+          "minimum": 0,
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "percentage",
           "variadic": false
         }
       ],
@@ -38270,8 +38359,10 @@
       "argument_model_slots": [
         {
           "enum": [],
+          "maximum": 100,
+          "minimum": 0,
           "optional": false,
-          "value_kind": "generic",
+          "value_kind": "percentage",
           "variadic": false
         }
       ],

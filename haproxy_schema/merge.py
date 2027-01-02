@@ -35,6 +35,7 @@ from .lifecycle import build_lifecycle
 from .action_arguments import build_action_arguments
 from .source_metadata_extractors import extract_integer_bounds
 from .signature_model import attach_argument_models
+from .list_arguments import apply_list_constraints
 from .slot_model import enrich_statement_rules
 from .statement_rules import (
     BASE_STATEMENT_RULES,
@@ -436,6 +437,7 @@ def merge_schema(
 
     attach_argument_models(cast(dict[str, Any], schema.keywords))
 
+    apply_list_constraints(schema, haproxy_root)
     bounds = extract_integer_bounds(haproxy_root)
     for name in {*bounds, "spread-checks", "maxcompcpuusage", "retries"}:
         kw = schema.keywords.get(name)
