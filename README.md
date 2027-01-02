@@ -9,7 +9,7 @@ Python package that builds HAProxy schemas, language data, and TextMate grammars
 | `haproxy-vscode`         | 2.6, 2.8, 3.0, 3.2, 3.4                         | 2.6r1, 2.8r1, 3.0r1, 3.2r1, 3.4r1        |
 | `haproxy-extra-versions` | 2.4, 2.5, 2.7, 2.9, 3.1, 3.3, 3.5, 3.6-dev      | 2.4r1, 2.5r1, 2.7r1, 2.9r1, 3.1r1, 3.3r1 |
 
-`haproxy_schema/versions.py` is the source of truth for this table.
+`haproxy_schema/versions.py` is the source of truth for this table. Release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 For the core extension, documentation and keyword dumps were refreshed on **2026-12-25** from the latest
 stable release of each supported OSS branch: **2.6.39**, **2.8.35**, **3.0.35**,
@@ -63,7 +63,7 @@ the positive minimums for existing consumers. HAProxy prints converter types in
 `output => input` order, so `length: sint => str` becomes `in_type: str` and
 `out_type: sint` in the schema.
 
-Starting in 1.1.0, `semantic_groups.sample_checkpoints` names the columns of
+`semantic_groups.sample_checkpoints` names the columns of
 `sample_fetches.*.contexts` in dump order. The generator verifies the legend
 against the checkpoint enum in `sample-t.h` and the names in `sample.c`.
 Missing metadata or an empty flag list means availability is unknown.
@@ -72,7 +72,7 @@ describe literal symbol arguments separately, with zero-based argument indexes,
 scope, optional proxy capability and qualification (`backend/server` or
 `peers/table`). An omitted argument creates no explicit reference.
 
-Starting in 1.2.0, `validation_rules.action_arguments` describes actions with
+`validation_rules.action_arguments` describes actions with
 unambiguous signatures. Each entry gives the signature, ordered slots,
 `min_args`, `max_args` and `supports_condition`. Counts exclude the action
 itself, its `parenthesized` argument (as in `set-var(txn.id)`) and a trailing
@@ -86,7 +86,7 @@ Directive and action slots use `value_kind` to distinguish values such as
 durations, sizes, header names, sample expressions and log formats. Numeric
 `minimum` and `maximum` bounds are inclusive and can differ by release.
 
-### List arguments in 1.3.1
+### List arguments
 
 A slot with `comma_list: true` consumes one configuration word. An optional
 `element_kind` defines the case-sensitive alternatives. `enum` accepts the
@@ -101,7 +101,7 @@ The generated profiles use the default 64-bit threaded build limits for
 certificate verification errors come from the release's `src/ssl_utils.c`
 table and availability can also depend on the linked TLS library.
 
-### Keyword lifecycle and profile comparisons in 1.3.0
+### Keyword lifecycle and profile comparisons
 
 `validation_rules.lifecycle` is an optional map keyed by syntax group and
 name. For example, look up `keywords["bind-process"]` separately from
@@ -133,7 +133,7 @@ After updating the pinned sources, build all profiles, run
 changes and rebuild the profiles. CI checks the committed catalog with
 `--check`. Building a single profile uses the committed copy.
 
-### Compact extension artifacts in 1.2.1
+### Compact extension artifacts
 
 `build`, `build-hapee` and `emit-grammar` accept `--compact`. Without it,
 JSON remains readable and complete. A standalone compact schema keeps every
@@ -162,6 +162,7 @@ Versions up to **2.8** use the legacy `configuration.txt` layout: rule actions a
 haproxy-schema/
   .github/workflows/     # GitHub Actions (build + test per HAProxy release)
   .python-version        # pinned Python for uv and CI (3.14)
+  CHANGELOG.md           # release notes
   uv.lock                # locked dev dependencies (pytest, pytest-cov)
   haproxy_schema/        # importable package (CLI: uv run haproxy-schema)
     dkall-2.6.txt        # checked-in -dKall dumps
@@ -209,7 +210,7 @@ uv run pytest
 
 ## Testing
 
-### Upstream configuration checks in 1.3.2
+### Upstream configuration checks
 
 From a source checkout, run `uv run python -m haproxy_schema.validate_corpus`
 to check the five core Community releases. Add `--all` for all 13 releases
@@ -221,7 +222,6 @@ those in examples that also contain known optional or obsolete directives.
 Some upstream tests deliberately contain invalid arguments. Run the
 extension's `npm run compare:haproxy:matrix` for diagnostic comparisons
 with the actual HAProxy binaries.
-
 
 The suite covers parsing, schema merge, grammar emission, CLI commands, and audit snapshots. Many integration tests are parametrized over every community release listed in `haproxy_schema/versions.py`.
 
